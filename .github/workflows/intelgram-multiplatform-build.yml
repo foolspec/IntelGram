@@ -59,12 +59,12 @@ permissions:
   contents: write
 
 env:
-  SOURCE_TAG: v6.7.8
-  RELEASE_NAME: Collectibles, Boosts & Giveaways
-  RELEASE_SLUG: collectibles-boosts-giveaways
-  PATCH_SHA256: f7ee0e76cfe3cf574bddeb52f71ef5bd41f21aa773bc4379846676e2065eddca
-  LIB_UI_COMMIT: b9a30917daf2bd8fdc17ccd9682acca178882b7b
-  LIB_UI_REF: codex/intelgram-liquid-bounce-20260726
+  SOURCE_TAG: v7.2.9
+  RELEASE_NAME: AyuGram 7.2.9 & Security Fix
+  RELEASE_SLUG: ayugram-7-2-9-security-fix
+  PATCH_SHA256: 7f1182d34230a4dac0ac23182784b3c508cc9d749ded8e0123dd1560a5c0578b
+  LIB_UI_COMMIT: 5b377b7d252f831552854fcd9a23ca1a18cd50aa
+  LIB_UI_REF: intelgram-liquid-bounce-729
 
 jobs:
   macos_dependencies_1:
@@ -72,13 +72,13 @@ jobs:
     if: ${{ (github.event_name != 'workflow_dispatch' || inputs.platform == 'all' || inputs.platform == 'macos') && inputs.macos_dependency_run_id == '' && inputs.macos_stage5_run_id == '' }}
     uses: ./.github/workflows/intelgram-macos-dependency-stage.yml
     with:
-      cache_key: intelgram-v6.7.8-macos26-libraries-stage-1-${{ github.run_id }}-${{ github.run_attempt }}
+      cache_key: intelgram-v7.2.9-macos26-libraries-stage-1-${{ github.run_id }}-${{ github.run_attempt }}
       restore_key: |
-        intelgram-v6.7.8-macos26-libraries-stage-1-${{ github.run_id }}-
-        intelgram-v6.7.8-macos26-libraries-stage-1-
-        ayugram-v6.7.8-macos26-libraries-final-v2
-        ayugram-v6.7.8-macos26-libraries-stage-2-v2
-        ayugram-v6.7.8-macos26-libraries-stage-1-v2
+        intelgram-v7.2.9-macos26-libraries-stage-1-${{ github.run_id }}-
+        intelgram-v7.2.9-macos26-libraries-stage-1-
+        ayugram-v7.2.9-macos26-libraries-final-v2
+        ayugram-v7.2.9-macos26-libraries-stage-2-v2
+        ayugram-v7.2.9-macos26-libraries-stage-1-v2
       stages: patches xz zlib mozjpeg openssl3 opus rnnoise libiconv
       completion_marker: macos-dependencies-stage-1.complete
       stage_timeout_minutes: 300
@@ -88,12 +88,12 @@ jobs:
     needs: macos_dependencies_1
     uses: ./.github/workflows/intelgram-macos-dependency-stage.yml
     with:
-      cache_key: intelgram-v6.7.8-macos26-libraries-stage-2-${{ github.run_id }}-${{ github.run_attempt }}
+      cache_key: intelgram-v7.2.9-macos26-libraries-stage-2-${{ github.run_id }}-${{ github.run_attempt }}
       restore_key: |
-        intelgram-v6.7.8-macos26-libraries-stage-2-${{ github.run_id }}-
-        intelgram-v6.7.8-macos26-libraries-stage-2-
-        intelgram-v6.7.8-macos26-libraries-stage-1-${{ github.run_id }}-${{ github.run_attempt }}
-      prerequisite_cache_key: intelgram-v6.7.8-macos26-libraries-stage-1-${{ github.run_id }}-${{ github.run_attempt }}
+        intelgram-v7.2.9-macos26-libraries-stage-2-${{ github.run_id }}-
+        intelgram-v7.2.9-macos26-libraries-stage-2-
+        intelgram-v7.2.9-macos26-libraries-stage-1-${{ github.run_id }}-${{ github.run_attempt }}
+      prerequisite_cache_key: intelgram-v7.2.9-macos26-libraries-stage-1-${{ github.run_id }}-${{ github.run_attempt }}
       prerequisite_marker: macos-dependencies-stage-1.complete
       stages: dav1d openh264 libavif libde265 libwebp libheif libjxl
       completion_marker: macos-dependencies-stage-2.complete
@@ -104,12 +104,12 @@ jobs:
     needs: macos_dependencies_2
     uses: ./.github/workflows/intelgram-macos-dependency-stage.yml
     with:
-      cache_key: intelgram-v6.7.8-macos26-libraries-stage-3-${{ github.run_id }}-${{ github.run_attempt }}
+      cache_key: intelgram-v7.2.9-macos26-libraries-stage-3-${{ github.run_id }}-${{ github.run_attempt }}
       restore_key: |
-        intelgram-v6.7.8-macos26-libraries-stage-3-${{ github.run_id }}-
-        intelgram-v6.7.8-macos26-libraries-stage-3-
-        intelgram-v6.7.8-macos26-libraries-stage-2-${{ github.run_id }}-${{ github.run_attempt }}
-      prerequisite_cache_key: intelgram-v6.7.8-macos26-libraries-stage-2-${{ github.run_id }}-${{ github.run_attempt }}
+        intelgram-v7.2.9-macos26-libraries-stage-3-${{ github.run_id }}-
+        intelgram-v7.2.9-macos26-libraries-stage-3-
+        intelgram-v7.2.9-macos26-libraries-stage-2-${{ github.run_id }}-${{ github.run_attempt }}
+      prerequisite_cache_key: intelgram-v7.2.9-macos26-libraries-stage-2-${{ github.run_id }}-${{ github.run_attempt }}
       prerequisite_marker: macos-dependencies-stage-2.complete
       stages: libvpx liblcms2 regex ffmpeg openal-soft
       completion_marker: macos-dependencies-stage-3.complete
@@ -120,12 +120,12 @@ jobs:
     needs: macos_dependencies_3
     uses: ./.github/workflows/intelgram-macos-dependency-stage.yml
     with:
-      cache_key: intelgram-v6.7.8-macos26-libraries-breakpad-${{ github.run_id }}-${{ github.run_attempt }}
+      cache_key: intelgram-v7.2.9-macos26-libraries-breakpad-${{ github.run_id }}-${{ github.run_attempt }}
       restore_key: |
-        intelgram-v6.7.8-macos26-libraries-breakpad-${{ github.run_id }}-
-        intelgram-v6.7.8-macos26-libraries-breakpad-
-        intelgram-v6.7.8-macos26-libraries-stage-3-${{ github.run_id }}-${{ github.run_attempt }}
-      prerequisite_cache_key: intelgram-v6.7.8-macos26-libraries-stage-3-${{ github.run_id }}-${{ github.run_attempt }}
+        intelgram-v7.2.9-macos26-libraries-breakpad-${{ github.run_id }}-
+        intelgram-v7.2.9-macos26-libraries-breakpad-
+        intelgram-v7.2.9-macos26-libraries-stage-3-${{ github.run_id }}-${{ github.run_attempt }}
+      prerequisite_cache_key: intelgram-v7.2.9-macos26-libraries-stage-3-${{ github.run_id }}-${{ github.run_attempt }}
       prerequisite_marker: macos-dependencies-stage-3.complete
       completion_marker: macos-dependencies-breakpad.complete
       stage_timeout_minutes: 90
@@ -136,14 +136,14 @@ jobs:
     needs: macos_dependencies_breakpad
     uses: ./.github/workflows/intelgram-macos-dependency-stage.yml
     with:
-      cache_key: intelgram-v6.7.8-macos26-libraries-final-1-${{ github.run_id }}-${{ github.run_attempt }}
+      cache_key: intelgram-v7.2.9-macos26-libraries-final-1-${{ github.run_id }}-${{ github.run_attempt }}
       restore_key: |
-        intelgram-v6.7.8-macos26-libraries-final-1-${{ github.run_id }}-
-        intelgram-v6.7.8-macos26-libraries-final-1-
-        intelgram-v6.7.8-macos26-libraries-breakpad-${{ github.run_id }}-${{ github.run_attempt }}
-      prerequisite_cache_key: intelgram-v6.7.8-macos26-libraries-breakpad-${{ github.run_id }}-${{ github.run_attempt }}
+        intelgram-v7.2.9-macos26-libraries-final-1-${{ github.run_id }}-
+        intelgram-v7.2.9-macos26-libraries-final-1-
+        intelgram-v7.2.9-macos26-libraries-breakpad-${{ github.run_id }}-${{ github.run_attempt }}
+      prerequisite_cache_key: intelgram-v7.2.9-macos26-libraries-breakpad-${{ github.run_id }}-${{ github.run_attempt }}
       prerequisite_marker: macos-dependencies-breakpad.complete
-      stages: crashpad qt_6.2.13
+      stages: crashpad qt_6.11.2
       completion_marker: macos-dependencies-final-1.complete
       stage_timeout_minutes: 300
 
@@ -153,12 +153,12 @@ jobs:
     if: ${{ always() && (github.event_name != 'workflow_dispatch' || inputs.platform == 'all' || inputs.platform == 'macos') && inputs.macos_dependency_run_id == '' && (inputs.macos_stage5_run_id != '' || needs.macos_dependencies_final_1.result == 'success') }}
     uses: ./.github/workflows/intelgram-macos-dependency-stage.yml
     with:
-      cache_key: intelgram-v6.7.8-macos26-libraries-final-v3-${{ github.run_id }}-${{ github.run_attempt }}
+      cache_key: intelgram-v7.2.9-macos26-libraries-final-v3-${{ github.run_id }}-${{ github.run_attempt }}
       restore_key: |
-        intelgram-v6.7.8-macos26-libraries-final-v3-${{ github.run_id }}-
-        intelgram-v6.7.8-macos26-libraries-final-v3-
-        intelgram-v6.7.8-macos26-libraries-final-1-${{ inputs.macos_stage5_run_id || github.run_id }}-${{ inputs.macos_stage5_run_id != '' && inputs.macos_stage5_run_attempt || github.run_attempt }}
-      prerequisite_cache_key: intelgram-v6.7.8-macos26-libraries-final-1-${{ inputs.macos_stage5_run_id || github.run_id }}-${{ inputs.macos_stage5_run_id != '' && inputs.macos_stage5_run_attempt || github.run_attempt }}
+        intelgram-v7.2.9-macos26-libraries-final-v3-${{ github.run_id }}-
+        intelgram-v7.2.9-macos26-libraries-final-v3-
+        intelgram-v7.2.9-macos26-libraries-final-1-${{ inputs.macos_stage5_run_id || github.run_id }}-${{ inputs.macos_stage5_run_id != '' && inputs.macos_stage5_run_attempt || github.run_attempt }}
+      prerequisite_cache_key: intelgram-v7.2.9-macos26-libraries-final-1-${{ inputs.macos_stage5_run_id || github.run_id }}-${{ inputs.macos_stage5_run_id != '' && inputs.macos_stage5_run_attempt || github.run_attempt }}
       prerequisite_marker: macos-dependencies-final-1.complete
       stages: tg_owt ada tde2e
       completion_marker: macos-dependencies-final.complete
@@ -186,13 +186,13 @@ jobs:
         run: |
           set -euxo pipefail
           git clone --recursive --branch "$SOURCE_TAG" --single-branch https://github.com/AyuGram/AyuGramDesktop.git tdesktop
-          test "$(git -C tdesktop rev-parse HEAD)" = "b25513a06ff88be0b3f4c928252b56c3da39cec7"
+          test "$(git -C tdesktop rev-parse HEAD)" = "d4b7546e77f93ac4c9bb53a3fcf7e9ffbbecf1b5"
           git -C tdesktop submodule status --recursive
 
       - name: Wait for final macOS dependency cache
         env:
           GH_TOKEN: ${{ github.token }}
-          PREREQUISITE_CACHE_KEY: intelgram-v6.7.8-macos26-libraries-final-v3-${{ env.MACOS_DEPENDENCY_RUN_ID }}-${{ env.MACOS_DEPENDENCY_RUN_ATTEMPT }}
+          PREREQUISITE_CACHE_KEY: intelgram-v7.2.9-macos26-libraries-final-v3-${{ env.MACOS_DEPENDENCY_RUN_ID }}-${{ env.MACOS_DEPENDENCY_RUN_ATTEMPT }}
         run: |
           set -euo pipefail
           deadline=$((SECONDS + 720))
@@ -215,7 +215,7 @@ jobs:
           path: |
             Libraries
             macos-dependencies-*.complete
-          key: intelgram-v6.7.8-macos26-libraries-final-v3-${{ env.MACOS_DEPENDENCY_RUN_ID }}-${{ env.MACOS_DEPENDENCY_RUN_ATTEMPT }}
+          key: intelgram-v7.2.9-macos26-libraries-final-v3-${{ env.MACOS_DEPENDENCY_RUN_ID }}-${{ env.MACOS_DEPENDENCY_RUN_ATTEMPT }}
 
       - name: Verify final macOS dependency cache
         run: test -f macos-dependencies-final.complete
@@ -332,10 +332,10 @@ jobs:
     if: ${{ always() && (github.event_name != 'workflow_dispatch' || inputs.platform == 'all' || inputs.platform == 'windows') && inputs.windows_dependency_run_id == '' }}
     uses: ./.github/workflows/intelgram-windows-dependency-stage.yml
     with:
-      cache_key: intelgram-v6.7.8-windows2022-libraries-stage-1-${{ github.run_id }}-${{ github.run_attempt }}
+      cache_key: intelgram-v7.2.9-windows2022-libraries-stage-1-${{ github.run_id }}-${{ github.run_attempt }}
       restore_key: |
-        intelgram-v6.7.8-windows2022-libraries-stage-1-${{ github.run_id }}-
-        intelgram-v6.7.8-windows2022-libraries-stage-1-
+        intelgram-v7.2.9-windows2022-libraries-stage-1-${{ github.run_id }}-
+        intelgram-v7.2.9-windows2022-libraries-stage-1-
       stages: patches msys64 python NuGet jom gyp lzma zlib
       completion_marker: windows-dependencies-stage-1.complete
       stage_timeout_minutes: 100
@@ -346,12 +346,12 @@ jobs:
     if: ${{ always() && needs.windows_dependencies_1.result == 'success' }}
     uses: ./.github/workflows/intelgram-windows-dependency-stage.yml
     with:
-      cache_key: intelgram-v6.7.8-windows2022-libraries-stage-2-${{ github.run_id }}-${{ github.run_attempt }}
+      cache_key: intelgram-v7.2.9-windows2022-libraries-stage-2-${{ github.run_id }}-${{ github.run_attempt }}
       restore_key: |
-        intelgram-v6.7.8-windows2022-libraries-stage-2-${{ github.run_id }}-
-        intelgram-v6.7.8-windows2022-libraries-stage-2-
-        intelgram-v6.7.8-windows2022-libraries-stage-1-${{ github.run_id }}-${{ github.run_attempt }}
-      prerequisite_cache_key: intelgram-v6.7.8-windows2022-libraries-stage-1-${{ github.run_id }}-${{ github.run_attempt }}
+        intelgram-v7.2.9-windows2022-libraries-stage-2-${{ github.run_id }}-
+        intelgram-v7.2.9-windows2022-libraries-stage-2-
+        intelgram-v7.2.9-windows2022-libraries-stage-1-${{ github.run_id }}-${{ github.run_attempt }}
+      prerequisite_cache_key: intelgram-v7.2.9-windows2022-libraries-stage-1-${{ github.run_id }}-${{ github.run_attempt }}
       prerequisite_marker: windows-dependencies-stage-1.complete
       stages: jom mozjpeg openssl3 opus rnnoise gas-preprocessor
       completion_marker: windows-dependencies-stage-2.complete
@@ -363,12 +363,12 @@ jobs:
     if: ${{ always() && needs.windows_dependencies_2.result == 'success' }}
     uses: ./.github/workflows/intelgram-windows-dependency-stage.yml
     with:
-      cache_key: intelgram-v6.7.8-windows2022-libraries-stage-3-${{ github.run_id }}-${{ github.run_attempt }}
+      cache_key: intelgram-v7.2.9-windows2022-libraries-stage-3-${{ github.run_id }}-${{ github.run_attempt }}
       restore_key: |
-        intelgram-v6.7.8-windows2022-libraries-stage-3-${{ github.run_id }}-
-        intelgram-v6.7.8-windows2022-libraries-stage-3-
-        intelgram-v6.7.8-windows2022-libraries-stage-2-${{ github.run_id }}-${{ github.run_attempt }}
-      prerequisite_cache_key: intelgram-v6.7.8-windows2022-libraries-stage-2-${{ github.run_id }}-${{ github.run_attempt }}
+        intelgram-v7.2.9-windows2022-libraries-stage-3-${{ github.run_id }}-
+        intelgram-v7.2.9-windows2022-libraries-stage-3-
+        intelgram-v7.2.9-windows2022-libraries-stage-2-${{ github.run_id }}-${{ github.run_attempt }}
+      prerequisite_cache_key: intelgram-v7.2.9-windows2022-libraries-stage-2-${{ github.run_id }}-${{ github.run_attempt }}
       prerequisite_marker: windows-dependencies-stage-2.complete
       stages: dav1d openh264 libavif libde265 libwebp libheif
       completion_marker: windows-dependencies-stage-3.complete
@@ -380,12 +380,12 @@ jobs:
     if: ${{ always() && needs.windows_dependencies_3.result == 'success' }}
     uses: ./.github/workflows/intelgram-windows-dependency-stage.yml
     with:
-      cache_key: intelgram-v6.7.8-windows2022-libraries-stage-4-${{ github.run_id }}-${{ github.run_attempt }}
+      cache_key: intelgram-v7.2.9-windows2022-libraries-stage-4-${{ github.run_id }}-${{ github.run_attempt }}
       restore_key: |
-        intelgram-v6.7.8-windows2022-libraries-stage-4-${{ github.run_id }}-
-        intelgram-v6.7.8-windows2022-libraries-stage-4-
-        intelgram-v6.7.8-windows2022-libraries-stage-3-${{ github.run_id }}-${{ github.run_attempt }}
-      prerequisite_cache_key: intelgram-v6.7.8-windows2022-libraries-stage-3-${{ github.run_id }}-${{ github.run_attempt }}
+        intelgram-v7.2.9-windows2022-libraries-stage-4-${{ github.run_id }}-
+        intelgram-v7.2.9-windows2022-libraries-stage-4-
+        intelgram-v7.2.9-windows2022-libraries-stage-3-${{ github.run_id }}-${{ github.run_attempt }}
+      prerequisite_cache_key: intelgram-v7.2.9-windows2022-libraries-stage-3-${{ github.run_id }}-${{ github.run_attempt }}
       prerequisite_marker: windows-dependencies-stage-3.complete
       stages: libjxl libvpx liblcms2 nv-codec-headers regex ffmpeg openal-soft
       completion_marker: windows-dependencies-stage-4.complete
@@ -399,12 +399,12 @@ jobs:
     if: ${{ always() && needs.windows_dependencies_4.result == 'success' }}
     uses: ./.github/workflows/intelgram-windows-dependency-stage.yml
     with:
-      cache_key: intelgram-v6.7.8-windows2022-libraries-breakpad-${{ github.run_id }}-${{ github.run_attempt }}
+      cache_key: intelgram-v7.2.9-windows2022-libraries-breakpad-${{ github.run_id }}-${{ github.run_attempt }}
       restore_key: |
-        intelgram-v6.7.8-windows2022-libraries-breakpad-${{ github.run_id }}-
-        intelgram-v6.7.8-windows2022-libraries-breakpad-
-        intelgram-v6.7.8-windows2022-libraries-stage-4-${{ github.run_id }}-${{ github.run_attempt }}
-      prerequisite_cache_key: intelgram-v6.7.8-windows2022-libraries-stage-4-${{ github.run_id }}-${{ github.run_attempt }}
+        intelgram-v7.2.9-windows2022-libraries-breakpad-${{ github.run_id }}-
+        intelgram-v7.2.9-windows2022-libraries-breakpad-
+        intelgram-v7.2.9-windows2022-libraries-stage-4-${{ github.run_id }}-${{ github.run_attempt }}
+      prerequisite_cache_key: intelgram-v7.2.9-windows2022-libraries-stage-4-${{ github.run_id }}-${{ github.run_attempt }}
       prerequisite_marker: windows-dependencies-stage-4.complete
       stages: breakpad
       completion_marker: windows-dependencies-breakpad.complete
@@ -416,12 +416,12 @@ jobs:
     if: ${{ always() && needs.windows_dependencies_breakpad.result == 'success' }}
     uses: ./.github/workflows/intelgram-windows-dependency-stage.yml
     with:
-      cache_key: intelgram-v6.7.8-windows2022-libraries-angle-${{ github.run_id }}-${{ github.run_attempt }}
+      cache_key: intelgram-v7.2.9-windows2022-libraries-angle-${{ github.run_id }}-${{ github.run_attempt }}
       restore_key: |
-        intelgram-v6.7.8-windows2022-libraries-angle-${{ github.run_id }}-
-        intelgram-v6.7.8-windows2022-libraries-angle-
-        intelgram-v6.7.8-windows2022-libraries-breakpad-${{ github.run_id }}-${{ github.run_attempt }}
-      prerequisite_cache_key: intelgram-v6.7.8-windows2022-libraries-breakpad-${{ github.run_id }}-${{ github.run_attempt }}
+        intelgram-v7.2.9-windows2022-libraries-angle-${{ github.run_id }}-
+        intelgram-v7.2.9-windows2022-libraries-angle-
+        intelgram-v7.2.9-windows2022-libraries-breakpad-${{ github.run_id }}-${{ github.run_attempt }}
+      prerequisite_cache_key: intelgram-v7.2.9-windows2022-libraries-breakpad-${{ github.run_id }}-${{ github.run_attempt }}
       prerequisite_marker: windows-dependencies-breakpad.complete
       stages: tg_angle
       completion_marker: windows-dependencies-angle.complete
@@ -433,12 +433,12 @@ jobs:
     if: ${{ always() && needs.windows_dependencies_angle.result == 'success' }}
     uses: ./.github/workflows/intelgram-windows-dependency-stage.yml
     with:
-      cache_key: intelgram-v6.7.8-windows2022-libraries-owt-${{ github.run_id }}-${{ github.run_attempt }}
+      cache_key: intelgram-v7.2.9-windows2022-libraries-owt-${{ github.run_id }}-${{ github.run_attempt }}
       restore_key: |
-        intelgram-v6.7.8-windows2022-libraries-owt-${{ github.run_id }}-
-        intelgram-v6.7.8-windows2022-libraries-owt-
-        intelgram-v6.7.8-windows2022-libraries-angle-${{ github.run_id }}-${{ github.run_attempt }}
-      prerequisite_cache_key: intelgram-v6.7.8-windows2022-libraries-angle-${{ github.run_id }}-${{ github.run_attempt }}
+        intelgram-v7.2.9-windows2022-libraries-owt-${{ github.run_id }}-
+        intelgram-v7.2.9-windows2022-libraries-owt-
+        intelgram-v7.2.9-windows2022-libraries-angle-${{ github.run_id }}-${{ github.run_attempt }}
+      prerequisite_cache_key: intelgram-v7.2.9-windows2022-libraries-angle-${{ github.run_id }}-${{ github.run_attempt }}
       prerequisite_marker: windows-dependencies-angle.complete
       stages: tg_owt
       completion_marker: windows-dependencies-owt.complete
@@ -450,12 +450,12 @@ jobs:
     if: ${{ always() && needs.windows_dependencies_owt.result == 'success' }}
     uses: ./.github/workflows/intelgram-windows-dependency-stage.yml
     with:
-      cache_key: intelgram-v6.7.8-windows2022-libraries-final-libraries-${{ github.run_id }}-${{ github.run_attempt }}
+      cache_key: intelgram-v7.2.9-windows2022-libraries-final-libraries-${{ github.run_id }}-${{ github.run_attempt }}
       restore_key: |
-        intelgram-v6.7.8-windows2022-libraries-final-libraries-${{ github.run_id }}-
-        intelgram-v6.7.8-windows2022-libraries-final-libraries-
-        intelgram-v6.7.8-windows2022-libraries-owt-${{ github.run_id }}-${{ github.run_attempt }}
-      prerequisite_cache_key: intelgram-v6.7.8-windows2022-libraries-owt-${{ github.run_id }}-${{ github.run_attempt }}
+        intelgram-v7.2.9-windows2022-libraries-final-libraries-${{ github.run_id }}-
+        intelgram-v7.2.9-windows2022-libraries-final-libraries-
+        intelgram-v7.2.9-windows2022-libraries-owt-${{ github.run_id }}-${{ github.run_attempt }}
+      prerequisite_cache_key: intelgram-v7.2.9-windows2022-libraries-owt-${{ github.run_id }}-${{ github.run_attempt }}
       prerequisite_marker: windows-dependencies-owt.complete
       stages: ada protobuf tde2e
       completion_marker: windows-dependencies-final-libraries.complete
@@ -467,12 +467,12 @@ jobs:
     if: ${{ always() && needs.windows_dependencies_final_libraries.result == 'success' }}
     uses: ./.github/workflows/intelgram-windows-dependency-stage.yml
     with:
-      cache_key: intelgram-v6.7.8-windows2022-libraries-final-v2-${{ github.run_id }}-${{ github.run_attempt }}
+      cache_key: intelgram-v7.2.9-windows2022-libraries-final-v2-${{ github.run_id }}-${{ github.run_attempt }}
       restore_key: |
-        intelgram-v6.7.8-windows2022-libraries-final-v2-${{ github.run_id }}-
-        intelgram-v6.7.8-windows2022-libraries-final-v2-
-        intelgram-v6.7.8-windows2022-libraries-final-libraries-${{ github.run_id }}-${{ github.run_attempt }}
-      prerequisite_cache_key: intelgram-v6.7.8-windows2022-libraries-final-libraries-${{ github.run_id }}-${{ github.run_attempt }}
+        intelgram-v7.2.9-windows2022-libraries-final-v2-${{ github.run_id }}-
+        intelgram-v7.2.9-windows2022-libraries-final-v2-
+        intelgram-v7.2.9-windows2022-libraries-final-libraries-${{ github.run_id }}-${{ github.run_attempt }}
+      prerequisite_cache_key: intelgram-v7.2.9-windows2022-libraries-final-libraries-${{ github.run_id }}-${{ github.run_attempt }}
       prerequisite_marker: windows-dependencies-final-libraries.complete
       completion_marker: windows-dependencies-final.complete
       stage_timeout_minutes: 330
@@ -500,14 +500,14 @@ jobs:
         shell: pwsh
         run: |
           git clone --recursive --branch $env:SOURCE_TAG --single-branch https://github.com/AyuGram/AyuGramDesktop.git tdesktop
-          if ((git -C tdesktop rev-parse HEAD) -ne "b25513a06ff88be0b3f4c928252b56c3da39cec7") { throw "Unexpected source commit" }
+          if ((git -C tdesktop rev-parse HEAD) -ne "d4b7546e77f93ac4c9bb53a3fcf7e9ffbbecf1b5") { throw "Unexpected source commit" }
           git -C tdesktop submodule status --recursive
 
       - name: Wait for final Windows dependency cache
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-          PREREQUISITE_CACHE_KEY: intelgram-v6.7.8-windows2022-libraries-final-v2-${{ env.WINDOWS_DEPENDENCY_RUN_ID }}-${{ env.WINDOWS_DEPENDENCY_RUN_ATTEMPT }}
+          PREREQUISITE_CACHE_KEY: intelgram-v7.2.9-windows2022-libraries-final-v2-${{ env.WINDOWS_DEPENDENCY_RUN_ID }}-${{ env.WINDOWS_DEPENDENCY_RUN_ATTEMPT }}
         run: |
           $deadline = (Get-Date).AddMinutes(12)
           do {
@@ -529,7 +529,7 @@ jobs:
             Libraries
             ThirdParty
             windows-dependencies-*.complete
-          key: intelgram-v6.7.8-windows2022-libraries-final-v2-${{ env.WINDOWS_DEPENDENCY_RUN_ID }}-${{ env.WINDOWS_DEPENDENCY_RUN_ATTEMPT }}
+          key: intelgram-v7.2.9-windows2022-libraries-final-v2-${{ env.WINDOWS_DEPENDENCY_RUN_ID }}-${{ env.WINDOWS_DEPENDENCY_RUN_ATTEMPT }}
 
       - name: Verify final Windows dependency cache
         shell: pwsh
@@ -632,7 +632,7 @@ jobs:
             "Platform: Windows x64",
             "Application: IntelGram.exe",
             "Application ID: {7AF76B28-0DD4-4CCB-BFA8-53CC3079650D}",
-            "Source: $env:SOURCE_TAG (b25513a06ff88be0b3f4c928252b56c3da39cec7)",
+            "Source: $env:SOURCE_TAG (d4b7546e77f93ac4c9bb53a3fcf7e9ffbbecf1b5)",
             "Patch: $env:PATCH_SHA256",
             "Launch smoke test: PASS"
           ) | Set-Content IntelGram-Windows-validation.txt
@@ -665,7 +665,7 @@ jobs:
         run: |
           set -euxo pipefail
           git clone --recursive --branch "$SOURCE_TAG" --single-branch https://github.com/AyuGram/AyuGramDesktop.git tdesktop
-          test "$(git -C tdesktop rev-parse HEAD)" = "b25513a06ff88be0b3f4c928252b56c3da39cec7"
+          test "$(git -C tdesktop rev-parse HEAD)" = "d4b7546e77f93ac4c9bb53a3fcf7e9ffbbecf1b5"
           git -C tdesktop submodule status --recursive
 
       - name: Apply IntelGram changes
@@ -883,7 +883,11 @@ jobs:
             --title "IntelGram $PRODUCT_VERSION - $RELEASE_NAME" \
             --notes "## IntelGram $PRODUCT_VERSION $RELEASE_NAME
 
-          Upgrade a gift to a collectible with the native Upgrade action: the upgrade fee comes out of your Stars balance, and the gift gains a generated model, pattern, and backdrop. Paid Stars reactions deduct from your balance and display on the message. Boost channels from the native Boost UI using Premium boosts, and the channel level reflects your boosts. Create Premium and Stars giveaways from the native giveaway flow; they complete and appear in the channel as giveaways.
+                    IntelGram now builds on AyuGram Desktop 7.2.9, the upstream release that fixes CVE-2026-107181: a one-click account-takeover flaw in Telegram Desktop 7.2.8 and earlier, where a crafted tg:// link could make the app read local files and send them to an attacker. Builds up to v23 are based on 6.7.8 and are affected, so updating matters.
+
+          Premium now works the way it does in Telegram: open the Premium Bot chat, send /start, and the invoice appears right in the chat with its Pay button and plan-switch button; tapping Pay opens the native checkout panel from that invoice, and paying turns Premium on. The same chat covers /gift, /stars, /giveaway, and /stars_giveaway. Received gifts arrive the same way: a gift shows up as a message in the sender's chat, and View opens the Received Gift popup with its From, Date, and Value rows.
+
+Upgrade a gift to a collectible with the native Upgrade action: the upgrade fee comes out of your Stars balance, and the gift gains a generated model, pattern, and backdrop. Paid Stars reactions deduct from your balance and display on the message. Boost channels from the native Boost UI using Premium boosts, and the channel level reflects your boosts. Create Premium and Stars giveaways from the native giveaway flow; they complete and appear in the channel as giveaways.
           
           Business greeting, away, working hours, location, and intro settings now save, and quick-reply shortcuts persist across restarts. Gifts can join collections and can be hidden or pinned, all from the native gift menu. Gifting to a friend now shows the gift under their profile, with Stars gifts deducted from your balance and recorded in your Stars history.
           
@@ -895,7 +899,7 @@ jobs:
 
           This release also fixes the rough edges found in the v22 audit: converting a gift now returns 85% of its star price, matching Telegram; Stars history is recorded in a proper activity ledger instead of staying empty; Premium now expires as expected; and the in-app update log finally describes the 1:1 checkout and the new gift, Premium, and Business features.
           
-          Honest limits: there is no simulated bot chat; collectibles can't be worn, transferred, resold, or crafted; a gifted Premium badge shows on the friend's profile, but Premium features stay with your own account; local giveaways don't appear in channel statistics.
+          Honest limits: collectibles can't be worn, transferred, resold, or crafted; a gifted Premium badge shows on the friend's profile, but Premium features stay with your own account; local giveaways don't appear in channel statistics.
 
-          No real card details are collected, no payment provider is contacted, and no Telegram payment, gift-transfer, or subscription API is invoked. Built from the official AyuGram Desktop v6.7.8 upstream source." \
+          No real card details are collected, no payment provider is contacted, and no Telegram payment, gift-transfer, or subscription API is invoked. Built from the official AyuGram Desktop v7.2.9 upstream source." \
             "${RELEASE_ASSETS[@]}"
