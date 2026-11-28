@@ -24,10 +24,10 @@ jobs:
     name: Resume Windows dependencies 9 of 9
     uses: ./.github/workflows/intelgram-windows-dependency-stage.yml
     with:
-      cache_key: intelgram-v6.7.8-windows2022-libraries-final-v2-${{ github.run_id }}-${{ github.run_attempt }}
+      cache_key: intelgram-v7.2.9-windows2022-libraries-final-v2-${{ github.run_id }}-${{ github.run_attempt }}
       restore_key: |
-        intelgram-v6.7.8-windows2022-libraries-final-v2-${{ inputs.source_run_id }}-${{ inputs.source_run_attempt }}
-      prerequisite_cache_key: intelgram-v6.7.8-windows2022-libraries-final-v2-${{ inputs.source_run_id }}-${{ inputs.source_run_attempt }}
+        intelgram-v7.2.9-windows2022-libraries-final-v2-${{ inputs.source_run_id }}-${{ inputs.source_run_attempt }}
+      prerequisite_cache_key: intelgram-v7.2.9-windows2022-libraries-final-v2-${{ inputs.source_run_id }}-${{ inputs.source_run_attempt }}
       prerequisite_marker: windows-dependencies-final-libraries.complete
       completion_marker: windows-dependencies-final.complete
       stage_timeout_minutes: 330
