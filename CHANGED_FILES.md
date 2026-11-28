@@ -1,16 +1,14 @@
 # IntelGram Changed Source Files
 
 This manifest lists every source-tree path changed by the complete IntelGram
-patch relative to official AyuGram Desktop `v6.7.8` commit
-`b25513a06ff88be0b3f4c928252b56c3da39cec7`.
+patch relative to official AyuGram Desktop `v7.2.9` commit
+`d4b7546e77f93ac4c9bb53a3fcf7e9ffbbecf1b5`.
 
 Patch SHA-256:
-`f7ee0e76cfe3cf574bddeb52f71ef5bd41f21aa773bc4379846676e2065eddca`
+`7f1182d34230a4dac0ac23182784b3c508cc9d749ded8e0123dd1560a5c0578b`
 
 ## Added
 
-- `Telegram/Resources/art/ayu/telegram/app.png`
-- `Telegram/Resources/art/ayu/telegram/app_icon.ico`
 - `Telegram/SourceFiles/ayu/data/intelgram_export.cpp`
 - `Telegram/SourceFiles/ayu/data/intelgram_export.h`
 - `Telegram/SourceFiles/ayu/data/intelgram_vault.cpp`
@@ -27,15 +25,17 @@ Patch SHA-256:
 - `Telegram/SourceFiles/ayu/ui/settings/settings_visual_effects.h`
 - `Telegram/SourceFiles/ayu/ui/visual_effects.cpp`
 - `Telegram/SourceFiles/ayu/ui/visual_effects.h`
-- `Telegram/Telegram/AppIcon-Telegram.icon/Assets/app.png`
 - `Telegram/Telegram/AppIcon-Telegram.icon/icon.json`
 
 ## Modified
 
 - `.gitmodules`
 - `Telegram/CMakeLists.txt`
+- `Telegram/Resources/art/ayu/telegram/app.png`
+- `Telegram/Resources/art/ayu/telegram/app_icon.ico`
 - `Telegram/Resources/langs/lang.strings`
 - `Telegram/Resources/qrc/ayu/ayu.qrc`
+- `Telegram/SourceFiles/api/api_bot.cpp`
 - `Telegram/SourceFiles/api/api_premium_option.cpp`
 - `Telegram/SourceFiles/api/api_views.cpp`
 - `Telegram/SourceFiles/apiwrap.cpp`
@@ -60,7 +60,6 @@ Patch SHA-256:
 - `Telegram/SourceFiles/ayu/utils/telegram_helpers.cpp`
 - `Telegram/SourceFiles/ayu/utils/telegram_helpers.h`
 - `Telegram/SourceFiles/boxes/about_box.cpp`
-- `Telegram/SourceFiles/boxes/gift_credits_box.cpp`
 - `Telegram/SourceFiles/boxes/gift_premium_box.cpp`
 - `Telegram/SourceFiles/boxes/peers/edit_peer_color_box.cpp`
 - `Telegram/SourceFiles/boxes/peers/prepare_short_info_box.cpp`
@@ -86,15 +85,16 @@ Patch SHA-256:
 - `Telegram/SourceFiles/data/data_user.cpp`
 - `Telegram/SourceFiles/dialogs/dialogs_inner_widget.cpp`
 - `Telegram/SourceFiles/dialogs/dialogs_row.cpp`
-- `Telegram/SourceFiles/dialogs/dialogs_top_bar_suggestion.cpp`
 - `Telegram/SourceFiles/dialogs/dialogs_widget.cpp`
 - `Telegram/SourceFiles/dialogs/dialogs_widget.h`
+- `Telegram/SourceFiles/dialogs/suggestions/suggestion_low_credits_subs.cpp`
 - `Telegram/SourceFiles/dialogs/ui/dialogs_video_userpic.cpp`
 - `Telegram/SourceFiles/history/history_inner_widget.cpp`
 - `Telegram/SourceFiles/history/history_item.cpp`
 - `Telegram/SourceFiles/history/history_item_helpers.cpp`
 - `Telegram/SourceFiles/history/history_widget.cpp`
 - `Telegram/SourceFiles/history/view/controls/history_view_compose_controls.cpp`
+- `Telegram/SourceFiles/history/view/controls/history_view_top_controls.cpp`
 - `Telegram/SourceFiles/history/view/history_view_about_view.cpp`
 - `Telegram/SourceFiles/history/view/history_view_chat_section.cpp`
 - `Telegram/SourceFiles/history/view/history_view_context_menu.cpp`
@@ -118,6 +118,7 @@ Patch SHA-256:
 - `Telegram/SourceFiles/intro/intro_widget.cpp`
 - `Telegram/SourceFiles/main/main_session.cpp`
 - `Telegram/SourceFiles/media/view/media_view_overlay_widget.cpp`
+- `Telegram/SourceFiles/payments/payments_checkout_process.cpp`
 - `Telegram/SourceFiles/payments/payments_non_panel_process.cpp`
 - `Telegram/SourceFiles/payments/payments_reaction_process.cpp`
 - `Telegram/SourceFiles/platform/linux/main_window_linux.cpp`
@@ -155,4 +156,5 @@ Patch SHA-256:
 - `Telegram/SourceFiles/window/window_peer_menu.cpp`
 - `Telegram/SourceFiles/window/window_session_controller.cpp`
 - `Telegram/SourceFiles/window/window_session_controller.h`
+- `Telegram/Telegram/AppIcon-Telegram.icon/Assets/app.png`
 - `Telegram/lib_ui`
