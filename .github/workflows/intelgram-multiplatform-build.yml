@@ -883,11 +883,11 @@ jobs:
             --title "IntelGram $PRODUCT_VERSION - $RELEASE_NAME" \
             --notes "## IntelGram $PRODUCT_VERSION $RELEASE_NAME
 
-                    IntelGram now builds on AyuGram Desktop 7.2.9, the upstream release that fixes CVE-2026-107181: a one-click account-takeover flaw in Telegram Desktop 7.2.8 and earlier, where a crafted tg:// link could make the app read local files and send them to an attacker. Builds up to v23 are based on 6.7.8 and are affected, so updating matters.
+          IntelGram now builds on AyuGram Desktop 7.2.9, the upstream release that fixes CVE-2026-107181: a one-click account-takeover flaw in Telegram Desktop 7.2.8 and earlier, where a crafted tg:// link could make the app read local files and send them to an attacker. Builds up to v23 are based on 6.7.8 and are affected, so updating matters.
 
           Premium now works the way it does in Telegram: open the Premium Bot chat, send /start, and the invoice appears right in the chat with its Pay button and plan-switch button; tapping Pay opens the native checkout panel from that invoice, and paying turns Premium on. The same chat covers /gift, /stars, /giveaway, and /stars_giveaway. Received gifts arrive the same way: a gift shows up as a message in the sender's chat, and View opens the Received Gift popup with its From, Date, and Value rows.
 
-Upgrade a gift to a collectible with the native Upgrade action: the upgrade fee comes out of your Stars balance, and the gift gains a generated model, pattern, and backdrop. Paid Stars reactions deduct from your balance and display on the message. Boost channels from the native Boost UI using Premium boosts, and the channel level reflects your boosts. Create Premium and Stars giveaways from the native giveaway flow; they complete and appear in the channel as giveaways.
+          Upgrade a gift to a collectible with the native Upgrade action: the upgrade fee comes out of your Stars balance, and the gift gains a generated model, pattern, and backdrop. Paid Stars reactions deduct from your balance and display on the message. Boost channels from the native Boost UI using Premium boosts, and the channel level reflects your boosts. Create Premium and Stars giveaways from the native giveaway flow; they complete and appear in the channel as giveaways.
           
           Business greeting, away, working hours, location, and intro settings now save, and quick-reply shortcuts persist across restarts. Gifts can join collections and can be hidden or pinned, all from the native gift menu. Gifting to a friend now shows the gift under their profile, with Stars gifts deducted from your balance and recorded in your Stars history.
           
