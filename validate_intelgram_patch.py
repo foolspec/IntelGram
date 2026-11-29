@@ -7,8 +7,8 @@ import pathlib
 import subprocess
 import sys
 
-BASELINE = "b25513a06ff88be0b3f4c928252b56c3da39cec7"
-LIB_UI_COMMIT = "b9a30917daf2bd8fdc17ccd9682acca178882b7b"
+BASELINE = "d4b7546e77f93ac4c9bb53a3fcf7e9ffbbecf1b5"
+LIB_UI_COMMIT = "5b377b7d252f831552854fcd9a23ca1a18cd50aa"
 TELEGRAM_MAC_ICON_SHA256 = (
     "b82ae7291bd5fe75257ba7b10f04eb720aa1bd07a233a3e9f4998db6e4b2d3b0"
 )
@@ -364,7 +364,7 @@ def main() -> None:
         "Telegram/SourceFiles/history/view/history_view_top_bar_widget.cpp": (
             "Ayu::LocalProfileBotVerifyDetails(namePeer)",
         ),
-        "Telegram/SourceFiles/info/profile/info_profile_inner_widget.cpp": (
+        "Telegram/SourceFiles/info/profile/info_profile_badge.cpp": (
             "Ayu::LocalProfileBotVerifyDetails(peer)",
         ),
         "Telegram/SourceFiles/platform/mac/specific_mac.mm": (
@@ -385,7 +385,7 @@ def main() -> None:
         ),
         "Telegram/SourceFiles/platform/mac/global_menu_mac.mm": (
             "if (!Ayu::DiscreetModeEnabled())",
-            "if (_ghostMode) {\n\t\tconst auto ghost = resolveGhostSettings();",
+            "if (_ghostMode) {\n\t\tif (const auto ghost = resolveGhostSettings()) {",
         ),
         "Telegram/SourceFiles/platform/win/specific_win.cpp": (
             "DwmSetWindowAttribute",
