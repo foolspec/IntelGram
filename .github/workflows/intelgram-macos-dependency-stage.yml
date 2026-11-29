@@ -46,7 +46,8 @@ jobs:
       HOMEBREW_NO_INSTALL_CLEANUP: "1"
     steps:
       - name: Install documented tools
-        run: brew install automake wget pkg-config gnu-tar nasm meson coreutils
+        run: brew install automake wget pkg-config gnu-tar nasm meson coreutils libtool
+        ln -sf "$(brew --prefix libtool)/bin/glibtoolize" "$(brew --prefix)/bin/libtoolize"
 
       - name: Clone official source
         run: |
