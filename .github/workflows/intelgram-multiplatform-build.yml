@@ -724,13 +724,14 @@ jobs:
           grep -F -- 'cmake --build ../out --config "${CONFIG:-Release}" -- -k 0' \
             tdesktop/Telegram/build/docker/centos_env/build.sh
           docker pull ghcr.io/telegramdesktop/tdesktop/centos_env:latest
-          mkdir -p "$GITHUB_WORKSPACE/ada" "$GITHUB_WORKSPACE/protobuf"
+          mkdir -p "$GITHUB_WORKSPACE/ada" "$GITHUB_WORKSPACE/protobuf" "$GITHUB_WORKSPACE/tlottie"
           docker run --rm -i \
             -u "$(id -u)" \
             -e CMAKE_BUILD_PARALLEL_LEVEL=3 \
             -v "$GITHUB_WORKSPACE/tdesktop:/usr/src/tdesktop" \
             -v "$GITHUB_WORKSPACE/ada:/work/ada" \
             -v "$GITHUB_WORKSPACE/protobuf:/work/protobuf" \
+            -v "$GITHUB_WORKSPACE/tlottie:/work/tlottie" \
             ghcr.io/telegramdesktop/tdesktop/centos_env:latest \
             bash -eux <<'CONTAINER_EOS'
           mkdir -p /work/ada
@@ -772,6 +773,30 @@ jobs:
             find /work/protobuf/install -type f \( -name 'protobuf-config.cmake' -o -name 'protobufConfig.cmake' \) -print -quit > /work/protobuf/config-path.txt
             test -s /work/protobuf/config-path.txt
           fi
+          if [ ! -s /work/tlottie/config-path.txt ]; then
+          rm -rf /work/tlottie/src /work/tlottie/patches /work/tlottie/install /work/tlottie/rustup /work/tlottie/cargo
+          export RUSTUP_HOME=/work/tlottie/rustup
+          export CARGO_HOME=/work/tlottie/cargo
+          wget -q -O /work/tlottie/rustup-init.sh https://sh.rustup.rs
+          sh /work/tlottie/rustup-init.sh -y --no-modify-path --profile minimal --default-toolchain 1.96.1
+          rm /work/tlottie/rustup-init.sh
+          export RUSTUP_TOOLCHAIN=1.96.1
+          export PATH="$CARGO_HOME/bin:$PATH"
+          git init /work/tlottie/patches
+          git -C /work/tlottie/patches remote add origin https://github.com/desktop-app/patches.git
+          git -C /work/tlottie/patches fetch --depth=1 origin 519aaa084608fa6f9a2bfbd1959d133c44d94227
+          git -C /work/tlottie/patches reset --hard FETCH_HEAD
+          git init /work/tlottie/src
+          git -C /work/tlottie/src remote add origin https://github.com/dkaraush/tlottie.git
+          git -C /work/tlottie/src fetch --depth=1 origin 31f1b542f88e7b4be9a01e749920d857535fc715
+          git -C /work/tlottie/src reset --hard FETCH_HEAD
+          git -C /work/tlottie/src apply /work/tlottie/patches/tlottie.patch
+          (cd /work/tlottie/src && cargo rustc --lib --release --locked --features c-api --crate-type staticlib --target x86_64-unknown-linux-gnu)
+          mkdir -p /work/tlottie/install/lib /work/tlottie/install/include/tlottie
+          objcopy --strip-debug /work/tlottie/src/target/x86_64-unknown-linux-gnu/release/libtlottie.a /work/tlottie/install/lib/libtlottie.a
+          cp /work/tlottie/src/include/tlottie.h /work/tlottie/install/include/tlottie/tlottie.h
+          echo "/work/tlottie/install" > /work/tlottie/config-path.txt
+          fi
           ADA_CONFIG="$(cat /work/ada/config-path.txt)"
           ADA_DIR="$(dirname "$ADA_CONFIG")"
           PROTOBUF_CONFIG="$(cat /work/protobuf/config-path.txt)"
@@ -786,7 +811,9 @@ jobs:
             -D protobuf_DIR="$PROTOBUF_DIR" \
             -D absl_DIR=/work/protobuf/install/lib/cmake/absl \
             -D utf8_range_DIR=/work/protobuf/install/lib/cmake/utf8_range \
-            -D PROTOBUF_PROTOC_EXECUTABLE=/work/protobuf/install/bin/protoc
+            -D PROTOBUF_PROTOC_EXECUTABLE=/work/protobuf/install/bin/protoc \
+            -D DESKTOP_APP_TLOTTIE_LIBRARY=/work/tlottie/install/lib/libtlottie.a \
+            -D DESKTOP_APP_TLOTTIE_INCLUDE_DIR=/work/tlottie/install/include/tlottie
           CONTAINER_EOS
 
       - name: Verify, launch, and package
