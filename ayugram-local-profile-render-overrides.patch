@@ -3768,7 +3768,7 @@ index 000000000..b4fbcfb3d
 +} // namespace IntelGram::Export
 diff --git a/Telegram/SourceFiles/ayu/data/intelgram_vault.cpp b/Telegram/SourceFiles/ayu/data/intelgram_vault.cpp
 new file mode 100644
-index 000000000..e5c4d1713
+index 000000000..e8e35ffab
 --- /dev/null
 +++ b/Telegram/SourceFiles/ayu/data/intelgram_vault.cpp
 @@ -0,0 +1,1809 @@
@@ -3884,7 +3884,7 @@ index 000000000..e5c4d1713
 +[[nodiscard]] bool IsProtected(not_null<HistoryItem *> item) {
 +	const auto media = item->media();
 +	return item->forbidsSaving() || !item->history()->peer->allowsForwarding()
-+		|| item->ttlDestroyAt() || item->unsupportedTTL() || (media && media->ttlSeconds());
++		|| item->ttlDestroyAt() || (media && media->ttlSeconds());
 +}
 +
 +[[nodiscard]] QString DialogType(not_null<PeerData *> peer) {
@@ -5827,31 +5827,29 @@ index 000000000..b38fa07a8
 +
 +} // namespace IntelGram::Vault
 diff --git a/Telegram/SourceFiles/ayu/data/messages_storage.cpp b/Telegram/SourceFiles/ayu/data/messages_storage.cpp
-index 8a658cd55..e2bc01e65 100644
+index 8a658cd55..e21cb3b02 100644
 --- a/Telegram/SourceFiles/ayu/data/messages_storage.cpp
 +++ b/Telegram/SourceFiles/ayu/data/messages_storage.cpp
-@@ -85,6 +85,13 @@ void map(not_null<HistoryItem*> item, AyuMessageBase &message) {
+@@ -85,6 +85,12 @@ void map(not_null<HistoryItem*> item, AyuMessageBase &message) {
  }
  
  void addEditedMessage(not_null<HistoryItem *> item) {
 +	if (item->forbidsSaving()
 +		|| !item->history()->peer->allowsForwarding()
 +		|| item->ttlDestroyAt()
-+		|| item->unsupportedTTL()
 +		|| (item->media() && item->media()->ttlSeconds())) {
 +		return;
 +	}
  	EditedMessage message;
  	map(item, message);
  
-@@ -112,6 +119,13 @@ bool hasRevisions(not_null<HistoryItem*> item) {
+@@ -112,6 +118,12 @@ bool hasRevisions(not_null<HistoryItem*> item) {
  }
  
  void addDeletedMessage(not_null<HistoryItem*> item) {
 +	if (item->forbidsSaving()
 +		|| !item->history()->peer->allowsForwarding()
 +		|| item->ttlDestroyAt()
-+		|| item->unsupportedTTL()
 +		|| (item->media() && item->media()->ttlSeconds())) {
 +		return;
 +	}
@@ -5997,7 +5995,7 @@ index 66059b446..29dea0703 100644
  imageViewPadding: margins(22px, 10px, 22px, 10px);
  imageViewInnerPadding: margins(16px, 16px, 16px, 16px);
 diff --git a/Telegram/SourceFiles/ayu/ui/context_menu/context_menu.cpp b/Telegram/SourceFiles/ayu/ui/context_menu/context_menu.cpp
-index cd3747cc6..d81e69e3e 100644
+index cd3747cc6..a192504f3 100644
 --- a/Telegram/SourceFiles/ayu/ui/context_menu/context_menu.cpp
 +++ b/Telegram/SourceFiles/ayu/ui/context_menu/context_menu.cpp
 @@ -11,12 +11,15 @@
@@ -6024,7 +6022,7 @@ index cd3747cc6..d81e69e3e 100644
  #include "history/history_item_components.h"
  #include "history/view/history_view_context_menu.h"
  #include "history/view/history_view_element.h"
-@@ -42,15 +46,28 @@
+@@ -42,15 +46,27 @@
  #include "styles/style_layers.h"
  #include "styles/style_menu_icons.h"
  #include "ui/boxes/confirm_box.h"
@@ -6046,14 +6044,13 @@ index cd3747cc6..d81e69e3e 100644
 +		&& (item->forbidsSaving()
 +			|| !item->history()->peer->allowsForwarding()
 +			|| item->ttlDestroyAt()
-+			|| item->unsupportedTTL()
 +			|| (item->media() && item->media()->ttlSeconds()));
 +}
 +
  Fn<void()> ClearDeletedMessagesHandler(not_null<Window::SessionController*> controller, not_null<PeerData*> peer, ID topicId) {
  	return [=] {
  		controller->show(Ui::MakeConfirmBox({
-@@ -253,6 +270,8 @@ void AddAyuGramActions(PeerData *peerData,
+@@ -253,6 +269,8 @@ void AddAyuGramActions(PeerData *peerData,
  							   const Window::PeerMenuCallback &addCallback) {
  	if (!peerData) {
  		return;
@@ -6062,7 +6059,7 @@ index cd3747cc6..d81e69e3e 100644
  	}
  
  	const auto &settings = AyuSettings::getInstance();
-@@ -260,7 +279,8 @@ void AddAyuGramActions(PeerData *peerData,
+@@ -260,7 +278,8 @@ void AddAyuGramActions(PeerData *peerData,
  	const auto showFilters = settings.filtersEnabled()
  		&& (!user || user->isBot());
  	const auto saveDeletedMessages = settings.saveDeletedMessages();
@@ -6072,7 +6069,7 @@ index cd3747cc6..d81e69e3e 100644
  		return;
  	}
  
-@@ -268,11 +288,28 @@ void AddAyuGramActions(PeerData *peerData,
+@@ -268,11 +287,28 @@ void AddAyuGramActions(PeerData *peerData,
  	const auto topicId = topic ? topic->rootId().bare : 0;
  
  	addCallback(Window::PeerMenuCallback::Args{
@@ -6102,7 +6099,7 @@ index cd3747cc6..d81e69e3e 100644
  			if (showFilters) {
  				addAction(
  					tr::ayu_ViewFiltersMenuText(tr::now),
-@@ -285,7 +322,6 @@ void AddAyuGramActions(PeerData *peerData,
+@@ -285,7 +321,6 @@ void AddAyuGramActions(PeerData *peerData,
  					},
  					&st::menuIconAddToFolder);
  			}
@@ -6110,7 +6107,7 @@ index cd3747cc6..d81e69e3e 100644
  			if (filteredToggleShown) {
  				addAction(
  					*filteredToggleShown
-@@ -487,7 +523,17 @@ void AddDeleteOwnMessagesAction(PeerData *peerData,
+@@ -487,7 +522,17 @@ void AddDeleteOwnMessagesAction(PeerData *peerData,
  }
  
  void AddHistoryAction(not_null<Ui::PopupMenu*> menu, HistoryItem *item) {
@@ -6129,7 +6126,7 @@ index cd3747cc6..d81e69e3e 100644
  		return;
  	}
  
-@@ -513,13 +559,103 @@ void AddHistoryAction(not_null<Ui::PopupMenu*> menu, HistoryItem *item) {
+@@ -513,13 +558,103 @@ void AddHistoryAction(not_null<Ui::PopupMenu*> menu, HistoryItem *item) {
  		&st::ayuEditsHistoryIcon);
  }
  
@@ -6234,7 +6231,7 @@ index cd3747cc6..d81e69e3e 100644
  		return;
  	}
  
-@@ -983,7 +1119,7 @@ void AddCreateFilterAction(not_null<Ui::PopupMenu*> menu,
+@@ -983,7 +1118,7 @@ void AddCreateFilterAction(not_null<Ui::PopupMenu*> menu,
  		return;
  	}
  
@@ -15839,7 +15836,7 @@ index 000000000..fb06376f2
 +
 +} // namespace Ayu::VisualEffects
 diff --git a/Telegram/SourceFiles/ayu/utils/telegram_helpers.cpp b/Telegram/SourceFiles/ayu/utils/telegram_helpers.cpp
-index 5d80efc03..ddecd8523 100644
+index 5d80efc03..c670094d5 100644
 --- a/Telegram/SourceFiles/ayu/utils/telegram_helpers.cpp
 +++ b/Telegram/SourceFiles/ayu/utils/telegram_helpers.cpp
 @@ -13,6 +13,7 @@
@@ -15991,7 +15988,7 @@ index 5d80efc03..ddecd8523 100644
  					window->activate();
  				});
  		} else {
-@@ -719,6 +769,14 @@ bool isMessageSavable(const not_null<HistoryItem*> item) {
+@@ -719,6 +769,13 @@ bool isMessageSavable(const not_null<HistoryItem*> item) {
  	if (!settings.saveDeletedMessages()) {
  		return false;
  	}
@@ -15999,14 +15996,13 @@ index 5d80efc03..ddecd8523 100644
 +	if (item->forbidsSaving()
 +		|| !item->history()->peer->allowsForwarding()
 +		|| item->ttlDestroyAt()
-+		|| item->unsupportedTTL()
 +		|| (media && media->ttlSeconds())) {
 +		return false;
 +	}
  
  	if (const auto possiblyBot = item->history()->peer->asUser()) {
  		return !possiblyBot->isBot() || (settings.saveForBots() && possiblyBot->isBot());
-@@ -727,6 +785,7 @@ bool isMessageSavable(const not_null<HistoryItem*> item) {
+@@ -727,6 +784,7 @@ bool isMessageSavable(const not_null<HistoryItem*> item) {
  }
  
  void processMessageDelete(not_null<HistoryItem*> item) {
@@ -16014,7 +16010,7 @@ index 5d80efc03..ddecd8523 100644
  	if (!isMessageSavable(item)) {
  		item->destroy();
  	} else {
-@@ -1460,7 +1519,8 @@ void getUserRegistrationDateInner(
+@@ -1460,7 +1518,8 @@ void getUserRegistrationDateInner(
  void getUserRegistrationDate(not_null<UserData*> user, Fn<void(TextWithEntities)> callback) {
  	const auto session = &user->session();
  	const auto selfId = getDialogIdFromPeer(session->user());
@@ -19755,7 +19751,7 @@ index f0c7b1a7e..94d5b61d5 100644
  		return;
  	}
 diff --git a/Telegram/SourceFiles/history/view/history_view_context_menu.cpp b/Telegram/SourceFiles/history/view/history_view_context_menu.cpp
-index 490737b6b..fd288f4ac 100644
+index 490737b6b..992881814 100644
 --- a/Telegram/SourceFiles/history/view/history_view_context_menu.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_context_menu.cpp
 @@ -123,8 +123,13 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -19941,14 +19937,13 @@ index 490737b6b..fd288f4ac 100644
  	AddReplyToMessageAction(result, request, list);
  	if (item) {
  		const auto media = item->media();
-@@ -3087,7 +3210,10 @@ TextWithEntities TransribedText(not_null<HistoryItem*> item) {
+@@ -3087,7 +3210,9 @@ TextWithEntities TransribedText(not_null<HistoryItem*> item) {
  }
  
  bool ItemHasTtl(HistoryItem *item) {
 -	return false; // AyuGram: allow downloading files with ttl
 +	return item
-+		&& (item->unsupportedTTL()
-+			|| item->ttlDestroyAt()
++		&& (item->ttlDestroyAt()
 +			|| (item->media() && item->media()->ttlSeconds()));
  }
  
@@ -23029,7 +23024,7 @@ index d4f58c136..512cb139c 100644
  		parent,
  		rpl::duplicate(text),
 diff --git a/Telegram/SourceFiles/settings/sections/settings_main.cpp b/Telegram/SourceFiles/settings/sections/settings_main.cpp
-index 8b962d55c..54754a3a6 100644
+index 8b962d55c..4d6212fc9 100644
 --- a/Telegram/SourceFiles/settings/sections/settings_main.cpp
 +++ b/Telegram/SourceFiles/settings/sections/settings_main.cpp
 @@ -9,6 +9,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -23081,11 +23076,10 @@ index 8b962d55c..54754a3a6 100644
  		_idText = value.text;
  		updateIdText();
  	}, lifetime());
-@@ -307,9 +308,8 @@ void Cover::initViewers() {
- 		if (_controller->showFrozenError()) {
+@@ -308,8 +309,8 @@ void Cover::initViewers() {
  			return;
  		}
--		const auto username = _user->username();
+ 		const auto username = _user->username();
 -		if (username.isEmpty()) {
 -			_controller->show(Box(UsernamesBox, _user));
 +		if (Ayu::LocalProfileUsernameActive(_user)) {
@@ -23093,7 +23087,7 @@ index 8b962d55c..54754a3a6 100644
  		} else {
  			QGuiApplication::clipboard()->setText(
  				_user->session().createInternalLinkFull(username));
-@@ -390,15 +390,17 @@ void BuildSectionButtons(SectionBuilder &builder) {
+@@ -390,15 +391,17 @@ void BuildSectionButtons(SectionBuilder &builder) {
  	const auto controller = builder.controller();
  	const auto showOther = builder.showOther();
  
@@ -23120,7 +23114,7 @@ index 8b962d55c..54754a3a6 100644
  
  	if (!session->supportMode()) {
  		builder.addSectionButton({
-@@ -555,10 +557,10 @@ void BuildPremiumSection(SectionBuilder &builder) {
+@@ -555,10 +558,10 @@ void BuildPremiumSection(SectionBuilder &builder) {
  	builder.addPremiumButton({
  		.id = u"main/credits"_q,
  		.title = tr::lng_settings_credits(),
@@ -23338,7 +23332,7 @@ index 894e07c35..a46e4f9d8 100644
  	bool showPromo = false;
  };
 diff --git a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
-index bffdc9f50..942f07213 100644
+index bffdc9f50..82b65ce84 100644
 --- a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 +++ b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 @@ -12,6 +12,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -23489,7 +23483,7 @@ index bffdc9f50..942f07213 100644
  void AddViewMediaHandler(
  		not_null<Ui::RpWidget*> thumb,
  		std::shared_ptr<ChatHelpers::Show> show,
-@@ -369,57 +442,1404 @@ void AddViewMediaHandler(
+@@ -369,57 +442,1405 @@ void AddViewMediaHandler(
  				state->over = true;
  				state->pressed = true;
  			}
@@ -24599,7 +24593,8 @@ index bffdc9f50..942f07213 100644
 +		MTP_int(0),
 +		MTPStarGiftBackground());
 +	using ActionFlag = MTPDmessageActionStarGift::Flag;
-+	auto actionFlags = ActionFlag::f_convert_stars;
++	MTPDmessageActionStarGift::Flags actionFlags
++		= ActionFlag::f_convert_stars;
 +	if (!record.hidden) {
 +		actionFlags |= ActionFlag::f_saved;
 +	}
@@ -24939,7 +24934,7 @@ index bffdc9f50..942f07213 100644
  
  void AddMiniStars(
  		not_null<Ui::VerticalLayout*> content,
-@@ -503,6 +1923,29 @@ void FillCreditOptions(
+@@ -503,6 +1924,29 @@ void FillCreditOptions(
  		std::vector<Data::CreditTopupOption> preloadedTopupOptions,
  		bool dark,
  		PeerId spendPurposePeerId) {
@@ -24969,7 +24964,7 @@ index bffdc9f50..942f07213 100644
  	const auto options = container->add(
  		object_ptr<Ui::SlideWrap<Ui::VerticalLayout>>(
  			container,
-@@ -621,7 +2064,7 @@ void FillCreditOptions(
+@@ -621,7 +2065,7 @@ void FillCreditOptions(
  		const auto buttonHeight = st.height + rect::m::sum::v(st.padding);
  		const auto minCredits = (!options.empty()
  				&& (minimumCredits > CreditsAmount(options.back().credits)))
@@ -24978,7 +24973,7 @@ index bffdc9f50..942f07213 100644
  			: minimumCredits;
  		for (auto i = 0; i < options.size(); i++) {
  			const auto &option = options[i];
-@@ -686,7 +2129,69 @@ void FillCreditOptions(
+@@ -686,7 +2130,69 @@ void FillCreditOptions(
  					width - price->width() - st.padding.left(),
  					buttonHeight);
  			}, button->lifetime());
@@ -25048,7 +25043,7 @@ index bffdc9f50..942f07213 100644
  				const auto invoice = Payments::InvoiceCredits{
  					.session = &show->session(),
  					.randomId = UniqueIdFromOption(option),
-@@ -741,7 +2246,9 @@ void FillCreditOptions(
+@@ -741,7 +2247,9 @@ void FillCreditOptions(
  	using ApiOptions = Api::CreditsTopupOptions;
  	const auto apiCredits = content->lifetime().make_state<ApiOptions>(peer);
  
@@ -25059,7 +25054,7 @@ index bffdc9f50..942f07213 100644
  		if (preloadedTopupOptions.empty()) {
  			fillLoading();
  			std::move(showFinishes) | rpl::on_next([=] {
-@@ -761,12 +2268,14 @@ void FillCreditOptions(
+@@ -761,12 +2269,14 @@ void FillCreditOptions(
  		}
  	}
  
@@ -25080,7 +25075,7 @@ index bffdc9f50..942f07213 100644
  }
  
  [[nodiscard]] object_ptr<Ui::FlatLabel> CreateCreditsTermsLabel(
-@@ -1044,6 +2553,22 @@ void ProcessReceivedSubscriptions(
+@@ -1044,6 +2554,22 @@ void ProcessReceivedSubscriptions(
  	// (owner->isChannel() && !owner->asChannel()->canTransferGifts());
  }
  
@@ -25103,7 +25098,7 @@ index bffdc9f50..942f07213 100644
  void FillUniqueGiftMenu(
  		std::shared_ptr<ChatHelpers::Show> show,
  		not_null<Ui::PopupMenu*> menu,
-@@ -1092,7 +2617,10 @@ void FillUniqueGiftMenu(
+@@ -1092,7 +2618,10 @@ void FillUniqueGiftMenu(
  				auto already = ids(list);
  				if (list.size() >= limit) {
  					Info::PeerGifts::SelectGiftToUnpin(show, list, [=](
@@ -25115,7 +25110,7 @@ index bffdc9f50..942f07213 100644
  						auto copy = already;
  						const auto i = ranges::find(copy, id);
  						const auto replaced = (i != end(copy))
-@@ -1127,7 +2655,70 @@ void FillUniqueGiftMenu(
+@@ -1127,7 +2656,70 @@ void FillUniqueGiftMenu(
  			}, st.pin ? st.pin : &st::menuIconPin);
  		}
  	}
@@ -25187,7 +25182,7 @@ index bffdc9f50..942f07213 100644
  		const auto local = u"nft/"_q + unique->slug;
  		const auto url = show->session().createInternalLinkFull(local);
  		menu->addAction(tr::lng_context_copy_link(tr::now), [=] {
-@@ -1160,6 +2751,28 @@ void FillUniqueGiftMenu(
+@@ -1160,6 +2752,28 @@ void FillUniqueGiftMenu(
  		}
  	}
  
@@ -25216,7 +25211,7 @@ index bffdc9f50..942f07213 100644
  	if (!unique) {
  		return;
  	}
-@@ -1206,9 +2819,9 @@ void FillUniqueGiftMenu(
+@@ -1206,9 +2820,9 @@ void FillUniqueGiftMenu(
  			}
  		}, st.transfer ? st.transfer : &st::menuIconReplace);
  	}
@@ -25228,7 +25223,7 @@ index bffdc9f50..942f07213 100644
  	if (wear) {
  		const auto name = UniqueGiftName(*unique);
  		const auto now = host->emojiStatusId().collectible;
-@@ -1224,7 +2837,7 @@ void FillUniqueGiftMenu(
+@@ -1224,7 +2838,7 @@ void FillUniqueGiftMenu(
  			}, st.wear ? st.wear : &st::menuIconNftWear);
  		}
  	}
@@ -25237,7 +25232,7 @@ index bffdc9f50..942f07213 100644
  		const auto can = CanResellGift(&show->session(), e);
  		const auto inResale = (unique->starsForResale > 0);
  		const auto editPrice = (inResale
-@@ -2091,6 +3704,21 @@ void GenericCreditsEntryBody(
+@@ -2091,6 +3705,21 @@ void GenericCreditsEntryBody(
  		&& !e.giftRefunded
  		&& !e.converted;
  	const auto toggleVisibility = [=, weak = base::make_weak(box)](bool save) {
@@ -25259,7 +25254,7 @@ index bffdc9f50..942f07213 100644
  		const auto showSection = !e.fromGiftsList;
  		const auto savedId = EntryToSavedStarGiftId(&show->session(), e);
  		const auto done = [=](bool ok) {
-@@ -2113,7 +3741,7 @@ void GenericCreditsEntryBody(
+@@ -2113,7 +3742,7 @@ void GenericCreditsEntryBody(
  
  	const auto canUpgrade = e.stargiftId
  		&& e.canUpgradeGift
@@ -25268,7 +25263,7 @@ index bffdc9f50..942f07213 100644
  		&& !e.uniqueGift;
  	const auto canUpgradeFree = canUpgrade && (e.starsUpgradedBySender > 0);
  	const auto canGiftUpgrade = !e.uniqueGift
-@@ -2129,7 +3757,7 @@ void GenericCreditsEntryBody(
+@@ -2129,7 +3758,7 @@ void GenericCreditsEntryBody(
  		}
  		*upgradeGuard = true;
  		const auto savedId = EntryToSavedStarGiftId(&window->session(), e);
@@ -25277,7 +25272,7 @@ index bffdc9f50..942f07213 100644
  			? window->session().data().peer(PeerId(e.bareGiftOwnerId)).get()
  			: starGiftSender;
  		using namespace Ui;
-@@ -2140,6 +3768,7 @@ void GenericCreditsEntryBody(
+@@ -2140,6 +3769,7 @@ void GenericCreditsEntryBody(
  				.unique = e.uniqueGift,
  				.stars = e.credits.ton() ? 0 : int(e.credits.whole()),
  				.document = starGiftSticker,
@@ -25285,7 +25280,7 @@ index bffdc9f50..942f07213 100644
  				.limitedLeft = e.limitedLeft,
  				.limitedCount = e.limitedCount,
  			},
-@@ -2158,6 +3787,10 @@ void GenericCreditsEntryBody(
+@@ -2158,6 +3788,10 @@ void GenericCreditsEntryBody(
  				|| (e.starsUpgradedBySender
  					&& !e.giftUpgradeSeparate
  					&& !e.anonymous)),
@@ -25296,7 +25291,7 @@ index bffdc9f50..942f07213 100644
  		});
  	};
  
-@@ -2189,7 +3822,7 @@ void GenericCreditsEntryBody(
+@@ -2189,7 +3823,7 @@ void GenericCreditsEntryBody(
  					e);
  				if (stars) {
  					const auto done = [=](bool ok) {
@@ -25305,7 +25300,7 @@ index bffdc9f50..942f07213 100644
  							using GiftAction = Data::GiftUpdate::Action;
  							show->session().data().notifyGiftUpdate({
  								.id = savedId,
-@@ -2204,7 +3837,11 @@ void GenericCreditsEntryBody(
+@@ -2204,7 +3838,11 @@ void GenericCreditsEntryBody(
  							}
  						}
  					};
@@ -25318,7 +25313,7 @@ index bffdc9f50..942f07213 100644
  				}
  			});
  		};
-@@ -2788,7 +4425,11 @@ void GlobalStarGiftBox(
+@@ -2788,7 +4426,11 @@ void GlobalStarGiftBox(
  		CreditsEntryBoxStyleOverrides st) {
  	const auto selfId = show->session().userPeerId();
  	const auto ownerId = data.unique ? data.unique->ownerId.value : 0;
@@ -25331,7 +25326,7 @@ index bffdc9f50..942f07213 100644
  	Settings::GenericCreditsEntryBox(
  		box,
  		show,
-@@ -2839,13 +4480,18 @@ Data::CreditsHistoryEntry SavedStarGiftEntry(
+@@ -2839,13 +4481,18 @@ Data::CreditsHistoryEntry SavedStarGiftEntry(
  		.bareEntryOwnerId = chatGiftPeer ? chatGiftPeer->id.value : 0,
  		.giftChannelSavedId = data.manageId.chatSavedId(),
  		.stargiftId = data.info.id,
@@ -25351,7 +25346,7 @@ index bffdc9f50..942f07213 100644
  		.starsToUpgrade = int(data.info.starsToUpgrade),
  		.starsUpgradedBySender = int(data.starsUpgradedBySender),
  		.starsForDetailsRemove = int(data.starsForDetailsRemove),
-@@ -2856,6 +4502,7 @@ Data::CreditsHistoryEntry SavedStarGiftEntry(
+@@ -2856,6 +4503,7 @@ Data::CreditsHistoryEntry SavedStarGiftEntry(
  		.giftUpgradeSeparate = data.upgradeSeparate,
  		.giftPinned = data.pinned,
  		.savedToProfile = !data.hidden,
@@ -25359,7 +25354,7 @@ index bffdc9f50..942f07213 100644
  		.fromGiftsList = true,
  		.canUpgradeGift = data.upgradable,
  		.hasGiftComment = !data.message.empty(),
-@@ -2933,7 +4580,7 @@ void ShowStarGiftViewBox(
+@@ -2933,7 +4581,7 @@ void ShowStarGiftViewBox(
  			controller->session().data().peer(ownerId),
  			*upgradeNext); }
  		: Fn<void()>();
@@ -25368,7 +25363,7 @@ index bffdc9f50..942f07213 100644
  		.id = data.slug,
  		.description = data.message,
  		.date = base::unixtime::parse(item->date()),
-@@ -2982,6 +4629,27 @@ void ShowStarGiftViewBox(
+@@ -2982,6 +4630,27 @@ void ShowStarGiftViewBox(
  		.in = incoming,
  		.gift = true,
  	};
@@ -25396,7 +25391,7 @@ index bffdc9f50..942f07213 100644
  	controller->show(Box(
  		Settings::ReceiptCreditsBox,
  		controller,
-@@ -3134,8 +4802,9 @@ void SmallBalanceBox(
+@@ -3134,8 +4803,9 @@ void SmallBalanceBox(
  		std::shared_ptr<Main::SessionShow> show,
  		uint64 wholeCredits,
  		SmallBalanceSource source,
@@ -25408,7 +25403,7 @@ index bffdc9f50..942f07213 100644
  
  	auto credits = CreditsAmount(wholeCredits);
  
-@@ -3146,6 +4815,19 @@ void SmallBalanceBox(
+@@ -3146,6 +4816,19 @@ void SmallBalanceBox(
  		paid();
  	};
  
@@ -25428,7 +25423,7 @@ index bffdc9f50..942f07213 100644
  	auto dark = false;
  	const auto owner = &show->session().data();
  	const auto name = v::match(source, [&](SmallBalanceBot value) {
-@@ -3177,7 +4859,7 @@ void SmallBalanceBox(
+@@ -3177,7 +4860,7 @@ void SmallBalanceBox(
  		return QString();
  	});
  
@@ -25437,7 +25432,7 @@ index bffdc9f50..942f07213 100644
  	) | rpl::map([=](CreditsAmount balance) {
  		return (balance < credits) ? (credits - balance) : CreditsAmount();
  	});
-@@ -3256,7 +4938,7 @@ void SmallBalanceBox(
+@@ -3256,7 +4939,7 @@ void SmallBalanceBox(
  		show,
  		box->verticalLayout(),
  		show->session().user(),
@@ -25446,7 +25441,7 @@ index bffdc9f50..942f07213 100644
  		[=] { show->session().credits().load(true); },
  		box->showFinishes(),
  		tr::lng_credits_summary_options_subtitle(),
-@@ -3282,7 +4964,7 @@ void SmallBalanceBox(
+@@ -3282,7 +4965,7 @@ void SmallBalanceBox(
  		const auto balance = AddBalanceWidget(
  			content,
  			&show->session(),
@@ -25455,7 +25450,7 @@ index bffdc9f50..942f07213 100644
  			true,
  			nullptr,
  			dark);
-@@ -3314,7 +4996,8 @@ void AddWithdrawalWidget(
+@@ -3314,7 +4997,8 @@ void AddWithdrawalWidget(
  		rpl::producer<CreditsAmount> availableBalanceValue,
  		rpl::producer<QDateTime> dateValue,
  		bool withdrawalEnabled,
@@ -25465,7 +25460,7 @@ index bffdc9f50..942f07213 100644
  	Ui::AddSkip(container);
  
  	const auto labels = container->add(
-@@ -3607,38 +5290,105 @@ void AddWithdrawalWidget(
+@@ -3607,38 +5291,105 @@ void AddWithdrawalWidget(
  		}, state->dateUpdateLifetime);
  	}, lockedLabel->lifetime());
  
@@ -25600,7 +25595,7 @@ index bffdc9f50..942f07213 100644
  	Ui::ToggleChildrenVisibility(button, true);
  
  	Ui::AddSkip(container);
-@@ -3710,7 +5460,8 @@ void MaybeRequestBalanceIncrease(
+@@ -3710,7 +5461,8 @@ void MaybeRequestBalanceIncrease(
  				show,
  				credits,
  				source,
@@ -25610,7 +25605,7 @@ index bffdc9f50..942f07213 100644
  			box->boxClosing() | rpl::on_next([=] {
  				crl::on_main([=] {
  					if (!state->success) {
-@@ -3730,6 +5481,179 @@ void MaybeRequestBalanceIncrease(
+@@ -3730,6 +5482,179 @@ void MaybeRequestBalanceIncrease(
  	}, state->lifetime);
  }
  
