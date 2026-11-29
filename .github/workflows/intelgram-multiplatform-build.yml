@@ -457,7 +457,7 @@ jobs:
         intelgram-v7.2.9-windows2022-libraries-owt-${{ github.run_id }}-${{ github.run_attempt }}
       prerequisite_cache_key: intelgram-v7.2.9-windows2022-libraries-owt-${{ github.run_id }}-${{ github.run_attempt }}
       prerequisite_marker: windows-dependencies-owt.complete
-      stages: ada protobuf tde2e
+      stages: ada tde2e
       completion_marker: windows-dependencies-final-libraries.complete
       stage_timeout_minutes: 180
 
