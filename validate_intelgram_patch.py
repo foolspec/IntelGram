@@ -406,7 +406,7 @@ def main() -> None:
             "anim::MotionTransition(std::move(transition))",
         ),
         "Telegram/SourceFiles/history/history_item_helpers.cpp": (
-            "(flags & MTP::f_noforwards) ? Flag::NoForwards",
+            "(flags & MTP::f_noforwards ? Flag::AyuNoForwards",
         ),
         "Telegram/SourceFiles/history/view/history_view_context_menu.cpp": (
             "tr::ayu_VaultExportSelectedMessages(tr::now)",
