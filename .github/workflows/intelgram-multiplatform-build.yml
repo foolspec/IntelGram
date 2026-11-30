@@ -62,7 +62,7 @@ env:
   SOURCE_TAG: v7.2.9
   RELEASE_NAME: AyuGram 7.2.9 & Security Fix
   RELEASE_SLUG: ayugram-7-2-9-security-fix
-  PATCH_SHA256: 7ce55b42ca314d4b15efe5c3b8800b0899bcf935dfe65b25c88ac38aa32199f4
+  PATCH_SHA256: 4124d68ad644983f6fbc83511466f6506e661842dd6443c15e3a77c1d13a42f7
   LIB_UI_COMMIT: 5b377b7d252f831552854fcd9a23ca1a18cd50aa
   LIB_UI_REF: intelgram-liquid-bounce-729
 
@@ -79,7 +79,7 @@ jobs:
         ayugram-v7.2.9-macos26-libraries-final-v2
         ayugram-v7.2.9-macos26-libraries-stage-2-v2
         ayugram-v7.2.9-macos26-libraries-stage-1-v2
-      stages: patches xz zlib mozjpeg openssl3 opus rnnoise libiconv
+      stages: patches xz zlib mozjpeg openssl3 opus rnnoise libiconv tlottie
       completion_marker: macos-dependencies-stage-1.complete
       stage_timeout_minutes: 300
 
