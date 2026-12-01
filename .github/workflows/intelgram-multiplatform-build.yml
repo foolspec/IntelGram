@@ -62,7 +62,7 @@ env:
   SOURCE_TAG: v7.2.9
   RELEASE_NAME: AyuGram 7.2.9 & Security Fix
   RELEASE_SLUG: ayugram-7-2-9-security-fix
-  PATCH_SHA256: 4124d68ad644983f6fbc83511466f6506e661842dd6443c15e3a77c1d13a42f7
+  PATCH_SHA256: 95fbb47fb59061162d41c80167e61571300885f58b7bfdaadc8ce32fe1098758
   LIB_UI_COMMIT: 5b377b7d252f831552854fcd9a23ca1a18cd50aa
   LIB_UI_REF: intelgram-liquid-bounce-729
 
@@ -603,7 +603,7 @@ jobs:
         working-directory: tdesktop\Telegram
         run: |
           call configure.bat x64 -D TDESKTOP_API_ID=2040 -D TDESKTOP_API_HASH=b18441a1ff607e10a989891a5462e627 -D CMAKE_MSVC_DEBUG_INFORMATION_FORMAT:STRING=
-          cmake --build ..\out --config Release --target Telegram --parallel 1 -- /p:ProcessorNumber=2
+          cmake --build ..\out --config Release --target Telegram --parallel 1 -- /p:ProcessorNumber=1
 
       - name: Verify, launch, and package
         shell: pwsh
