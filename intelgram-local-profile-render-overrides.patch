@@ -24303,7 +24303,7 @@ index cfa02cf75..7372d641c 100644
  		if (!_initialSilentValidation) {
  			showForm();
 diff --git a/Telegram/SourceFiles/payments/payments_non_panel_process.cpp b/Telegram/SourceFiles/payments/payments_non_panel_process.cpp
-index e9c8cf625..6c3b0514f 100644
+index e9c8cf625..279669429 100644
 --- a/Telegram/SourceFiles/payments/payments_non_panel_process.cpp
 +++ b/Telegram/SourceFiles/payments/payments_non_panel_process.cpp
 @@ -8,6 +8,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -24357,7 +24357,7 @@ index e9c8cf625..6c3b0514f 100644
  	const auto hasBadResult = [=](Settings::SmallBalanceResult result) {
  		if (result == Settings::SmallBalanceResult::Blocked) {
  			if (const auto onstack = maybeReturnToBot) {
-@@ -101,11 +131,89 @@ void ProcessCreditsPayment(
+@@ -101,13 +131,120 @@ void ProcessCreditsPayment(
  				onstack(CheckoutResult::Paid);
  			}
  		};
@@ -24373,7 +24373,8 @@ index e9c8cf625..6c3b0514f 100644
 +	if (isIntelGramLocalTopup) {
 +		done(SmallBalanceResult::Success);
 +	} else if (form->starGiftForm) {
-+		const auto credits = form->invoice.credits;
+ 		const auto credits = form->invoice.credits;
+-		MaybeRequestBalanceIncrease(show, credits, source, done);
 +		MaybeRequestLocalBalanceIncrease(
 +			show,
 +			credits,
@@ -24422,18 +24423,20 @@ index e9c8cf625..6c3b0514f 100644
 +					}
 +					if (!recipient->isSelf()) {
 +						record.recipientId = recipient->id.value;
-+						Ayu::AppendLocalStarsActivity(session, {
-+							.date = record.date,
-+							.amount = int64(credits),
-+							.kind = Ayu::LocalStarsActivityKind::GiftSent,
-+							.note = record.title,
-+							.peerId = recipient->id.value,
-+						});
 +					}
++					Ayu::AppendLocalStarsActivity(session, {
++						.date = record.date,
++						.amount = int64(credits),
++						.kind = Ayu::LocalStarsActivityKind::GiftSent,
++						.note = record.title,
++						.peerId = recipient->isSelf()
++							? 0
++							: recipient->id.value,
++					});
 +					const auto recordGiftId = record.giftId;
 +					const auto recordDate = record.date;
 +					Ayu::AppendLocalGift(session, std::move(record));
-+					if (!recipient->isSelf() && info) {
++					if (info) {
 +						Settings::InsertLocalGiftMessage(
 +							session,
 +							recipient,
@@ -24445,9 +24448,38 @@ index e9c8cf625..6c3b0514f 100644
 +				}, session->lifetime());
 +			});
 +	} else if (IsPremiumForStarsInvoice(form->id)) {
- 		const auto credits = form->invoice.credits;
- 		MaybeRequestBalanceIncrease(show, credits, source, done);
++		const auto credits = form->invoice.credits;
++		const auto giftCode = std::get_if<InvoicePremiumGiftCode>(
++			&form->id.value);
++		const auto users = giftCode
++			? std::get_if<InvoicePremiumGiftCodeUsers>(
++				&giftCode->purpose)
++			: nullptr;
++		if (users
++			&& !users->boostPeer
++			&& users->users.size() == 1
++			&& users->users.front()->isSelf()) {
++			Settings::CompleteLocalPremiumStarsPurchase(
++				show,
++				&show->session(),
++				form->botId,
++				credits,
++				[=](bool success) {
++					if (success && fireworks.data()) {
++						Ui::StartFireworks(fireworks.data());
++					}
++					if (const auto onstack = maybeReturnToBot) {
++						onstack(success
++							? CheckoutResult::Paid
++							: CheckoutResult::Cancelled);
++					}
++				});
++		} else {
++			MaybeRequestBalanceIncrease(show, credits, source, done);
++		}
  	} else {
+ 		const auto unsuccessful = std::make_shared<bool>(true);
+ 		const auto box = show->show(Box(
 diff --git a/Telegram/SourceFiles/payments/payments_reaction_process.cpp b/Telegram/SourceFiles/payments/payments_reaction_process.cpp
 index 475480115..b8667fa1e 100644
 --- a/Telegram/SourceFiles/payments/payments_reaction_process.cpp
