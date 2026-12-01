@@ -5,10 +5,12 @@ patch relative to official AyuGram Desktop `v7.2.9` commit
 `d4b7546e77f93ac4c9bb53a3fcf7e9ffbbecf1b5`.
 
 Patch SHA-256:
-`b57434785dead4a8a2cf49615e21a96bc8aec97d906b491aeee8b0d1c7e48349`
+`36ef8f7f40a5a4bdb67d9ad9be272799a2570f29c7749878b16b7cdbaec28097`
 
 ## Added
 
+- `Telegram/Resources/icons/menu/keyboard.svg`
+- `Telegram/Resources/icons/profile/edit_info.svg`
 - `Telegram/SourceFiles/ayu/data/intelgram_export.cpp`
 - `Telegram/SourceFiles/ayu/data/intelgram_export.h`
 - `Telegram/SourceFiles/ayu/data/intelgram_vault.cpp`
@@ -126,6 +128,7 @@ Patch SHA-256:
 - `Telegram/SourceFiles/info/profile/info_profile_inner_widget.cpp`
 - `Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp`
 - `Telegram/SourceFiles/info/profile/info_profile_top_bar.h`
+- `Telegram/SourceFiles/info/profile/info_profile_top_bar.style`
 - `Telegram/SourceFiles/info/profile/info_profile_values.cpp`
 - `Telegram/SourceFiles/intro/intro_widget.cpp`
 - `Telegram/SourceFiles/main/main_session.cpp`
@@ -152,6 +155,8 @@ Patch SHA-256:
 - `Telegram/SourceFiles/settings/sections/settings_notifications.cpp`
 - `Telegram/SourceFiles/settings/sections/settings_premium.cpp`
 - `Telegram/SourceFiles/settings/sections/settings_premium.h`
+- `Telegram/SourceFiles/settings/settings.style`
+- `Telegram/SourceFiles/settings/settings_common.cpp`
 - `Telegram/SourceFiles/settings/settings_credits_graphics.cpp`
 - `Telegram/SourceFiles/settings/settings_credits_graphics.h`
 - `Telegram/SourceFiles/tray.cpp`

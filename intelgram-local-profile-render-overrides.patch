@@ -1113,11 +1113,61 @@ F{SW3lrcD3<
 literal 0
 HcmV?d00001
 
+diff --git a/Telegram/Resources/icons/menu/keyboard.svg b/Telegram/Resources/icons/menu/keyboard.svg
+new file mode 100644
+index 000000000..e1d8731da
+--- /dev/null
++++ b/Telegram/Resources/icons/menu/keyboard.svg
+@@ -0,0 +1,16 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28">
++<g fill="white" transform="translate(3 5.5) scale(0.942857) translate(-2.3333 -5)">
++<path fill-rule="evenodd" d="M6.6667 5h14.6666c2.3933 0 4.3334 1.9401 4.3334 4.3333v9.3334c0 2.3932-1.9401 4.3333-4.3334 4.3333H6.6667c-2.3933 0-4.3334-1.9401-4.3334-4.3333V9.3333C2.3333 6.9401 4.2734 5 6.6667 5zm0 1.6667c-1.4728 0-2.6667 1.1939-2.6667 2.6666v9.3334c0 1.4727 1.1939 2.6666 2.6667 2.6666h14.6666c1.4728 0 2.6667-1.1939 2.6667-2.6666V9.3333c0-1.4727-1.1939-2.6666-2.6667-2.6666H6.6667z"/>
++<rect x="7" y="10" width="2" height="2" rx="0.5"/>
++<rect x="10" y="10" width="2" height="2" rx="0.5"/>
++<rect x="13" y="10" width="2" height="2" rx="0.5"/>
++<rect x="16" y="10" width="2" height="2" rx="0.5"/>
++<rect x="19" y="10" width="2" height="2" rx="0.5"/>
++<rect x="7" y="13" width="2" height="2" rx="0.5"/>
++<rect x="10" y="13" width="2" height="2" rx="0.5"/>
++<rect x="13" y="13" width="2" height="2" rx="0.5"/>
++<rect x="16" y="13" width="2" height="2" rx="0.5"/>
++<rect x="19" y="13" width="2" height="2" rx="0.5"/>
++<rect x="10.3333" y="17.3333" width="7.3334" height="1.6667" rx="0.8333"/>
++</g>
++</svg>
+diff --git a/Telegram/Resources/icons/profile/edit_info.svg b/Telegram/Resources/icons/profile/edit_info.svg
+new file mode 100644
+index 000000000..12cb629d7
+--- /dev/null
++++ b/Telegram/Resources/icons/profile/edit_info.svg
+@@ -0,0 +1,3 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 0 72 72">
++  <path fill="#FFFFFF" d="M55.713,10.923L62.077,17.287C64.811,20.02 64.811,24.453 62.077,27.186L28.533,60.73C27.45,61.813 25.993,62.441 24.462,62.485L14.338,62.774C12.13,62.837 10.289,61.098 10.226,58.89L10.226,58.662L10.515,48.538C10.559,47.007 11.187,45.55 12.27,44.467L45.814,10.923C48.547,8.189 52.98,8.189 55.713,10.923ZM41.07,22.737L15.805,48.002C15.625,48.183 15.52,48.425 15.513,48.681L15.254,57.746L24.319,57.487C24.575,57.48 24.817,57.375 24.998,57.195L50.262,31.929L41.07,22.737ZM49.349,14.458L44.605,19.202L53.797,28.394L58.542,23.651C59.323,22.87 59.323,21.603 58.542,20.822L52.178,14.458L52.026,14.321C51.24,13.68 50.081,13.726 49.349,14.458Z"/>
++</svg>
 diff --git a/Telegram/Resources/langs/lang.strings b/Telegram/Resources/langs/lang.strings
-index 7f492089e..012e06fde 100644
+index 7f492089e..480c64dee 100644
 --- a/Telegram/Resources/langs/lang.strings
 +++ b/Telegram/Resources/langs/lang.strings
-@@ -8778,14 +8778,60 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -1908,6 +1908,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ "lng_profile_action_short_report" = "Report";
+ "lng_profile_action_short_leave" = "Leave";
+ "lng_profile_action_short_more" = "More";
++"lng_profile_action_short_edit_info" = "Edit Info";
+ "lng_profile_action_short_manage" = "Manage";
+ "lng_profile_action_short_live_stream" = "Live stream";
+ "lng_profile_action_short_video_chat" = "Video chat";
+@@ -3469,6 +3470,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ "lng_business_about_sponsored_link" = "Telegram Ad Platform {emoji}";
+ "lng_business_about_sponsored_url" = "https://ads.telegram.org";
+ 
++"lng_wallet_profile_balance" = "Balance:";
++"lng_wallet_profile_balance_owns_one" = "{name} owns {amount} Gram\non the TON blockchain.";
++"lng_wallet_profile_balance_owns_other" = "{name} owns {amount} Grams\non the TON blockchain.";
++
+ "lng_credits_summary_title" = "Telegram Stars";
+ "lng_credits_summary_about" = "Buy Stars to unlock content and services in miniapps on Telegram.";
+ "lng_credits_currency_summary_title" = "Gram Balance";
+@@ -8778,14 +8783,60 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  // Keys finished
  
  
@@ -1182,7 +1232,7 @@ index 7f492089e..012e06fde 100644
  "ayu_CategoryGhostMode" = "Ghost Mode";
  "ayu_CategorySpy" = "Spy";
  "ayu_CategoryFilters" = "Filters";
-@@ -8838,16 +8884,16 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -8838,16 +8889,16 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "ayu_ExportDatabaseButton" = "Export Database";
  "ayu_ImportDatabaseButton" = "Import Database";
  "ayu_QoLTogglesHeader" = "Useful features";
@@ -1202,7 +1252,7 @@ index 7f492089e..012e06fde 100644
  "ayu_DisplayGhostStatus" = "Display Ghost Mode Status";
  "ayu_CopyUsernameAsLink" = "Copy Username as Link";
  "ayu_HideChannelReactions" = "Hide Reactions in Channels";
-@@ -8864,6 +8910,24 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -8864,6 +8915,24 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "ayu_LinksChats" = "Chats";
  "ayu_LinksTranslate" = "Translate";
  "ayu_LinksDocumentation" = "Documentation";
@@ -1227,7 +1277,7 @@ index 7f492089e..012e06fde 100644
  "ayu_CategoriesHeader" = "Categories";
  "ayu_SupportHeader" = "Support";
  "ayu_SupportDescription1" = "Support Development";
-@@ -8878,8 +8942,197 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -8878,8 +8947,197 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "ayu_SupportBoxReceiveBadgeInfo" = "After payment verification, you will receive a unique badge that will be displayed on your profile and visible to other users.";
  "ayu_CrashReporting" = "Crash Reporting";
  "ayu_CrashReportingDescription" = "When this option is enabled, you'll be prompted to send a report after the app crashes. You can decide whether to send it or not.";
@@ -1426,7 +1476,7 @@ index 7f492089e..012e06fde 100644
  "ayu_DisableColorfulCover" = "Disable adaptive color";
  "ayu_EnableColorfulCover" = "Enable adaptive color";
  "ayu_CustomizationHeader" = "Customization";
-@@ -8938,14 +9191,14 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -8938,14 +9196,14 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "ayu_SettingsBiggerWindow" = "Bigger Window";
  "ayu_SettingsIncreaseWebviewHeight" = "Increase Content Height";
  "ayu_SettingsIncreaseWebviewWidth" = "Increase Content Width";
@@ -1443,7 +1493,7 @@ index 7f492089e..012e06fde 100644
  "ayu_ImportDataDescription" = "It will replace the current database.";
  "ayu_ImportDataConfirm" = "Yes, replace existing";
  "ayu_ImportDataCancel" = "No, close window";
-@@ -9012,7 +9265,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -9012,7 +9270,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "ayu_FiltersClearPopupAltActionText" = "Clear unknown";
  "ayu_AppIconHeader" = "App Icon";
  "ayu_IconDefault" = "Default";
@@ -1452,7 +1502,7 @@ index 7f492089e..012e06fde 100644
  "ayu_IconDiscord" = "Discord";
  "ayu_IconSpotify" = "Spotify";
  "ayu_IconExtera" = "extera";
-@@ -9022,8 +9275,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -9022,8 +9280,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "ayu_IconAyuTyan" = "AyuTyan";
  "ayu_WALMode" = "Enable WAL mode";
  "ayu_PushNotificationCount" = "FCM notifications received";
@@ -1463,7 +1513,7 @@ index 7f492089e..012e06fde 100644
  "ayu_TelegramCacheDatabase" = "Telegram Messages Database";
  "ayu_ConfirmationsTitle" = "Send Confirmations";
  "ayu_StickerConfirmation" = "Stickers";
-@@ -9098,9 +9351,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -9098,9 +9356,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "ayu_SuggestGhostModeStoryText" = "Do you want to enable **Ghost Mode** before viewing the story?";
  "ayu_SuggestGhostModeStoryActionTextYes" = "Yes";
  "ayu_SuggestGhostModeStoryActionTextNo" = "No";
@@ -1475,7 +1525,7 @@ index 7f492089e..012e06fde 100644
  "ayu_HideNextViewsDescriptionAyu" = "Hide my views forever, until Ghost Mode is disabled.";
  "ayu_EnableGhostModeStories" = "Enable Ghost Mode";
  "ayu_GhostModeIsActive" = "Ghost Mode is Active";
-@@ -9165,29 +9418,156 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -9165,29 +9423,156 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "ayu_ContextCopyID" = "Copy ID";
  "ayu_IDCopiedToast" = "ID copied to clipboard.";
  "ayu_ContextHideMessage" = "Hide";
@@ -12821,10 +12871,10 @@ index 000000000..57e78a5ff
 +
 +} // namespace Settings
 diff --git a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp
-index c9d247a20..19b564498 100644
+index c9d247a20..86bd7833d 100644
 --- a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp
 +++ b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp
-@@ -6,15 +6,2622 @@
+@@ -6,15 +6,2754 @@
  // Copyright @Radolyn, 2026
  #include "ayu/ui/utils/ayu_profile_values.h"
  
@@ -12890,6 +12940,14 @@ index c9d247a20..19b564498 100644
 +	GiftResults results;
 +	Fn<void(GiftResults)> done;
 +	int pending = 0;
++};
++
++struct TonBalanceState {
++	Fn<void(std::optional<PeerTonBalance>)> done;
++	std::optional<int64> nanoTon;
++	std::optional<double> usdRate;
++	int pending = 2;
++	bool finished = false;
 +};
 +
 +struct LocalProfilePhotoCache {
@@ -13027,6 +13085,44 @@ index c9d247a20..19b564498 100644
 +	}).fail([=](const MTP::Error &) {
 +		(*callback)(nullptr);
 +	}).send();
++}
++
++[[nodiscard]] std::optional<int64> TonBalanceFromAccount(
++		const QByteArray &bytes) {
++	const auto document = QJsonDocument::fromJson(bytes);
++	if (!document.isObject()) {
++		return std::nullopt;
++	}
++	const auto value = document.object().value(u"balance"_q);
++	if (value.isString()) {
++		auto ok = false;
++		const auto result = value.toString().toLongLong(&ok);
++		if (ok) {
++			return result;
++		}
++	}
++	if (value.isDouble()) {
++		return int64(value.toDouble());
++	}
++	return std::nullopt;
++}
++
++[[nodiscard]] std::optional<double> TonUsdRateFromRates(
++		const QByteArray &bytes) {
++	const auto document = QJsonDocument::fromJson(bytes);
++	if (!document.isObject()) {
++		return std::nullopt;
++	}
++	const auto rate = document.object()
++		.value(u"rates"_q).toObject()
++		.value(u"TON"_q).toObject()
++		.value(u"prices"_q).toObject()
++		.value(u"USD"_q);
++	if (!rate.isDouble()) {
++		return std::nullopt;
++	}
++	const auto result = rate.toDouble();
++	return (result > 0.) ? std::make_optional(result) : std::nullopt;
 +}
 +
 +void ResolveGiftAddress(
@@ -15344,6 +15440,92 @@ index c9d247a20..19b564498 100644
 +	}
 +}
 +
++void ResolvePeerTonBalance(
++		not_null<Main::Session*> session,
++		QString address,
++		Fn<void(std::optional<PeerTonBalance>)> done) {
++	address = address.trimmed();
++	if (address.isEmpty()) {
++		done(std::nullopt);
++		return;
++	}
++	static auto Cache = base::flat_map<
++		Main::Session*,
++		base::flat_map<QString, PeerTonBalance>>();
++	auto i = Cache.find(session.get());
++	if (i == end(Cache)) {
++		i = Cache.emplace(
++			session.get(),
++			base::flat_map<QString, PeerTonBalance>()).first;
++		session->lifetime().add([=] {
++			Cache.remove(session.get());
++		});
++	}
++	const auto cached = i->second.find(address);
++	if (cached != end(i->second)) {
++		done(cached->second);
++		return;
++	}
++	const auto state = std::make_shared<TonBalanceState>();
++	state->done = std::move(done);
++	const auto finish = [=] {
++		if (state->finished) {
++			return;
++		}
++		if (state->nanoTon && state->usdRate) {
++			state->finished = true;
++			auto result = PeerTonBalance{
++				.nanoTon = *state->nanoTon,
++				.usdRate = *state->usdRate,
++				.address = address,
++			};
++			const auto j = Cache.find(session.get());
++			if (j != end(Cache)) {
++				j->second[address] = result;
++			}
++			state->done(std::move(result));
++		} else if (!--state->pending) {
++			state->finished = true;
++			state->done(std::nullopt);
++		}
++	};
++	const auto weak = base::make_weak(session);
++	const auto encoded = QString::fromLatin1(
++		QUrl::toPercentEncoding(address));
++	const auto accountReply = LocalProfileNetworkManager()->get(
++		QNetworkRequest(
++			QUrl(u"https://tonapi.io/v2/accounts/"_q + encoded)));
++	QObject::connect(accountReply, &QNetworkReply::finished, [=] {
++		const auto bytes = accountReply->readAll();
++		const auto status = accountReply->attribute(
++			QNetworkRequest::HttpStatusCodeAttribute).toInt();
++		const auto failed = accountReply->error() != QNetworkReply::NoError
++			|| status < 200
++			|| status >= 300;
++		accountReply->deleteLater();
++		if (!failed && weak) {
++			state->nanoTon = TonBalanceFromAccount(bytes);
++		}
++		finish();
++	});
++	const auto ratesReply = LocalProfileNetworkManager()->get(
++		QNetworkRequest(
++			QUrl(u"https://tonapi.io/v2/rates?tokens=ton&currencies=usd"_q)));
++	QObject::connect(ratesReply, &QNetworkReply::finished, [=] {
++		const auto bytes = ratesReply->readAll();
++		const auto status = ratesReply->attribute(
++			QNetworkRequest::HttpStatusCodeAttribute).toInt();
++		const auto failed = ratesReply->error() != QNetworkReply::NoError
++			|| status < 200
++			|| status >= 300;
++		ratesReply->deleteLater();
++		if (!failed && weak) {
++			state->usdRate = TonUsdRateFromRates(bytes);
++		}
++		finish();
++	});
++}
++
 +void ShowLocalProfileUsernameEditor(
 +		not_null<Window::SessionController*> controller,
 +		not_null<UserData*>) {
@@ -15448,7 +15630,7 @@ index c9d247a20..19b564498 100644
  
  	const auto &settings = AyuSettings::getInstance();
  	if (settings.showPeerId() == PeerIdDisplay::BotApi) {
-@@ -33,8 +2640,13 @@ QString IDString(MsgId topicRootId) {
+@@ -33,8 +2772,13 @@ QString IDString(MsgId topicRootId) {
  }
  
  rpl::producer<TextWithEntities> IDValue(not_null<PeerData*> peer) {
@@ -15465,14 +15647,15 @@ index c9d247a20..19b564498 100644
  			? TextWithEntities()
  			: tr::marked(IDString(peer));
 diff --git a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.h b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.h
-index 950f22d7e..63b39bc5a 100644
+index 950f22d7e..94a19794a 100644
 --- a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.h
 +++ b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.h
-@@ -6,8 +6,448 @@
+@@ -6,8 +6,458 @@
  // Copyright @Radolyn, 2026
  #pragma once
  
 +#include <memory>
++#include <optional>
 +#include <vector>
 +
 +class PeerData;
@@ -15905,6 +16088,15 @@ index 950f22d7e..63b39bc5a 100644
 +	not_null<Main::Session*> session,
 +	std::vector<QString> references,
 +	Fn<void(std::vector<std::shared_ptr<Data::StarGift>>)> done);
++struct PeerTonBalance {
++	int64 nanoTon = 0;
++	double usdRate = 0.;
++	QString address;
++};
++void ResolvePeerTonBalance(
++	not_null<Main::Session*> session,
++	QString address,
++	Fn<void(std::optional<PeerTonBalance>)> done);
 +void ShowLocalProfileUsernameEditor(
 +	not_null<Window::SessionController*> controller,
 +	not_null<UserData*> user);
@@ -23292,7 +23484,7 @@ index fa2a473e2..0b0a7356a 100644
  
  	_api.request(MTPpayments_ReorderStarGiftCollections(
 diff --git a/Telegram/SourceFiles/info/profile/info_profile_actions.cpp b/Telegram/SourceFiles/info/profile/info_profile_actions.cpp
-index d3aa858d9..edfae5bbb 100644
+index d3aa858d9..6f7c9575a 100644
 --- a/Telegram/SourceFiles/info/profile/info_profile_actions.cpp
 +++ b/Telegram/SourceFiles/info/profile/info_profile_actions.cpp
 @@ -7,6 +7,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -23306,7 +23498,28 @@ index d3aa858d9..edfae5bbb 100644
  #include "api/api_blocked_peers.h"
  #include "api/api_chat_participants.h"
  #include "api/api_credits.h"
-@@ -1814,8 +1818,10 @@ Section DetailsFiller::makeInfo() {
+@@ -1746,13 +1750,14 @@ Section DetailsFiller::makeInfo() {
+ 				user->session().supportHelper().infoTextValue(user));
+ 		}
+ 
++		const auto phoneLine = addInfoOneLine(
++			tr::lng_info_mobile_label(),
++			PhoneWithSpoilerValue(user, PhoneOrHiddenValue(user)),
++			tr::lng_profile_copy_phone(tr::now),
++			st::infoProfileLabeledPadding,
++			st::popupMenuWithIcons);
+ 		{
+-			const auto phoneLabel = addInfoOneLine(
+-				tr::lng_info_mobile_label(),
+-				PhoneWithSpoilerValue(user, PhoneOrHiddenValue(user)),
+-				tr::lng_profile_copy_phone(tr::now),
+-				st::infoProfileLabeledPadding,
+-				st::popupMenuWithIcons).text;
++			const auto phoneLabel = phoneLine.text;
+ 			const auto hook = [=](Ui::FlatLabel::ContextMenuRequest request) {
+ 				if (request.selection.empty()) {
+ 					const auto callback = [=] {
+@@ -1814,8 +1819,10 @@ Section DetailsFiller::makeInfo() {
  			usernameLine.text->parentWidget(),
  			st::infoProfileLabeledButtonQr);
  		qrButton->setAccessibleName(tr::lng_group_invite_context_qr(tr::now));
@@ -23319,7 +23532,50 @@ index d3aa858d9..edfae5bbb 100644
  		}, qrButton->lifetime());
  		const auto rightSkip = st::infoProfileLabeledButtonQrRightSkip;
  		fitLabelToButton(qrButton, usernameLine.text, rightSkip);
-@@ -2036,6 +2042,7 @@ Section DetailsFiller::makeInfo() {
+@@ -1825,6 +1832,33 @@ Section DetailsFiller::makeInfo() {
+ 			return false;
+ 		});
+ 
++		if (user->isSelf()) {
++			const auto phoneQr = Ui::CreateChild<Ui::IconButton>(
++				phoneLine.text->parentWidget(),
++				st::infoProfileLabeledButtonQr);
++			phoneQr->setAccessibleName(
++				tr::lng_group_invite_context_qr(tr::now));
++			fitLabelToButton(phoneQr, phoneLine.text, rightSkip);
++			fitLabelToButton(phoneQr, phoneLine.subtext, rightSkip);
++			phoneQr->setClickedCallback([=, show = controller->uiShow()] {
++				if (!user->username().isEmpty()) {
++					Ui::DefaultShowFillPeerQrBoxCallback(show, user);
++				} else if (!user->phone().isEmpty()) {
++					show->show(Box(
++						Ui::FillPeerQrBox,
++						user,
++						u"https://t.me/+"_q + user->phone(),
++						nullptr));
++				}
++				return false;
++			});
++			UsernamesValue(profilePeer) | rpl::on_next([=](const auto &u) {
++				phoneQr->setVisible(
++					u.empty()
++						|| Ayu::LocalProfileUsernameActive(profilePeer));
++			}, phoneQr->lifetime());
++		}
++
+ 		if (!user->isBot()) {
+ 			tracker.track(result->add(
+ 				CreateBirthday(result, controller, user),
+@@ -1857,7 +1891,7 @@ Section DetailsFiller::makeInfo() {
+ 			).text->setLinksTrusted();
+ 		}
+ 
+-		{
++		if (!_controller->key().storiesPeer()) {
+ 			const auto dataCenter = getPeerDC(_peer);
+ 			const auto idLabel = dataCenter.isEmpty() ? u"ID"_q : dataCenter;
+ 
+@@ -2036,6 +2070,7 @@ Section DetailsFiller::makeInfo() {
  
  Section DetailsFiller::makePersonalChannel(not_null<UserData*> user) {
  	const auto parent = _stack->layout();
@@ -23327,7 +23583,7 @@ index d3aa858d9..edfae5bbb 100644
  	auto result = object_ptr<Ui::SlideWrap<Ui::VerticalLayout>>(
  		parent,
  		object_ptr<Ui::VerticalLayout>(parent));
-@@ -2043,20 +2050,36 @@ Section DetailsFiller::makePersonalChannel(not_null<UserData*> user) {
+@@ -2043,20 +2078,36 @@ Section DetailsFiller::makePersonalChannel(not_null<UserData*> user) {
  	const auto window = _controller->parentController();
  	const auto duration = st::slideWrapDuration;
  
@@ -23368,7 +23624,7 @@ index d3aa858d9..edfae5bbb 100644
  			const auto count = channel ? channel->membersCount() : 0;
  			if (count > 1) {
  				text.append(' ')
-@@ -2079,16 +2102,30 @@ Section DetailsFiller::makePersonalChannel(not_null<UserData*> user) {
+@@ -2079,16 +2130,30 @@ Section DetailsFiller::makePersonalChannel(not_null<UserData*> user) {
  		base::install_event_filter(container, [=](
  				not_null<QEvent*> e) {
  			if (e->type() == QEvent::ContextMenu) {
@@ -23405,7 +23661,7 @@ index d3aa858d9..edfae5bbb 100644
  				state->menu->popup(ce->globalPos());
  				return base::EventFilterResult::Cancel;
  			}
-@@ -2102,16 +2139,21 @@ Section DetailsFiller::makePersonalChannel(not_null<UserData*> user) {
+@@ -2102,16 +2167,21 @@ Section DetailsFiller::makePersonalChannel(not_null<UserData*> user) {
  				container,
  				object_ptr<Ui::VerticalLayout>(container)));
  		onlyChannelWrap->toggleOn(rpl::duplicate(channel) | rpl::map([=] {
@@ -23434,7 +23690,7 @@ index d3aa858d9..edfae5bbb 100644
  			return name.isEmpty() ? TextWithEntities() : tr::link(name);
  		});
  		auto line = CreateTextWithLabel(
-@@ -2126,8 +2168,12 @@ Section DetailsFiller::makePersonalChannel(not_null<UserData*> user) {
+@@ -2126,8 +2196,12 @@ Section DetailsFiller::makePersonalChannel(not_null<UserData*> user) {
  		line.text->setClickHandlerFilter([=](
  				const ClickHandlerPtr &handler,
  				Qt::MouseButton button) {
@@ -23449,7 +23705,7 @@ index d3aa858d9..edfae5bbb 100644
  			}
  			return false;
  		});
-@@ -2136,6 +2182,8 @@ Section DetailsFiller::makePersonalChannel(not_null<UserData*> user) {
+@@ -2136,6 +2210,8 @@ Section DetailsFiller::makePersonalChannel(not_null<UserData*> user) {
  			onlyChannelWrap,
  			st::infoIconMediaChannel,
  			st::infoPersonalChannelIconPosition);
@@ -23458,7 +23714,7 @@ index d3aa858d9..edfae5bbb 100644
  	}
  
  	{
-@@ -2145,8 +2193,8 @@ Section DetailsFiller::makePersonalChannel(not_null<UserData*> user) {
+@@ -2145,8 +2221,8 @@ Section DetailsFiller::makePersonalChannel(not_null<UserData*> user) {
  				object_ptr<Ui::VerticalLayout>(container)));
  		messageChannelWrap->setDuration(duration);
  		messageChannelWrap->toggleOn(rpl::duplicate(channel) | rpl::map([=] {
@@ -23469,7 +23725,7 @@ index d3aa858d9..edfae5bbb 100644
  		}));
  		messageChannelWrap->finishAnimating();
  		messageChannelWrap->toggledValue(
-@@ -2169,6 +2217,8 @@ Section DetailsFiller::makePersonalChannel(not_null<UserData*> user) {
+@@ -2169,6 +2245,8 @@ Section DetailsFiller::makePersonalChannel(not_null<UserData*> user) {
  			messageChannelWrap->toggle(false, anim::type::instant);
  			clear();
  
@@ -23478,7 +23734,7 @@ index d3aa858d9..edfae5bbb 100644
  			const auto inner = messageChannelWrap->entity()->add(
  				object_ptr<Ui::VerticalLayout>(messageChannelWrap->entity()));
  
-@@ -2338,6 +2388,8 @@ Section DetailsFiller::makePersonalChannel(not_null<UserData*> user) {
+@@ -2338,6 +2416,8 @@ Section DetailsFiller::makePersonalChannel(not_null<UserData*> user) {
  				button->setAccessibleName(tr::lng_profile_view_channel(tr::now));
  			}
  			inner->setAttribute(Qt::WA_TransparentForMouseEvents);
@@ -23487,7 +23743,7 @@ index d3aa858d9..edfae5bbb 100644
  
  			Ui::ToggleChildrenVisibility(messageChannelWrap->entity(), true);
  			Ui::ToggleChildrenVisibility(line, true);
-@@ -2355,16 +2407,25 @@ Section DetailsFiller::makePersonalChannel(not_null<UserData*> user) {
+@@ -2355,16 +2435,25 @@ Section DetailsFiller::makePersonalChannel(not_null<UserData*> user) {
  			if (!channel) {
  				return;
  			}
@@ -23515,7 +23771,7 @@ index d3aa858d9..edfae5bbb 100644
  					if (const auto i = user->session().data().message(id)) {
  						rebuild(i, anim::type::normal);
  					}
-@@ -3289,10 +3350,18 @@ void ActionsFiller::addBlockAction(not_null<UserData*> user) {
+@@ -3289,10 +3378,18 @@ void ActionsFiller::addBlockAction(not_null<UserData*> user) {
  void ActionsFiller::addLeaveChannelAction(not_null<ChannelData*> channel) {
  	Expects(_controller->parentController());
  
@@ -23535,7 +23791,7 @@ index d3aa858d9..edfae5bbb 100644
  		Window::DeleteAndLeaveHandler(
  			_controller->parentController(),
  			channel),
-@@ -3301,9 +3370,14 @@ void ActionsFiller::addLeaveChannelAction(not_null<ChannelData*> channel) {
+@@ -3301,9 +3398,14 @@ void ActionsFiller::addLeaveChannelAction(not_null<ChannelData*> channel) {
  
  void ActionsFiller::addJoinChannelAction(
  		not_null<ChannelData*> channel) {
@@ -23553,7 +23809,7 @@ index d3aa858d9..edfae5bbb 100644
  		| rpl::start_spawning(_wrap->lifetime());
  	AddActionButton(
  		_wrap,
-@@ -3350,7 +3424,8 @@ void ActionsFiller::fillChannelActions(
+@@ -3350,7 +3452,8 @@ void ActionsFiller::fillChannelActions(
  
  	addJoinChannelAction(channel);
  	addLeaveChannelAction(channel);
@@ -23643,7 +23899,7 @@ index 76e9ae9eb..89b9ef155 100644
  #include "info/info_memento.h"
  #include "info/info_wrap_widget.h"
 diff --git a/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp b/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp
-index e9183a3e1..53e6f661b 100644
+index e9183a3e1..bc39ba0c4 100644
 --- a/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp
 +++ b/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp
 @@ -11,6 +11,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -23662,7 +23918,31 @@ index e9183a3e1..53e6f661b 100644
  #include "core/shortcuts.h"
  #include "data/components/recent_shared_media_gifts.h"
  #include "data/data_birthday.h"
-@@ -112,6 +114,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -48,6 +50,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "editor/photo_editor_layer_widget.h"
+ #include "editor/video/video_editor_layer.h"
+ #include "history/history.h"
++#include "info/channel_statistics/earn/earn_icons.h"
+ #include "info/info_memento.h"
+ #include "info/profile/info_profile_badge_tooltip.h"
+ #include "info/profile/info_profile_badge.h"
+@@ -71,6 +74,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "ui/color_contrast.h"
+ #include "ui/controls/stars_rating.h"
+ #include "ui/controls/swipe_handler.h"
++#include "ui/controls/ton_common.h"
+ #include "ui/controls/userpic_button.h"
+ #include "ui/effects/animated_string.h"
+ #include "ui/effects/animations.h"
+@@ -79,6 +83,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "ui/effects/round_checkbox.h"
+ #include "ui/empty_userpic.h"
+ #include "ui/layers/generic_box.h"
++#include "ui/layers/layer_widget.h"
+ #include "ui/painter.h"
+ #include "ui/peer/video_userpic_player.h"
+ #include "ui/rect.h"
+@@ -112,6 +117,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  
  // AyuGram includes
  #include "ayu/ui/ayu_userpic.h"
@@ -23670,7 +23950,490 @@ index e9183a3e1..53e6f661b 100644
  #include "ayu/utils/telegram_helpers.h"
  
  
-@@ -505,8 +508,35 @@ TopBar::TopBar(
+@@ -334,8 +340,473 @@ struct PatternColors {
+ 	return points;
+ }
+ 
++struct PillColors {
++	QColor fill;
++	QColor primary;
++	QColor secondary;
++};
++
++[[nodiscard]] PillColors ComputePillColors(std::optional<QColor> edge) {
++	if (!edge) {
++		return {
++			.fill = anim::with_alpha(
++				st::boxBg->c,
++				1. - st::infoProfileTopBarActionButtonBgOpacity),
++			.primary = st::windowBoldFg->c,
++			.secondary = st::windowSubTextFg->c,
++		};
++	}
++	const auto light = Ui::IsLightBackground(*edge);
++	return {
++		.fill = Ui::BlendColors(
++			*edge,
++			Qt::black,
++			st::infoProfileTopBarActionButtonBgOpacity),
++		.primary = light ? QColor(Qt::black) : st::groupCallMembersFg->c,
++		.secondary = light
++			? anim::with_alpha(
++				QColor(Qt::black),
++				st::groupCallVideoSubTextFg->c.alphaF())
++			: st::groupCallVideoSubTextFg->c,
++	};
++}
++
++void PaintPillBackground(
++		QPainter &p,
++		const QRect &rect,
++		const PillColors &colors) {
++	auto hq = PainterHighQualityEnabler(p);
++	const auto radius = rect.height() / 2.;
++	p.setPen(Qt::NoPen);
++	p.setBrush(colors.fill);
++	p.drawRoundedRect(rect, radius, radius);
++}
++
++[[nodiscard]] float64 PillFigureHeight(const style::font &font) {
++	return -font->metrics().tightBoundingRect(u"0123456789"_q).top();
++}
++
++[[nodiscard]] int PillTextBaseline() {
++	const auto figure = PillFigureHeight(
++		st::infoProfileBalancePillAmountFont);
++	return int(base::SafeRound(
++		(st::infoProfileBalancePillHeight + figure) / 2.));
++}
++
++[[nodiscard]] int PillArrowTop() {
++	const auto figure = PillFigureHeight(
++		st::infoProfileBalancePillAmountFont);
++	const auto arrow = st::infoProfileBalancePillArrow.height();
++	return int(base::SafeRound(PillTextBaseline() - (figure + arrow) / 2.));
++}
++
++[[nodiscard]] int PillFixedWidth() {
++	const auto &padding = st::infoProfileBalancePillPadding;
++	return padding.left()
++		+ st::infoProfileBalancePillIconSize
++		+ st::infoProfileBalancePillIconSkip
++		+ st::infoProfileBalancePillArrowSkip
++		+ st::infoProfileBalancePillArrow.width()
++		+ padding.right();
++}
++
++struct BalanceAmountParts {
++	QString whole;
++	QString fraction;
++};
++
++[[nodiscard]] BalanceAmountParts BalanceParts(int64 nanoTon) {
++	const auto formatted = Ui::FormatTonAmount(nanoTon);
++	auto fraction = (nanoTon % Ui::kNanosInOne)
++		? formatted.nanoString
++		: QString();
++	while (fraction.size() > 1 && fraction.endsWith(u"0"_q)) {
++		fraction.chop(1);
++	}
++	return {
++		.whole = formatted.wholeString,
++		.fraction = fraction.isEmpty()
++			? QString()
++			: (formatted.separator + fraction),
++	};
++}
++
++constexpr auto kBalanceCardHeightRatio = 0.63;
++constexpr auto kBalanceCardEnterDuration = crl::time(450);
++
++class TonBalanceCard final : public Ui::LayerWidget {
++public:
++	TonBalanceCard(
++		QWidget *parent,
++		QString headline,
++		QString amount,
++		QString usd,
++		QString holder,
++		QString address);
++
++	void parentResized() override;
++	void showFinished() override;
++
++protected:
++	void paintEvent(QPaintEvent *e) override;
++	void mousePressEvent(QMouseEvent *e) override;
++
++private:
++	[[nodiscard]] QRect cardRect() const;
++	[[nodiscard]] QImage renderCard(const QSize &size) const;
++
++	QString _headline;
++	QString _amount;
++	QString _usd;
++	QString _holder;
++	QString _address;
++	QImage _card;
++	Ui::Animations::Simple _enter;
++
++};
++
++TonBalanceCard::TonBalanceCard(
++	QWidget *parent,
++	QString headline,
++	QString amount,
++	QString usd,
++	QString holder,
++	QString address)
++: LayerWidget(parent)
++, _headline(std::move(headline))
++, _amount(std::move(amount))
++, _usd(std::move(usd))
++, _holder(std::move(holder))
++, _address(std::move(address)) {
++}
++
++void TonBalanceCard::parentResized() {
++	if (const auto parent = parentWidget()) {
++		setGeometry(parent->rect());
++	}
++	_card = QImage();
++}
++
++void TonBalanceCard::showFinished() {
++	_enter.start(
++		[=] { update(); },
++		0.,
++		1.,
++		kBalanceCardEnterDuration,
++		anim::easeOutCubic);
++}
++
++void TonBalanceCard::mousePressEvent(QMouseEvent *e) {
++	Ui::LayerWidget::mousePressEvent(e);
++	closeLayer();
++}
++
++QRect TonBalanceCard::cardRect() const {
++	const auto cardWidth = std::min(
++		width() - 2 * st::infoProfileBalanceCardMargin,
++		st::infoProfileBalanceCardMaxWidth);
++	const auto cardHeight = int(cardWidth * kBalanceCardHeightRatio);
++	return QRect(
++		(width() - cardWidth) / 2,
++		(height() - cardHeight) / 2,
++		cardWidth,
++		cardHeight);
++}
++
++QImage TonBalanceCard::renderCard(const QSize &size) const {
++	const auto ratio = style::DevicePixelRatio();
++	auto result = QImage(
++		size * ratio,
++		QImage::Format_ARGB32_Premultiplied);
++	result.setDevicePixelRatio(ratio);
++	result.fill(Qt::transparent);
++	auto p = QPainter(&result);
++	auto hq = PainterHighQualityEnabler(p);
++	const auto rect = QRect(QPoint(), size);
++	const auto base = st::currencyFg->c;
++	auto gradient = QLinearGradient(0, 0, size.width(), size.height());
++	gradient.setColorAt(0., Ui::BlendColors(base, Qt::white, 0.3));
++	gradient.setColorAt(1., Ui::BlendColors(base, Qt::black, 0.3));
++	p.setPen(Qt::NoPen);
++	p.setBrush(gradient);
++	p.drawRoundedRect(
++		rect,
++		st::infoProfileBalanceCardRadius,
++		st::infoProfileBalanceCardRadius);
++
++	const auto &padding = st::infoProfileBalanceCardPadding;
++	const auto white = QColor(Qt::white);
++	const auto icon = Ui::Earn::IconCurrencyColored(
++		st::infoProfileBalanceCardIconSize,
++		white);
++	p.drawImage(padding.left(), padding.top(), icon);
++
++	auto amountLeft = padding.left()
++		+ st::infoProfileBalanceCardIconSize
++		+ st::infoProfileBalanceCardIconSkip;
++	const auto amountBaseline = padding.top()
++		+ st::infoProfileBalanceCardAmountFont->ascent;
++	p.setPen(white);
++	p.setFont(st::infoProfileBalanceCardAmountFont);
++	p.drawText(amountLeft, amountBaseline, _amount);
++	amountLeft += st::infoProfileBalanceCardAmountFont->width(_amount)
++		+ st::infoProfileBalanceCardIconSkip;
++	p.setFont(st::infoProfileBalanceCardUnitFont);
++	p.drawText(amountLeft, amountBaseline, u"GRAM"_q);
++
++	p.setFont(st::infoProfileBalanceCardUsdFont);
++	p.setPen(anim::with_alpha(white, 0.7));
++	p.drawText(
++		padding.left(),
++		amountBaseline
++			+ st::infoProfileBalanceCardAmountFont->descent
++			+ st::infoProfileBalanceCardIconSkip
++			+ st::infoProfileBalanceCardUsdFont->ascent,
++		_usd);
++
++	const auto chipSize = st::infoProfileBalanceCardChipSize;
++	const auto addressSpace = st::infoProfileBalanceCardAddressFont->height
++		+ st::infoProfileBalanceCardIconSkip;
++	const auto chipRect = QRect(
++		size.width() - padding.right() - addressSpace - chipSize.width(),
++		(size.height() - chipSize.height()) / 2,
++		chipSize.width(),
++		chipSize.height());
++	const auto chipRadius = chipSize.height() / 5.;
++	p.setPen(QPen(
++		anim::with_alpha(white, 0.45),
++		st::lineWidth));
++	p.setBrush(Qt::NoBrush);
++	p.drawRoundedRect(chipRect, chipRadius, chipRadius);
++	p.drawLine(
++		chipRect.left(),
++		chipRect.center().y(),
++		chipRect.right(),
++		chipRect.center().y());
++	p.drawLine(
++		chipRect.center().x(),
++		chipRect.top(),
++		chipRect.center().x(),
++		chipRect.bottom());
++
++	p.setFont(st::infoProfileBalanceCardNameFont);
++	p.setPen(white);
++	p.drawText(
++		padding.left(),
++		size.height() - padding.bottom(),
++		_holder);
++
++	const auto addressFont = st::infoProfileBalanceCardAddressFont;
++	const auto address = addressFont->elided(
++		_address,
++		size.height() - padding.top() - padding.bottom(),
++		Qt::ElideMiddle);
++	p.save();
++	p.setFont(addressFont);
++	p.setPen(anim::with_alpha(white, 0.6));
++	p.translate(
++		size.width() - padding.right(),
++		size.height() - padding.bottom());
++	p.rotate(-90.);
++	p.drawText(0, 0, address);
++	p.restore();
++
++	return result;
++}
++
++void TonBalanceCard::paintEvent(QPaintEvent *e) {
++	auto p = QPainter(this);
++	auto hq = PainterHighQualityEnabler(p);
++	const auto progress = _enter.value(1.);
++	const auto card = cardRect();
++	if (_card.isNull()
++		|| _card.width() != int(card.width() * style::DevicePixelRatio())) {
++		_card = renderCard(card.size());
++	}
++	const auto titleHeight = st::infoProfileBalanceCardTitleFont->height * 2;
++	p.setFont(st::infoProfileBalanceCardTitleFont);
++	p.setPen(st::groupCallMembersFg);
++	p.setOpacity(progress);
++	p.drawText(
++		QRect(
++			0,
++			card.top() - st::infoProfileBalanceCardTitleSkip - titleHeight,
++			width(),
++			titleHeight),
++		_headline,
++		QTextOption(Qt::AlignHCenter | Qt::AlignBottom));
++	const auto center = card.center();
++	p.translate(center);
++	p.rotate(-14. * (1. - progress));
++	const auto scale = 0.9 + 0.1 * progress;
++	p.scale(scale, scale);
++	p.translate(-center);
++	p.drawImage(card.topLeft(), _card);
++}
++
+ } // namespace
+ 
++class BalancePill final : public Ui::AbstractButton {
++public:
++	BalancePill(
++		QWidget *parent,
++		rpl::producer<std::optional<QColor>> edgeColor);
++
++	void setContent(const Ayu::PeerTonBalance &balance);
++	void clearContent();
++	[[nodiscard]] bool shown() const {
++		return _balance.has_value();
++	}
++	[[nodiscard]] const Ayu::PeerTonBalance &balance() const {
++		return *_balance;
++	}
++	void setOpacity(float64 opacity);
++
++protected:
++	void paintEvent(QPaintEvent *e) override;
++
++private:
++	void refreshColors();
++	void refreshLayout();
++
++	PillColors _colors;
++	std::optional<QColor> _edgeColor;
++	std::optional<Ayu::PeerTonBalance> _balance;
++	QString _label;
++	BalanceAmountParts _parts;
++	QImage _icon;
++	float64 _iconTop = 0.;
++	float64 _opacity = 0.;
++	int _baseline = 0;
++	int _arrowTop = 0;
++
++};
++
++BalancePill::BalancePill(
++	QWidget *parent,
++	rpl::producer<std::optional<QColor>> edgeColor)
++: AbstractButton(parent)
++, _colors(ComputePillColors(std::nullopt))
++, _baseline(PillTextBaseline())
++, _arrowTop(PillArrowTop()) {
++	setAttribute(Qt::WA_TransparentForMouseEvents);
++	hide();
++	std::move(edgeColor) | rpl::on_next([=](std::optional<QColor> color) {
++		if (_edgeColor != color) {
++			_edgeColor = color;
++			refreshColors();
++		}
++	}, lifetime());
++	style::PaletteChanged(
++	) | rpl::on_next([=] {
++		refreshColors();
++	}, lifetime());
++}
++
++void BalancePill::setContent(const Ayu::PeerTonBalance &balance) {
++	if (balance.nanoTon <= 0) {
++		_balance = std::nullopt;
++		hide();
++		return;
++	}
++	_balance = balance;
++	_label = tr::lng_wallet_profile_balance(tr::now);
++	_parts = BalanceParts(balance.nanoTon);
++	setAccessibleName(_label + ' ' + _parts.whole + _parts.fraction);
++	refreshLayout();
++	refreshColors();
++	show();
++	update();
++}
++
++void BalancePill::clearContent() {
++	_balance = std::nullopt;
++	hide();
++}
++
++void BalancePill::setOpacity(float64 opacity) {
++	if (_opacity != opacity) {
++		_opacity = opacity;
++		update();
++	}
++	const auto transparent = (_opacity <= 0.);
++	if (testAttribute(Qt::WA_TransparentForMouseEvents) != transparent) {
++		setAttribute(Qt::WA_TransparentForMouseEvents, transparent);
++		if (transparent) {
++			clearState();
++		}
++	}
++}
++
++void BalancePill::refreshLayout() {
++	const auto labelWidth = _label.isEmpty()
++		? 0
++		: (st::infoProfileBalancePillLabelFont->width(_label)
++			+ st::infoProfileBalancePillLabelSkip);
++	const auto amountWidth
++		= st::infoProfileBalancePillAmountFont->width(_parts.whole)
++		+ (_parts.fraction.isEmpty()
++			? 0
++			: st::infoProfileBalancePillFractionFont->width(
++				_parts.fraction));
++	resize(
++		PillFixedWidth() + labelWidth + amountWidth,
++		st::infoProfileBalancePillHeight);
++}
++
++void BalancePill::refreshColors() {
++	_colors = ComputePillColors(_edgeColor);
++	const auto tint = _edgeColor
++		? Ui::BlendColors(
++			*_edgeColor,
++			_colors.primary,
++			st::infoProfileBalancePillColoredIconTint)
++		: st::currencyFg->c;
++	_icon = Ui::Earn::IconCurrencyColored(
++		st::infoProfileBalancePillIconSize,
++		tint);
++	_iconTop = (st::infoProfileBalancePillHeight
++		- _icon.height() / style::DevicePixelRatio()) / 2.;
++	update();
++}
++
++void BalancePill::paintEvent(QPaintEvent *e) {
++	if (_opacity <= 0. || !_balance) {
++		return;
++	}
++	auto p = QPainter(this);
++	auto hq = PainterHighQualityEnabler(p);
++	p.setOpacity(_opacity);
++	PaintPillBackground(p, rect(), _colors);
++	const auto &padding = st::infoProfileBalancePillPadding;
++	auto left = padding.left();
++	if (!_label.isEmpty()) {
++		p.setFont(st::infoProfileBalancePillLabelFont);
++		p.setPen(_colors.secondary);
++		p.drawText(left, _baseline, _label);
++		left += st::infoProfileBalancePillLabelFont->width(_label)
++			+ st::infoProfileBalancePillLabelSkip;
++	}
++	p.drawImage(QPointF(left, _iconTop), _icon);
++	left += st::infoProfileBalancePillIconSize
++		+ st::infoProfileBalancePillIconSkip;
++	p.setPen(_colors.primary);
++	p.setFont(st::infoProfileBalancePillAmountFont);
++	p.drawText(left, _baseline, _parts.whole);
++	if (!_parts.fraction.isEmpty()) {
++		left += st::infoProfileBalancePillAmountFont->width(_parts.whole);
++		p.setFont(st::infoProfileBalancePillFractionFont);
++		p.drawText(left, _baseline, _parts.fraction);
++	}
++	const auto &arrow = st::infoProfileBalancePillArrow;
++	arrow.paint(
++		p,
++		width() - padding.right() - arrow.width(),
++		_arrowTop,
++		width(),
++		_colors.primary);
++}
++
+ TopBar::TopBar(
+ 	not_null<Ui::RpWidget*> parent,
+ 	Descriptor descriptor)
+@@ -389,7 +860,7 @@ TopBar::TopBar(
+ 	nullptr,
+ 	_gifPausedChecker))
+ , _hasActions(!_savedMessages
+-	&& descriptor.source != Source::Stories
++	&& (descriptor.source != Source::Stories || _peer->isSelf())
+ 	&& descriptor.source != Source::Preview
+ 	&& (_wrap.current() != Wrap::Side || !_peer->isNotificationsUser()))
+ , _minForProgress([&] {
+@@ -505,8 +976,35 @@ TopBar::TopBar(
  			std::move(badgeUpdates),
  			_badge->updated());
  
@@ -23708,7 +24471,7 @@ index e9183a3e1..53e6f661b 100644
  		});
  	}
  	if (_verified) {
-@@ -520,12 +550,7 @@ TopBar::TopBar(
+@@ -520,12 +1018,7 @@ TopBar::TopBar(
  			_botVerify->updated());
  	}
  	if (_exteraBadge) {
@@ -23722,7 +24485,28 @@ index e9183a3e1..53e6f661b 100644
  		badgeUpdates = rpl::merge(
  			std::move(badgeUpdates),
  			_exteraBadge->updated());
-@@ -584,6 +609,7 @@ TopBar::TopBar(
+@@ -544,8 +1037,10 @@ TopBar::TopBar(
+ 	setupUniqueBadgeTooltip();
+ 	setupButtons(controller, descriptor.source);
+ 	setupSwipeBack(controller);
+-	setupUserpicButton(controller);
+-	if (_hasActions) {
++	auto chooseProfilePhoto = setupUserpicButton(controller);
++	if (_source == Source::Stories && _peer->isSelf()) {
++		setupMyProfileActions(controller, std::move(chooseProfilePhoto));
++	} else if (_hasActions) {
+ 		_peer->session().changes().peerFlagsValue(
+ 			_peer,
+ 			Data::PeerUpdate::Flag::FullInfo
+@@ -554,6 +1049,7 @@ TopBar::TopBar(
+ 			setupActions(controller);
+ 		}, lifetime());
+ 	}
++	setupBalancePill(controller);
+ 	if (_source == Source::Community) {
+ 		Shortcuts::Requests(
+ 		) | rpl::filter([=] {
+@@ -584,6 +1080,7 @@ TopBar::TopBar(
  
  	rpl::merge(
  		style::PaletteChanged(),
@@ -23730,7 +24514,186 @@ index e9183a3e1..53e6f661b 100644
  		_peer->session().data().giftUpdates() | rpl::filter([=](
  				const Data::GiftUpdate &update) {
  			if (update.action == Data::GiftUpdate::Action::Pin) {
-@@ -1168,7 +1194,11 @@ void TopBar::setupActions(not_null<Window::SessionController*> controller) {
+@@ -907,7 +1404,10 @@ void TopBar::finalizeActions(
+ 		shadowRaw->update();
+ 	}, _actions->lifetime());
+ 	const auto padding = st::infoProfileTopBarActionButtonsPadding;
+-	sizeValue() | rpl::on_next([=](const QSize &size) {
++	rpl::combine(
++		sizeValue(),
++		_pillsReserve.value()
++	) | rpl::on_next([=](const QSize &size, int reserve) {
+ 		const auto ratio = float64(size.height())
+ 			/ (st::infoProfileTopBarActionButtonsHeight
+ 				+ st::infoLayerTopBarHeight);
+@@ -917,11 +1417,19 @@ void TopBar::finalizeActions(
+ 			: (ratio <= 0.5)
+ 			? 0
+ 			: int(h * (ratio - 0.5) / 0.5);
++		const auto bottom = size.height()
++			- padding.bottom()
++			- int(base::SafeRound(reserve * _progress.current()));
+ 		_actions->setGeometry(
+ 			padding.left(),
+-			size.height() - resultHeight - padding.bottom(),
++			bottom - resultHeight,
+ 			size.width() - rect::m::sum::h(padding),
+ 			resultHeight);
++		if (_balancePill) {
++			placeBalancePill(
++				bottom + st::infoProfileTopBarPillsSkip,
++				_progress.current());
++		}
+ 	}, _actions->lifetime());
+ 	_actions->geometryValue() | rpl::on_next([=](QRect geometry) {
+ 		shadowRaw->setGeometry(geometry.marginsAdded(extend));
+@@ -933,6 +1441,145 @@ void TopBar::finalizeActions(
+ 	shadowRaw->stackUnder(_actions.get());
+ }
+ 
++void TopBar::setupMyProfileActions(
++		not_null<Window::SessionController*> controller,
++		Fn<void()> choosePhoto) {
++	_actions = base::make_unique_q<Ui::HorizontalFitContainer>(
++		this,
++		st::infoProfileTopBarActionButtonsSpace);
++	auto buttons = std::vector<not_null<TopBarActionButton*>>();
++	const auto photo = Ui::CreateChild<TopBarActionButton>(
++		this,
++		tr::lng_profile_set_photo_button(tr::now),
++		st::infoProfileTopBarActionSetPhoto);
++	photo->setClickedCallback([choose = std::move(choosePhoto)] {
++		if (choose) {
++			choose();
++		}
++	});
++	photo->setAccessibleName(tr::lng_profile_set_photo_button(tr::now));
++	buttons.push_back(photo);
++	_actions->add(photo);
++	const auto edit = Ui::CreateChild<TopBarActionButton>(
++		this,
++		tr::lng_profile_action_short_edit_info(tr::now),
++		st::infoProfileTopBarActionEditInfo);
++	edit->setClickedCallback([=] {
++		controller->showSettings(::Settings::InformationId());
++	});
++	edit->setAccessibleName(
++		tr::lng_profile_action_short_edit_info(tr::now));
++	buttons.push_back(edit);
++	_actions->add(edit);
++	finalizeActions(buttons);
++}
++
++void TopBar::setupBalancePill(
++		not_null<Window::SessionController*> controller) {
++	if (!_peer->asUser() || _savedMessages || _topic) {
++		return;
++	}
++	if (_source != Source::Profile
++		&& !(_source == Source::Stories && _peer->isSelf())) {
++		return;
++	}
++	_balancePill = Ui::CreateChild<BalancePill>(this, _edgeColor.value());
++	_balancePill->setClickedCallback([=] {
++		if (!_balancePill || !_balancePill->shown()) {
++			return;
++		}
++		const auto &balance = _balancePill->balance();
++		const auto amount = Ui::FormatTonAmount(balance.nanoTon);
++		const auto usd = u"$"_q + QString::number(
++			(double(balance.nanoTon) / double(Ui::kNanosInOne))
++				* balance.usdRate,
++			'f',
++			2);
++		const auto headline = ((balance.nanoTon == Ui::kNanosInOne)
++			? tr::lng_wallet_profile_balance_owns_one
++			: tr::lng_wallet_profile_balance_owns_other)(
++				tr::now,
++				lt_name,
++				_peer->name(),
++				lt_amount,
++				amount.full);
++		controller->showSpecialLayer(object_ptr<TonBalanceCard>(
++			controller->widget(),
++			headline,
++			amount.full,
++			usd,
++			_peer->name().toUpper(),
++			balance.address));
++	});
++}
++
++void TopBar::updateBalancePill(
++		const std::vector<Data::SavedStarGift> &gifts) {
++	if (!_balancePill) {
++		return;
++	}
++	auto address = QString();
++	for (const auto &gift : gifts) {
++		if (gift.info.unique
++			&& !gift.info.unique->ownerAddress.isEmpty()) {
++			address = gift.info.unique->ownerAddress;
++			break;
++		}
++	}
++	if (address.isEmpty()) {
++		_balanceAddress = QString();
++		_balanceRequestSent = false;
++		_balancePill->clearContent();
++		applyPillsReserve(0);
++		return;
++	}
++	if (address == _balanceAddress && _balanceRequestSent) {
++		return;
++	}
++	_balanceAddress = address;
++	_balanceRequestSent = true;
++	Ayu::ResolvePeerTonBalance(
++		&_peer->session(),
++		address,
++		crl::guard(this, [=](std::optional<Ayu::PeerTonBalance> result) {
++			if (!result || result->address != _balanceAddress) {
++				return;
++			}
++			if (result->nanoTon > 0) {
++				_balancePill->setContent(*result);
++				if (_hasActions) {
++					applyPillsReserve(
++						st::infoProfileTopBarPillsReserve);
++				}
++			} else {
++				_balancePill->clearContent();
++				applyPillsReserve(0);
++			}
++		}));
++}
++
++void TopBar::applyPillsReserve(int reserve) {
++	if (_pillsReserve.current() == reserve) {
++		return;
++	}
++	const auto base = QWidget::maximumHeight() - _pillsReserve.current();
++	setMaximumHeight(base + reserve);
++	_cachedGradient = QImage();
++	_cachedClipPath = QPainterPath();
++	_pillsReserve = reserve;
++	updateLabelsPosition();
++	update();
++}
++
++void TopBar::placeBalancePill(int top, float64 progress) {
++	if (!_balancePill) {
++		return;
++	}
++	const auto pill = _balancePill;
++	pill->moveToLeft((width() - pill->width()) / 2, top);
++	pill->setOpacity(std::clamp((progress - 0.6) / 0.4, 0., 1.));
++}
++
+ void TopBar::searchInCommunity(
+ 		not_null<Window::SessionController*> controller) {
+ 	const auto channel = _peer->asChannel();
+@@ -1168,7 +1815,11 @@ void TopBar::setupActions(not_null<Window::SessionController*> controller) {
  	if (chechMax()) {
  		return;
  	}
@@ -23743,7 +24706,7 @@ index e9183a3e1..53e6f661b 100644
  		const auto manage = Ui::CreateChild<TopBarActionButton>(
  			this,
  			tr::lng_profile_action_short_manage(tr::now),
-@@ -1180,6 +1210,8 @@ void TopBar::setupActions(not_null<Window::SessionController*> controller) {
+@@ -1180,6 +1831,8 @@ void TopBar::setupActions(not_null<Window::SessionController*> controller) {
  					window,
  					peer->owner().history(peer),
  					topic->rootId()));
@@ -23752,7 +24715,34 @@ index e9183a3e1..53e6f661b 100644
  			} else {
  				window->showEditPeerBox(peer);
  			}
-@@ -1711,8 +1743,9 @@ void TopBar::setupUniqueBadgeTooltip() {
+@@ -1277,7 +1930,7 @@ void TopBar::setupActions(not_null<Window::SessionController*> controller) {
+ 	}
+ }
+ 
+-void TopBar::setupUserpicButton(
++Fn<void()> TopBar::setupUserpicButton(
+ 		not_null<Window::SessionController*> controller) {
+ 	_userpicButton = base::make_unique_q<Userpic>(
+ 		this,
+@@ -1290,7 +1943,7 @@ void TopBar::setupUserpicButton(
+ 			_userpicUniqueKey = InMemoryKey();
+ 			update();
+ 		}, lifetime());
+-		return;
++		return nullptr;
+ 	}
+ 
+ 	const auto openPhoto = [=, peer = _peer] {
+@@ -1652,6 +2305,8 @@ void TopBar::setupUserpicButton(
+ 			}
+ 		}
+ 	}, _userpicButton->lifetime());
++
++	return [=] { chooseFile(ChosenType::Set); };
+ }
+ 
+ void TopBar::startUploadOverlay() {
+@@ -1711,8 +2366,9 @@ void TopBar::setupUniqueBadgeTooltip() {
  		if (_badgeCollectibleId == id) {
  			return;
  		}
@@ -23763,7 +24753,7 @@ index e9183a3e1..53e6f661b 100644
  			return;
  		}
  		_badgeTooltip = std::make_unique<BadgeTooltip>(
-@@ -1844,17 +1877,29 @@ void TopBar::setPatternEmojiId(std::optional<DocumentId> patternEmojiId) {
+@@ -1844,17 +2500,29 @@ void TopBar::setPatternEmojiId(std::optional<DocumentId> patternEmojiId) {
  
  void TopBar::setLocalEmojiStatusId(EmojiStatusId emojiStatusId) {
  	_localCollectible = emojiStatusId.collectible;
@@ -23801,7 +24791,7 @@ index e9183a3e1..53e6f661b 100644
  }
  
  auto TopBar::effectiveCollectible() const
-@@ -1863,7 +1908,7 @@ auto TopBar::effectiveCollectible() const
+@@ -1863,7 +2531,7 @@ auto TopBar::effectiveCollectible() const
  		? _localCollectible
  		: _localColorProfileIndex
  		? nullptr
@@ -23810,7 +24800,57 @@ index e9183a3e1..53e6f661b 100644
  }
  
  bool TopBar::clipTouchesRoundedCorners(const QRect &clip) const {
-@@ -3500,14 +3545,74 @@ void TopBar::setupPinnedToTopGifts(
+@@ -2141,6 +2809,12 @@ void TopBar::updateStatusPosition(float64 progressCurrent) {
+ 
+ 	_status->moveToLeft(statusLeft + statusShift, statusTop);
+ 
++	if (_balancePill && !_hasActions) {
++		placeBalancePill(
++			statusTop - swapShift + st::infoProfileTopBarBalanceSkip,
++			progressCurrent);
++	}
++
+ 	if (_showLastSeen->toggled()) {
+ 		_showLastSeen->moveToLeft(
+ 			statusLeft
+@@ -3024,8 +3698,15 @@ void TopBar::setupButtons(
+ 		_back->QWidget::show();
+ 		_back->setDuration(0);
+ 		_back->entity()->setAccessibleName(tr::lng_go_back(tr::now));
++		const auto backToggles = (isLayer
++				&& _source == Source::Stories
++				&& _peer->isSelf())
++			? (rpl::merge(
++				_backToggles.value(),
++				rpl::single(true)) | rpl::type_erased)
++			: (_backToggles.value() | rpl::type_erased);
+ 		_back->toggleOn(isLayer || isSide
+-			? (_backToggles.value() | rpl::type_erased)
++			? backToggles
+ 			: rpl::single(wrap == Wrap::Narrow));
+ 		_back->entity()->clicks() | rpl::to_empty | rpl::start_to_stream(
+ 			_backClicks,
+@@ -3112,11 +3793,6 @@ void TopBar::setupButtons(
+ 		updateTabSwapVisibility();
+ 		updateRightButtonsPosition();
+ 
+-		if (wrap != Wrap::Side) {
+-			if (source == Source::Stories) {
+-				addTopBarEditButton(controller, wrap);
+-			}
+-		}
+ 		updateButtonsColorOverride();
+ 		raiseTabSearchOverlay();
+ 		raiseTabSelectionOverlay();
+@@ -3476,6 +4152,7 @@ void TopBar::setupPinnedToTopGifts(
+ 		not_null<Window::SessionController*> controller) {
+ 	const auto requestDone = crl::guard(this, [=](
+ 			std::vector<Data::SavedStarGift> gifts) {
++		updateBalancePill(gifts);
+ 		const auto shouldHideFirst = _pinnedToTopGiftsFirstTimeShowed
+ 			&& !_pinnedToTopGifts.empty();
+ 
+@@ -3500,14 +4177,74 @@ void TopBar::setupPinnedToTopGifts(
  		updateCollectibleStatus();
  		setupNewGifts(controller, gifts);
  	});
@@ -23888,7 +24928,7 @@ index e9183a3e1..53e6f661b 100644
  		: CollectibleId(0);
  	auto filteredGifts = std::vector<Data::SavedStarGift>();
  	const auto subtract = emojiStatusId ? 1 : 0;
-@@ -3580,8 +3685,39 @@ void TopBar::setupNewGifts(
+@@ -3580,8 +4317,39 @@ void TopBar::setupNewGifts(
  		}());
  		entry.button->show();
  
@@ -23931,10 +24971,50 @@ index e9183a3e1..53e6f661b 100644
  
  		_pinnedToTopGifts.push_back(std::move(entry));
 diff --git a/Telegram/SourceFiles/info/profile/info_profile_top_bar.h b/Telegram/SourceFiles/info/profile/info_profile_top_bar.h
-index a37e99498..9ac9b6061 100644
+index a37e99498..95258e01f 100644
 --- a/Telegram/SourceFiles/info/profile/info_profile_top_bar.h
 +++ b/Telegram/SourceFiles/info/profile/info_profile_top_bar.h
-@@ -377,6 +377,7 @@ private:
+@@ -86,6 +86,7 @@ struct MenuCallback;
+ namespace Info::Profile {
+ 
+ class Badge;
++class BalancePill;
+ class StatusLabel;
+ class TopBarActionButton;
+ 
+@@ -174,10 +175,18 @@ private:
+ 	void fillTopBarMenu(
+ 		not_null<Window::SessionController*> controller,
+ 		const Ui::Menu::MenuCallback &addAction);
+-	void setupUserpicButton(not_null<Window::SessionController*> controller);
++	Fn<void()> setupUserpicButton(
++		not_null<Window::SessionController*> controller);
+ 	void setupBirthdayEffect();
+ 	void startUploadOverlay();
+ 	void setupActions(not_null<Window::SessionController*> controller);
++	void setupMyProfileActions(
++		not_null<Window::SessionController*> controller,
++		Fn<void()> choosePhoto);
++	void setupBalancePill(not_null<Window::SessionController*> controller);
++	void updateBalancePill(const std::vector<Data::SavedStarGift> &gifts);
++	void applyPillsReserve(int reserve);
++	void placeBalancePill(int top, float64 progress);
+ 	void searchInCommunity(not_null<Window::SessionController*> controller);
+ 	void finalizeActions(
+ 		const std::vector<not_null<TopBarActionButton*>> &buttons);
+@@ -363,6 +372,11 @@ private:
+ 	base::unique_qptr<Ui::HorizontalFitContainer> _actions;
+ 	base::unique_qptr<Ui::RpWidget> _actionsShadow;
+ 
++	BalancePill *_balancePill = nullptr;
++	rpl::variable<int> _pillsReserve = 0;
++	QString _balanceAddress;
++	bool _balanceRequestSent = false;
++
+ 	std::unique_ptr<Lottie::MultiPlayer> _lottiePlayer;
+ 	bool _lottieSingleLoop = false;
+ 	struct PinnedToTopGiftEntry {
+@@ -377,6 +391,7 @@ private:
  	};
  	bool _pinnedToTopGiftsFirstTimeShowed = false;
  	std::vector<PinnedToTopGiftEntry> _pinnedToTopGifts;
@@ -23942,6 +25022,49 @@ index a37e99498..9ac9b6061 100644
  	std::unique_ptr<Ui::Animations::Simple> _giftsAppearing;
  	std::unique_ptr<Ui::Animations::Simple> _giftsHiding;
  	rpl::lifetime _giftsLoadingLifetime;
+diff --git a/Telegram/SourceFiles/info/profile/info_profile_top_bar.style b/Telegram/SourceFiles/info/profile/info_profile_top_bar.style
+index 6abcdb4f3..9ad82a6cd 100644
+--- a/Telegram/SourceFiles/info/profile/info_profile_top_bar.style
++++ b/Telegram/SourceFiles/info/profile/info_profile_top_bar.style
+@@ -86,6 +86,38 @@ infoProfileTopBarActionMore: icon{{ "profile/profile_more", windowBoldFg }};
+ infoProfileTopBarActionManage: icon{{ "profile/profile_manage", windowBoldFg }};
+ infoProfileTopBarActionSearch: icon{{ "menu/search", windowBoldFg }};
+ infoProfileTopBarActionLiveStream: icon{{ "profile/live_stream-23x23", windowBoldFg }};
++infoProfileTopBarActionSetPhoto: icon{{ "photo_editor/camera-24x24", windowBoldFg }};
++infoProfileTopBarActionEditInfo: icon{{ "profile/edit_info-23x23", windowBoldFg }};
++infoProfileTopBarBalanceSkip: 22px;
++infoProfileBalancePillHeight: 16px;
++infoProfileBalancePillPadding: margins(6px, 0px, 5px, 0px);
++infoProfileBalancePillLabelFont: font(10px);
++infoProfileBalancePillAmountFont: font(10px semibold);
++infoProfileBalancePillFractionFont: font(8px semibold);
++infoProfileBalancePillIconSize: 12px;
++infoProfileBalancePillLabelSkip: 3px;
++infoProfileBalancePillIconSkip: 2px;
++infoProfileBalancePillArrowSkip: 2px;
++infoProfileBalancePillArrow: icon{{ "dialogs/dialogs_topic_arrow", windowBoldFg }};
++infoProfileBalancePillColoredIconTint: 0.5;
++infoProfileTopBarPillsSkip: 10px;
++infoProfileTopBarPillsReserve: infoProfileTopBarPillsSkip
++	+ infoProfileBalancePillHeight
++	+ infoProfileTopBarPillsSkip;
++infoProfileBalanceCardMaxWidth: 340px;
++infoProfileBalanceCardMargin: 24px;
++infoProfileBalanceCardRadius: 16px;
++infoProfileBalanceCardPadding: margins(20px, 18px, 20px, 18px);
++infoProfileBalanceCardTitleFont: font(16px);
++infoProfileBalanceCardTitleSkip: 24px;
++infoProfileBalanceCardAmountFont: font(32px semibold);
++infoProfileBalanceCardUnitFont: font(15px semibold);
++infoProfileBalanceCardUsdFont: font(14px);
++infoProfileBalanceCardNameFont: font(13px semibold);
++infoProfileBalanceCardAddressFont: font(9px);
++infoProfileBalanceCardIconSize: 30px;
++infoProfileBalanceCardIconSkip: 8px;
++infoProfileBalanceCardChipSize: size(46px, 36px);
+ infoProfileTopBarTopicStatusButton: RoundButton(defaultTableSmallButton) {
+ 	radius: 4px;
+ }
 diff --git a/Telegram/SourceFiles/info/profile/info_profile_values.cpp b/Telegram/SourceFiles/info/profile/info_profile_values.cpp
 index 40cc5e20a..8b1ce77a8 100644
 --- a/Telegram/SourceFiles/info/profile/info_profile_values.cpp
@@ -25354,7 +26477,7 @@ index d4f58c136..512cb139c 100644
  		parent,
  		rpl::duplicate(text),
 diff --git a/Telegram/SourceFiles/settings/sections/settings_main.cpp b/Telegram/SourceFiles/settings/sections/settings_main.cpp
-index 8b962d55c..4d6212fc9 100644
+index 8b962d55c..d292c7e02 100644
 --- a/Telegram/SourceFiles/settings/sections/settings_main.cpp
 +++ b/Telegram/SourceFiles/settings/sections/settings_main.cpp
 @@ -9,6 +9,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -25367,7 +26490,22 @@ index 8b962d55c..4d6212fc9 100644
  #include "api/api_cloud_password.h"
  #include "api/api_credits.h"
  #include "api/api_global_privacy.h"
-@@ -235,12 +238,7 @@ Cover::Cover(
+@@ -58,12 +61,14 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "settings/settings_power_saving.h"
+ #include "settings/sections/settings_premium.h"
+ #include "settings/sections/settings_privacy_security.h"
++#include "settings/sections/settings_shortcuts.h"
+ #include "settings/settings_scale_preview.h"
+ #include "storage/localstorage.h"
+ #include "ui/basic_click_handlers.h"
+ #include "ui/boxes/confirm_box.h"
+ #include "ui/boxes/peer_qr_box.h"
+ #include "ui/controls/userpic_button.h"
++#include "ui/effects/ripple_animation.h"
+ #include "ui/layers/generic_box.h"
+ #include "ui/new_badges.h"
+ #include "ui/power_saving.h"
+@@ -235,12 +240,7 @@ Cover::Cover(
  			_badge.widget(),
  			_badge.sizeTag());
  	});
@@ -25381,7 +26519,7 @@ index 8b962d55c..4d6212fc9 100644
  	rpl::merge(
  		_badge.updated(),
  		_exteraBadge.updated()
-@@ -256,7 +254,8 @@ Cover::Cover(
+@@ -256,7 +256,8 @@ Cover::Cover(
  	Info::Profile::UsernamesValue(
  		_user
  	) | rpl::on_next([=](const auto &usernames) {
@@ -25391,7 +26529,7 @@ index 8b962d55c..4d6212fc9 100644
  		refreshNameGeometry(width());
  		refreshQrButtonGeometry(width());
  	}, _qrButton->lifetime());
-@@ -287,9 +286,11 @@ void Cover::initViewers() {
+@@ -287,9 +288,11 @@ void Cover::initViewers() {
  		refreshNameGeometry(width());
  	}, lifetime());
  
@@ -25406,7 +26544,7 @@ index 8b962d55c..4d6212fc9 100644
  		_idText = value.text;
  		updateIdText();
  	}, lifetime());
-@@ -308,8 +309,8 @@ void Cover::initViewers() {
+@@ -308,8 +311,8 @@ void Cover::initViewers() {
  			return;
  		}
  		const auto username = _user->username();
@@ -25417,7 +26555,7 @@ index 8b962d55c..4d6212fc9 100644
  		} else {
  			QGuiApplication::clipboard()->setText(
  				_user->session().createInternalLinkFull(username));
-@@ -390,15 +391,17 @@ void BuildSectionButtons(SectionBuilder &builder) {
+@@ -390,15 +393,17 @@ void BuildSectionButtons(SectionBuilder &builder) {
  	const auto controller = builder.controller();
  	const auto showOther = builder.showOther();
  
@@ -25444,7 +26582,7 @@ index 8b962d55c..4d6212fc9 100644
  
  	if (!session->supportMode()) {
  		builder.addSectionButton({
-@@ -555,10 +558,10 @@ void BuildPremiumSection(SectionBuilder &builder) {
+@@ -555,10 +560,10 @@ void BuildPremiumSection(SectionBuilder &builder) {
  	builder.addPremiumButton({
  		.id = u"main/credits"_q,
  		.title = tr::lng_settings_credits(),
@@ -25459,6 +26597,64 @@ index 8b962d55c..4d6212fc9 100644
  				: QString();
  		}),
  		.credits = true,
+@@ -608,18 +613,55 @@ void BuildPremiumSection(SectionBuilder &builder) {
+ 	builder.addSkip();
+ }
+ 
++class CircleRippleIconButton final : public Ui::IconButton {
++public:
++	using Ui::IconButton::IconButton;
++
++protected:
++	QImage prepareRippleMask() const override {
++		return Ui::RippleAnimation::EllipseMask(size());
++	}
++};
++
+ void BuildHelpSection(SectionBuilder &builder) {
+ 	builder.addDivider();
+ 	builder.addSkip();
+ 
+ 	const auto controller = builder.controller();
+-	builder.addButton({
++	const auto showOther = builder.showOther();
++	const auto faq = builder.addButton({
+ 		.id = u"main/faq"_q,
+ 		.title = tr::lng_settings_faq(),
+ 		.icon = { &st::menuIconFaq },
+ 		.onClick = [=] { OpenFaq(controller); },
+-		.keywords = { u"help"_q, u"support"_q, u"questions"_q },
++		.keywords = {
++			u"help"_q,
++			u"support"_q,
++			u"questions"_q,
++			u"shortcuts"_q,
++			u"keyboard"_q,
++			u"hotkeys"_q,
++			u"legend"_q,
++			u"gestures"_q,
++		},
+ 	});
++	if (faq) {
++		const auto legend = Ui::CreateChild<CircleRippleIconButton>(
++			faq,
++			st::settingsFaqKeysLegend);
++		legend->setAccessibleName(tr::lng_settings_shortcuts(tr::now));
++		faq->sizeValue(
++		) | rpl::on_next([=](const QSize &size) {
++			const auto right = st::settingsButtonRightSkip
++				- st::settingsFaqKeysLegend.iconPosition.x();
++			legend->moveToRight(
++				right,
++				(size.height() - legend->height()) / 2);
++		}, legend->lifetime());
++		legend->setClickedCallback([=] {
++			showOther(ShortcutsId());
++		});
++	}
+ 
+ 	builder.addButton({
+ 		.id = u"main/features"_q,
 diff --git a/Telegram/SourceFiles/settings/sections/settings_notifications.cpp b/Telegram/SourceFiles/settings/sections/settings_notifications.cpp
 index f31a51542..5a4c5ff66 100644
 --- a/Telegram/SourceFiles/settings/sections/settings_notifications.cpp
@@ -25648,6 +26844,45 @@ index 894e07c35..a46e4f9d8 100644
  	std::shared_ptr<ChatHelpers::Show> show;
  	bool showPromo = false;
  };
+diff --git a/Telegram/SourceFiles/settings/settings.style b/Telegram/SourceFiles/settings/settings.style
+index 904ac840f..78bca8323 100644
+--- a/Telegram/SourceFiles/settings/settings.style
++++ b/Telegram/SourceFiles/settings/settings.style
+@@ -73,6 +73,20 @@ settingsButtonDisabledWithIcon: SettingsButton(settingsButton) {
+ 	textFgOver: windowSubTextFg;
+ }
+ settingsButtonRightSkip: 23px;
++settingsFaqKeysLegendIcon: icon {{ "menu/keyboard", menuIconColor }};
++settingsFaqKeysLegendIconOver: icon {{ "menu/keyboard", windowBoldFgOver }};
++settingsFaqKeysLegend: IconButton {
++	width: 40px;
++	height: 40px;
++
++	icon: settingsFaqKeysLegendIcon;
++	iconOver: settingsFaqKeysLegendIconOver;
++	iconPosition: point(6px, 6px);
++
++	ripple: defaultRippleAnimation;
++	rippleAreaPosition: point(0px, 0px);
++	rippleAreaSize: 40px;
++}
+ settingsScalePadding: margins(60px, 7px, 22px, 4px);
+ settingsBigScalePadding: margins(21px, 7px, 21px, 4px);
+ settingsSlider: SettingsSlider(defaultSettingsSlider) {
+diff --git a/Telegram/SourceFiles/settings/settings_common.cpp b/Telegram/SourceFiles/settings/settings_common.cpp
+index 5691c34a0..a778618f2 100644
+--- a/Telegram/SourceFiles/settings/settings_common.cpp
++++ b/Telegram/SourceFiles/settings/settings_common.cpp
+@@ -795,8 +795,7 @@ void AddPremiumStar(
+ 			p.scale(kScale, kScale);
+ 			p.translate(-r.center());
+ 		}
+-		// remove cringe stars animation
+-		// ministars->paint(p);
++		ministars->paint(p);
+ 	}, ministarsContainer->lifetime());
+ 
+ 	const auto badge = Ui::CreateChild<Ui::RpWidget>(button.get());
 diff --git a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 index bffdc9f50..82e1cb4c5 100644
 --- a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
