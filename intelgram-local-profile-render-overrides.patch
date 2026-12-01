@@ -12821,13 +12821,14 @@ index 000000000..57e78a5ff
 +
 +} // namespace Settings
 diff --git a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp
-index c9d247a20..b6fd1f71c 100644
+index c9d247a20..19b564498 100644
 --- a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp
 +++ b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp
-@@ -6,15 +6,2620 @@
+@@ -6,15 +6,2622 @@
  // Copyright @Radolyn, 2026
  #include "ayu/ui/utils/ayu_profile_values.h"
  
++#include "api/api_chat_participants.h"
 +#include "api/api_premium.h"
 +#include "apiwrap.h"
  #include "ayu/ayu_settings.h"
@@ -12851,6 +12852,7 @@ index c9d247a20..b6fd1f71c 100644
 +#include "lang_auto.h"
 +#include "main/main_app_config.h"
 +#include "main/main_session.h"
++#include "mtproto/mtproto_config.h"
 +#include "rpl/combine.h"
 +#include "ui/image/image.h"
 +#include "ui/layers/generic_box.h"
@@ -15446,7 +15448,7 @@ index c9d247a20..b6fd1f71c 100644
  
  	const auto &settings = AyuSettings::getInstance();
  	if (settings.showPeerId() == PeerIdDisplay::BotApi) {
-@@ -33,8 +2638,13 @@ QString IDString(MsgId topicRootId) {
+@@ -33,8 +2640,13 @@ QString IDString(MsgId topicRootId) {
  }
  
  rpl::producer<TextWithEntities> IDValue(not_null<PeerData*> peer) {
@@ -22249,7 +22251,7 @@ index ddbb90591..401eca317 100644
  		});
  		box->addButton(std::move(button));
 diff --git a/Telegram/SourceFiles/info/channel_statistics/boosts/info_boosts_inner_widget.cpp b/Telegram/SourceFiles/info/channel_statistics/boosts/info_boosts_inner_widget.cpp
-index 45206c745..7e9bad129 100644
+index 45206c745..ed024ba3d 100644
 --- a/Telegram/SourceFiles/info/channel_statistics/boosts/info_boosts_inner_widget.cpp
 +++ b/Telegram/SourceFiles/info/channel_statistics/boosts/info_boosts_inner_widget.cpp
 @@ -9,6 +9,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -22262,7 +22264,15 @@ index 45206c745..7e9bad129 100644
  #include "boxes/gift_premium_box.h"
  #include "boxes/peers/edit_peer_invite_link.h"
  #include "data/data_peer.h"
-@@ -303,7 +306,58 @@ void InnerWidget::load() {
+@@ -23,6 +26,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "info/statistics/info_statistics_inner_widget.h" // FillLoading.
+ #include "info/statistics/info_statistics_list_controllers.h"
+ #include "lang/lang_keys.h"
++#include "main/main_session.h"
+ #include "settings/settings_credits_graphics.h"
+ #include "statistics/widgets/chart_header_widget.h"
+ #include "ui/boxes/boost_box.h"
+@@ -303,7 +307,58 @@ void InnerWidget::load() {
  
  void InnerWidget::fill() {
  	const auto fakeShowed = lifetime().make_state<rpl::event_stream<>>();
@@ -22322,7 +22332,7 @@ index 45206c745..7e9bad129 100644
  	const auto inner = this;
  
  	const auto reloadOnDone = crl::guard(this, [=] {
-@@ -402,6 +456,66 @@ void InnerWidget::fill() {
+@@ -402,6 +457,66 @@ void InnerWidget::fill() {
  		Ui::AddSkip(inner);
  	}
  
@@ -24312,10 +24322,10 @@ index cfa02cf75..7372d641c 100644
  		if (!_initialSilentValidation) {
  			showForm();
 diff --git a/Telegram/SourceFiles/payments/payments_non_panel_process.cpp b/Telegram/SourceFiles/payments/payments_non_panel_process.cpp
-index e9c8cf625..c5b770339 100644
+index e9c8cf625..7e2ca5a70 100644
 --- a/Telegram/SourceFiles/payments/payments_non_panel_process.cpp
 +++ b/Telegram/SourceFiles/payments/payments_non_panel_process.cpp
-@@ -8,15 +8,19 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -8,15 +8,20 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "payments/payments_non_panel_process.h"
  
  #include "api/api_credits.h"
@@ -24328,6 +24338,7 @@ index e9c8cf625..c5b770339 100644
  #include "data/data_credits.h"
 +#include "data/data_document.h"
  #include "data/data_photo.h"
++#include "data/data_session.h"
  #include "data/data_user.h"
  #include "history/history_item.h"
  #include "history/history_item_components.h"
@@ -24335,7 +24346,7 @@ index e9c8cf625..c5b770339 100644
  #include "lang/lang_keys.h"
  #include "main/main_session.h"
  #include "mainwidget.h"
-@@ -47,6 +51,33 @@ void ProcessCreditsPayment(
+@@ -47,6 +52,33 @@ void ProcessCreditsPayment(
  		QPointer<QWidget> fireworks,
  		std::shared_ptr<CreditsFormData> form,
  		Fn<void(CheckoutResult)> maybeReturnToBot) {
@@ -24369,7 +24380,7 @@ index e9c8cf625..c5b770339 100644
  	const auto hasBadResult = [=](Settings::SmallBalanceResult result) {
  		if (result == Settings::SmallBalanceResult::Blocked) {
  			if (const auto onstack = maybeReturnToBot) {
-@@ -101,13 +132,120 @@ void ProcessCreditsPayment(
+@@ -101,13 +133,120 @@ void ProcessCreditsPayment(
  				onstack(CheckoutResult::Paid);
  			}
  		};
@@ -25638,7 +25649,7 @@ index 894e07c35..a46e4f9d8 100644
  	bool showPromo = false;
  };
 diff --git a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
-index bffdc9f50..0afbbc347 100644
+index bffdc9f50..82e1cb4c5 100644
 --- a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 +++ b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 @@ -12,6 +12,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -27087,7 +27098,7 @@ index bffdc9f50..0afbbc347 100644
 +			peerToMTP(recipient->id),
 +			MTP_string(),
 +			MTP_string(),
-+			MTPVector<MTPStarGiftAttribute>(attributes),
++			MTP_vector<MTPStarGiftAttribute>(std::move(attributes)),
 +			MTP_int(0),
 +			MTP_int(0),
 +			MTP_string(),
