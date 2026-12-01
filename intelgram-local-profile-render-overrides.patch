@@ -1907,7 +1907,7 @@ index 2fa8a2a3f..2c0ecb5a4 100644
  	initWorker();
  	initRCManager();
 diff --git a/Telegram/SourceFiles/ayu/ayu_settings.cpp b/Telegram/SourceFiles/ayu/ayu_settings.cpp
-index 2711b7c1b..78a485520 100644
+index 2711b7c1b..d1be549eb 100644
 --- a/Telegram/SourceFiles/ayu/ayu_settings.cpp
 +++ b/Telegram/SourceFiles/ayu/ayu_settings.cpp
 @@ -12,6 +12,7 @@
@@ -1940,7 +1940,7 @@ index 2711b7c1b..78a485520 100644
  std::string getSettingsPath() {
  	return (cWorkingDir() + u"tdata/ayu_settings.json"_q).toStdString();
  }
-@@ -354,6 +361,448 @@ void from_json(const nlohmann::json &j, MessageShotSettings &s) {
+@@ -354,6 +361,459 @@ void from_json(const nlohmann::json &j, MessageShotSettings &s) {
  	s._cloudThemeAccountId = j.value("cloudThemeAccountId", uint64(0));
  }
  
@@ -2304,6 +2304,13 @@ index 2711b7c1b..78a485520 100644
 +	AyuSettings::save();
 +}
 +
++void LocalStarsAccountSettings::setLocalAuctions(const QString &val) {
++	const auto normalized = Ayu::NormalizeLocalAuctionBids(val);
++	if (_localAuctions.current() == normalized) return;
++	_localAuctions = normalized;
++	AyuSettings::save();
++}
++
 +void to_json(nlohmann::json &j, const LocalStarsAccountSettings &s) {
 +	j = nlohmann::json{
 +		{"localPremium", s._localPremium.current()},
@@ -2323,6 +2330,7 @@ index 2711b7c1b..78a485520 100644
 +		{"localBusiness", s._localBusiness.current()},
 +		{"localPremiumGifts", s._localPremiumGifts.current()},
 +		{"localPremiumBotChat", s._localPremiumBotChat.current()},
++		{"localAuctions", s._localAuctions.current()},
 +	};
 +}
 +
@@ -2384,12 +2392,15 @@ index 2711b7c1b..78a485520 100644
 +		"localPremiumBotChat",
 +		defaults._localPremiumBotChat.current()).left(
 +			Ayu::kMaxLocalBusinessLength);
++	s._localAuctions = Ayu::NormalizeLocalAuctionBids(j.value(
++		"localAuctions",
++		defaults._localAuctions.current()));
 +}
 +
  AyuSettings::AyuSettings()
  : _appIcon(AyuAssets::DEFAULT_ICON)
  , _editedMark(Core::IsAppLaunched() ? tr::lng_edited(tr::now) : QString("edited")) {
-@@ -395,6 +844,66 @@ void AyuSettings::load() {
+@@ -395,6 +855,66 @@ void AyuSettings::load() {
  			LOG(("AyuGramSettings: migrated ghost mode settings to per-account format"));
  		}
  
@@ -2456,7 +2467,7 @@ index 2711b7c1b..78a485520 100644
  		try {
  			from_json(p, settings);
  		} catch (...) {
-@@ -457,6 +966,175 @@ GhostModeAccountSettings &AyuSettings::ghost() {
+@@ -457,6 +977,178 @@ GhostModeAccountSettings &AyuSettings::ghost() {
  	return ghost(0);
  }
  
@@ -2593,6 +2604,9 @@ index 2711b7c1b..78a485520 100644
 +	if (to._localGiveaways.current().isEmpty()) {
 +		to._localGiveaways = from._localGiveaways.current();
 +	}
++	if (to._localAuctions.current().isEmpty()) {
++		to._localAuctions = from._localAuctions.current();
++	}
 +	if (to._localBusiness.current().isEmpty()) {
 +		to._localBusiness = from._localBusiness.current();
 +	}
@@ -2632,7 +2646,7 @@ index 2711b7c1b..78a485520 100644
  void AyuSettings::setUseGlobalGhostMode(bool val) {
  	if (_useGlobalGhostMode.current() == val) return;
  	_useGlobalGhostMode = val;
-@@ -663,6 +1341,118 @@ void AyuSettings::setMaterialSwitches(bool val) {
+@@ -663,6 +1355,118 @@ void AyuSettings::setMaterialSwitches(bool val) {
  	save();
  }
  
@@ -2751,7 +2765,7 @@ index 2711b7c1b..78a485520 100644
  void AyuSettings::setRemoveMessageTail(bool val) {
  	if (_removeMessageTail.current() == val) return;
  	_removeMessageTail = val;
-@@ -675,9 +1465,10 @@ void AyuSettings::setDisableNotificationsDelay(bool val) {
+@@ -675,9 +1479,10 @@ void AyuSettings::setDisableNotificationsDelay(bool val) {
  	save();
  }
  
@@ -2765,7 +2779,7 @@ index 2711b7c1b..78a485520 100644
  	save();
  }
  
-@@ -699,6 +1490,12 @@ void AyuSettings::setShowPrivateChatReactions(bool val) {
+@@ -699,6 +1504,12 @@ void AyuSettings::setShowPrivateChatReactions(bool val) {
  	save();
  }
  
@@ -2778,7 +2792,7 @@ index 2711b7c1b..78a485520 100644
  void AyuSettings::setAppIcon(const QString &val) {
  	if (_appIcon.current() == val) return;
  	_appIcon = val;
-@@ -1075,8 +1872,20 @@ void to_json(nlohmann::json &j, const AyuSettings &s) {
+@@ -1075,8 +1886,20 @@ void to_json(nlohmann::json &j, const AyuSettings &s) {
  		ghostAccounts[std::to_string(key)] = *value;
  	}
  
@@ -2799,7 +2813,7 @@ index 2711b7c1b..78a485520 100644
  		{"useGlobalGhostMode", s._useGlobalGhostMode.current()},
  		{"saveDeletedMessages", s._saveDeletedMessages.current()},
  		{"saveMessagesHistory", s._saveMessagesHistory.current()},
-@@ -1100,12 +1909,30 @@ void to_json(nlohmann::json &j, const AyuSettings &s) {
+@@ -1100,12 +1923,30 @@ void to_json(nlohmann::json &j, const AyuSettings &s) {
  		{"increaseWebviewHeight", s._increaseWebviewHeight.current()},
  		{"increaseWebviewWidth", s._increaseWebviewWidth.current()},
  		{"materialSwitches", s._materialSwitches.current()},
@@ -2831,7 +2845,7 @@ index 2711b7c1b..78a485520 100644
  		{"appIcon", s._appIcon.current()},
  		{"simpleQuotesAndReplies", s._simpleQuotesAndReplies.current()},
  		{"hideFastShare", s._hideFastShare.current()},
-@@ -1181,6 +2008,24 @@ void from_json(const nlohmann::json &j, AyuSettings &s) {
+@@ -1181,6 +2022,24 @@ void from_json(const nlohmann::json &j, AyuSettings &s) {
  		}
  	}
  
@@ -2856,7 +2870,7 @@ index 2711b7c1b..78a485520 100644
  	s._useGlobalGhostMode = j.value("useGlobalGhostMode", defaults._useGlobalGhostMode.current());
  	s._saveDeletedMessages = j.value("saveDeletedMessages", defaults._saveDeletedMessages.current());
  	s._saveMessagesHistory = j.value("saveMessagesHistory", defaults._saveMessagesHistory.current());
-@@ -1204,12 +2049,67 @@ void from_json(const nlohmann::json &j, AyuSettings &s) {
+@@ -1204,12 +2063,67 @@ void from_json(const nlohmann::json &j, AyuSettings &s) {
  	s._increaseWebviewHeight = j.value("increaseWebviewHeight", defaults._increaseWebviewHeight.current());
  	s._increaseWebviewWidth = j.value("increaseWebviewWidth", defaults._increaseWebviewWidth.current());
  	s._materialSwitches = j.value("materialSwitches", defaults._materialSwitches.current());
@@ -2926,7 +2940,7 @@ index 2711b7c1b..78a485520 100644
  	s._simpleQuotesAndReplies = j.value("simpleQuotesAndReplies", defaults._simpleQuotesAndReplies.current());
  	s._hideFastShare = j.value("hideFastShare", defaults._hideFastShare.current());
 diff --git a/Telegram/SourceFiles/ayu/ayu_settings.h b/Telegram/SourceFiles/ayu/ayu_settings.h
-index 49e9bff89..40ea2fb5d 100644
+index 49e9bff89..01d0dbc57 100644
 --- a/Telegram/SourceFiles/ayu/ayu_settings.h
 +++ b/Telegram/SourceFiles/ayu/ayu_settings.h
 @@ -51,6 +51,24 @@ enum class SendWithoutSoundOption {
@@ -2979,7 +2993,7 @@ index 49e9bff89..40ea2fb5d 100644
  class GhostModeAccountSettings {
  public:
  	GhostModeAccountSettings();
-@@ -237,6 +273,234 @@ private:
+@@ -237,6 +273,239 @@ private:
  void to_json(nlohmann::json &j, const MessageShotSettings &s);
  void from_json(const nlohmann::json &j, MessageShotSettings &s);
  
@@ -3132,6 +3146,7 @@ index 49e9bff89..40ea2fb5d 100644
 +	[[nodiscard]] const QString &localBusiness() const { return _localBusiness.current(); }
 +	[[nodiscard]] const QString &localPremiumGifts() const { return _localPremiumGifts.current(); }
 +	[[nodiscard]] const QString &localPremiumBotChat() const { return _localPremiumBotChat.current(); }
++	[[nodiscard]] const QString &localAuctions() const { return _localAuctions.current(); }
 +
 +	void setLocalPremium(bool val);
 +	void setLocalPremiumUntil(int64 val);
@@ -3150,6 +3165,7 @@ index 49e9bff89..40ea2fb5d 100644
 +	void setLocalBusiness(const QString &val);
 +	void setLocalPremiumGifts(const QString &val);
 +	void setLocalPremiumBotChat(const QString &val);
++	void setLocalAuctions(const QString &val);
 +
 +	[[nodiscard]] rpl::producer<bool> localPremiumValue() const;
 +	[[nodiscard]] rpl::producer<int64> localPremiumUntilValue() const { return _localPremiumUntil.value(); }
@@ -3181,6 +3197,8 @@ index 49e9bff89..40ea2fb5d 100644
 +	[[nodiscard]] rpl::producer<QString> localPremiumGiftsChanges() const { return _localPremiumGifts.changes(); }
 +	[[nodiscard]] rpl::producer<QString> localPremiumBotChatValue() const { return _localPremiumBotChat.value(); }
 +	[[nodiscard]] rpl::producer<QString> localPremiumBotChatChanges() const { return _localPremiumBotChat.changes(); }
++	[[nodiscard]] rpl::producer<QString> localAuctionsValue() const { return _localAuctions.value(); }
++	[[nodiscard]] rpl::producer<QString> localAuctionsChanges() const { return _localAuctions.changes(); }
 +
 +	friend void to_json(nlohmann::json &j, const LocalStarsAccountSettings &s);
 +	friend void from_json(const nlohmann::json &j, LocalStarsAccountSettings &s);
@@ -3205,6 +3223,7 @@ index 49e9bff89..40ea2fb5d 100644
 +	rpl::variable<QString> _localBusiness;
 +	rpl::variable<QString> _localPremiumGifts;
 +	rpl::variable<QString> _localPremiumBotChat;
++	rpl::variable<QString> _localAuctions;
 +
 +};
 +
@@ -3214,7 +3233,7 @@ index 49e9bff89..40ea2fb5d 100644
  class AyuSettings {
  public:
  	AyuSettings(const AyuSettings &) = delete;
-@@ -254,6 +518,14 @@ public:
+@@ -254,6 +523,14 @@ public:
  	[[nodiscard]] static GhostModeAccountSettings &ghost(uint64 userId);
  	[[nodiscard]] static GhostModeAccountSettings &ghost();
  
@@ -3229,7 +3248,7 @@ index 49e9bff89..40ea2fb5d 100644
  	[[nodiscard]] bool useGlobalGhostMode() const { return _useGlobalGhostMode.current(); }
  	void setUseGlobalGhostMode(bool val);
  
-@@ -288,12 +560,30 @@ public:
+@@ -288,12 +565,30 @@ public:
  	[[nodiscard]] bool increaseWebviewHeight() const { return _increaseWebviewHeight.current(); }
  	[[nodiscard]] bool increaseWebviewWidth() const { return _increaseWebviewWidth.current(); }
  	[[nodiscard]] bool materialSwitches() const { return _materialSwitches.current(); }
@@ -3261,7 +3280,7 @@ index 49e9bff89..40ea2fb5d 100644
  	[[nodiscard]] const QString &appIcon() const { return _appIcon.current(); }
  	[[nodiscard]] bool simpleQuotesAndReplies() const { return _simpleQuotesAndReplies.current(); }
  	[[nodiscard]] bool hideFastShare() const { return _hideFastShare.current(); }
-@@ -375,12 +665,30 @@ public:
+@@ -375,12 +670,30 @@ public:
  	void setIncreaseWebviewHeight(bool val);
  	void setIncreaseWebviewWidth(bool val);
  	void setMaterialSwitches(bool val);
@@ -3293,7 +3312,7 @@ index 49e9bff89..40ea2fb5d 100644
  	void setAppIcon(const QString &val);
  	void setSimpleQuotesAndReplies(bool val);
  	void setHideFastShare(bool val);
-@@ -485,18 +793,54 @@ public:
+@@ -485,18 +798,54 @@ public:
  	[[nodiscard]] rpl::producer<bool> increaseWebviewWidthChanges() const { return _increaseWebviewWidth.changes(); }
  	[[nodiscard]] rpl::producer<bool> materialSwitchesValue() const { return _materialSwitches.value(); }
  	[[nodiscard]] rpl::producer<bool> materialSwitchesChanges() const { return _materialSwitches.changes(); }
@@ -3350,7 +3369,7 @@ index 49e9bff89..40ea2fb5d 100644
  	[[nodiscard]] rpl::producer<QString> appIconValue() const { return _appIcon.value(); }
  	[[nodiscard]] rpl::producer<QString> appIconChanges() const { return _appIcon.changes(); }
  	[[nodiscard]] rpl::producer<bool> simpleQuotesAndRepliesValue() const { return _simpleQuotesAndReplies.value(); }
-@@ -645,12 +989,30 @@ private:
+@@ -645,12 +994,30 @@ private:
  	rpl::variable<bool> _increaseWebviewHeight = false;
  	rpl::variable<bool> _increaseWebviewWidth = false;
  	rpl::variable<bool> _materialSwitches = true;
@@ -3382,7 +3401,7 @@ index 49e9bff89..40ea2fb5d 100644
  	rpl::variable<QString> _appIcon;
  	rpl::variable<bool> _simpleQuotesAndReplies = false;
  	rpl::variable<bool> _hideFastShare = false;
-@@ -714,6 +1076,8 @@ private:
+@@ -714,6 +1081,8 @@ private:
  
  	rpl::variable<bool> _useGlobalGhostMode = true;
  	std::map<uint64, std::unique_ptr<GhostModeAccountSettings>> _ghostAccounts;
@@ -12802,10 +12821,10 @@ index 000000000..57e78a5ff
 +
 +} // namespace Settings
 diff --git a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp
-index c9d247a20..4c15e7c9c 100644
+index c9d247a20..ab8700cee 100644
 --- a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp
 +++ b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp
-@@ -6,15 +6,2452 @@
+@@ -6,15 +6,2590 @@
  // Copyright @Radolyn, 2026
  #include "ayu/ui/utils/ayu_profile_values.h"
  
@@ -13428,6 +13447,7 @@ index c9d247a20..4c15e7c9c 100644
 +				kMaxLocalGiftMessageLength),
 +			.anonymous = object.value(u"anon"_q).toBool(),
 +			.upgraded = object.value(u"upg"_q).toBool(),
++			.auction = object.value(u"auc"_q).toBool(),
 +			.pinned = object.value(u"pin"_q).toBool(),
 +			.hidden = object.value(u"hid"_q).toBool(),
 +			.collections = std::move(collections),
@@ -13531,9 +13551,12 @@ index c9d247a20..4c15e7c9c 100644
 +					u"bkt"_q,
 +					QJsonValue(qint64(record.backdropText)));
 +			}
-+			if (record.number) {
-+				object.insert(u"num"_q, record.number);
-+			}
++		}
++		if (record.number) {
++			object.insert(u"num"_q, record.number);
++		}
++		if (record.auction) {
++			object.insert(u"auc"_q, true);
 +		}
 +		if (record.pinned) {
 +			object.insert(u"pin"_q, true);
@@ -13796,6 +13819,140 @@ index c9d247a20..4c15e7c9c 100644
 +
 +QString NormalizeLocalBoosts(QString boosts) {
 +	return SerializeLocalBoosts(ParseLocalBoosts(boosts));
++}
++
++std::vector<LocalAuctionBidRecord> ParseLocalAuctionBids(
++		const QString &raw) {
++	auto result = std::vector<LocalAuctionBidRecord>();
++	const auto document = QJsonDocument::fromJson(raw.toUtf8());
++	if (!document.isArray()) {
++		return result;
++	}
++	for (const auto &value : document.array()) {
++		if (!value.isObject()) {
++			continue;
++		}
++		const auto object = value.toObject();
++		const auto giftId = object.value(u"id"_q).toVariant().toULongLong();
++		const auto amount = object.value(u"a"_q).toVariant().toLongLong();
++		if (!giftId || amount <= 0) {
++			continue;
++		}
++		result.push_back({
++			.giftId = giftId,
++			.amount = amount,
++			.date = object.value(u"d"_q).toVariant().toLongLong(),
++			.recipientId = object.value(u"to"_q).toVariant().toULongLong(),
++			.title = object.value(u"t"_q).toString().left(
++				kMaxLocalGiftAttributeLength),
++			.message = object.value(u"msg"_q).toString().left(
++				kMaxLocalGiftMessageLength),
++			.anonymous = object.value(u"anon"_q).toBool(),
++			.settled = object.value(u"st"_q).toBool(),
++			.won = object.value(u"won"_q).toBool(),
++			.refunded = object.value(u"ref"_q).toBool(),
++			.number = object.value(u"num"_q).toVariant().toInt(),
++			.position = object.value(u"pos"_q).toVariant().toInt(),
++			.round = object.value(u"rnd"_q).toVariant().toInt(),
++		});
++		if (result.size() >= kMaxLocalAuctionBidsCount) {
++			break;
++		}
++	}
++	return result;
++}
++
++QString SerializeLocalAuctionBids(
++		const std::vector<LocalAuctionBidRecord> &records) {
++	auto array = QJsonArray();
++	for (const auto &record : records) {
++		if (!record.giftId || record.amount <= 0) {
++			continue;
++		}
++		auto object = QJsonObject();
++		object.insert(u"id"_q, QJsonValue(qint64(record.giftId)));
++		object.insert(u"a"_q, QJsonValue(qint64(record.amount)));
++		if (record.date) {
++			object.insert(u"d"_q, QJsonValue(qint64(record.date)));
++		}
++		if (record.recipientId) {
++			object.insert(u"to"_q, QJsonValue(qint64(record.recipientId)));
++		}
++		if (!record.title.isEmpty()) {
++			object.insert(
++				u"t"_q,
++				record.title.left(kMaxLocalGiftAttributeLength));
++		}
++		if (!record.message.isEmpty()) {
++			object.insert(
++				u"msg"_q,
++				record.message.left(kMaxLocalGiftMessageLength));
++		}
++		if (record.anonymous) {
++			object.insert(u"anon"_q, true);
++		}
++		if (record.settled) {
++			object.insert(u"st"_q, true);
++		}
++		if (record.won) {
++			object.insert(u"won"_q, true);
++		}
++		if (record.refunded) {
++			object.insert(u"ref"_q, true);
++		}
++		if (record.number) {
++			object.insert(u"num"_q, record.number);
++		}
++		if (record.position) {
++			object.insert(u"pos"_q, record.position);
++		}
++		if (record.round) {
++			object.insert(u"rnd"_q, record.round);
++		}
++		array.append(std::move(object));
++	}
++	return QString::fromUtf8(
++		QJsonDocument(array).toJson(QJsonDocument::Compact));
++}
++
++QString NormalizeLocalAuctionBids(QString bids) {
++	auto parsed = ParseLocalAuctionBids(bids);
++	auto serialized = SerializeLocalAuctionBids(parsed);
++	while (serialized.size() > kMaxLocalAuctionBidsLength
++		&& !parsed.empty()) {
++		parsed.erase(parsed.begin());
++		serialized = SerializeLocalAuctionBids(parsed);
++	}
++	return serialized;
++}
++
++std::optional<LocalAuctionBidRecord> FindLocalAuctionBid(
++		not_null<Main::Session*> session,
++		uint64 giftId) {
++	const auto records = ParseLocalAuctionBids(
++		AyuSettings::localStars(session).localAuctions());
++	for (const auto &record : records) {
++		if (record.giftId == giftId) {
++			return record;
++		}
++	}
++	return std::nullopt;
++}
++
++void SaveLocalAuctionBid(
++		not_null<Main::Session*> session,
++		const LocalAuctionBidRecord &record) {
++	auto records = ParseLocalAuctionBids(
++		AyuSettings::localStars(session).localAuctions());
++	const auto i = ranges::find(records, record.giftId,
++		&LocalAuctionBidRecord::giftId);
++	if (i != end(records)) {
++		*i = record;
++	} else {
++		records.push_back(record);
++	}
++	AyuSettings::localStars(session).setLocalAuctions(
++		SerializeLocalAuctionBids(records));
 +}
 +
 +std::vector<LocalGiftCollectionDef> ParseLocalGiftCollections(
@@ -14435,7 +14592,7 @@ index c9d247a20..4c15e7c9c 100644
 +			.date = object.value(u"d"_q).toVariant().toLongLong(),
 +			.amount = amount,
 +			.kind = (kind >= 0
-+				&& kind <= int(LocalStarsActivityKind::PremiumSpent))
++				&& kind <= int(LocalStarsActivityKind::AuctionRefund))
 +				? LocalStarsActivityKind(kind)
 +				: LocalStarsActivityKind::TopUp,
 +			.note = object.value(u"n"_q).toString().left(
@@ -15259,7 +15416,7 @@ index c9d247a20..4c15e7c9c 100644
  
  	const auto &settings = AyuSettings::getInstance();
  	if (settings.showPeerId() == PeerIdDisplay::BotApi) {
-@@ -33,8 +2470,13 @@ QString IDString(MsgId topicRootId) {
+@@ -33,8 +2608,13 @@ QString IDString(MsgId topicRootId) {
  }
  
  rpl::producer<TextWithEntities> IDValue(not_null<PeerData*> peer) {
@@ -15276,10 +15433,10 @@ index c9d247a20..4c15e7c9c 100644
  			? TextWithEntities()
  			: tr::marked(IDString(peer));
 diff --git a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.h b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.h
-index 950f22d7e..337c34d56 100644
+index 950f22d7e..63b39bc5a 100644
 --- a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.h
 +++ b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.h
-@@ -6,8 +6,415 @@
+@@ -6,8 +6,448 @@
  // Copyright @Radolyn, 2026
  #pragma once
  
@@ -15334,6 +15491,8 @@ index 950f22d7e..337c34d56 100644
 +constexpr auto kMaxLocalPaidReactionsCount = 1000;
 +constexpr auto kMaxLocalPaidReactionsLength = 65536;
 +constexpr auto kMaxLocalBoostsLength = 4096;
++constexpr auto kMaxLocalAuctionBidsCount = 100;
++constexpr auto kMaxLocalAuctionBidsLength = 8192;
 +constexpr auto kLocalBoostSlotsTotal = 4;
 +constexpr auto kMaxLocalGiftCollectionsLength = 8192;
 +constexpr auto kMaxLocalGiveawaysCount = 200;
@@ -15378,6 +15537,8 @@ index 950f22d7e..337c34d56 100644
 +	Converted = 4,
 +	ReactionSpent = 5,
 +	PremiumSpent = 6,
++	AuctionBid = 7,
++	AuctionRefund = 8,
 +};
 +
 +struct LocalStarsActivityEntry {
@@ -15429,6 +15590,7 @@ index 950f22d7e..337c34d56 100644
 +	QString message;
 +	bool anonymous = false;
 +	bool upgraded = false;
++	bool auction = false;
 +	bool pinned = false;
 +	bool hidden = false;
 +	std::vector<int> collections;
@@ -15487,6 +15649,34 @@ index 950f22d7e..337c34d56 100644
 +	int64 expires = 0;
 +	int64 cooldown = 0;
 +};
++
++struct LocalAuctionBidRecord {
++	uint64 giftId = 0;
++	int64 amount = 0;
++	int64 date = 0;
++	uint64 recipientId = 0;
++	QString title;
++	QString message;
++	bool anonymous = false;
++	bool settled = false;
++	bool won = false;
++	bool refunded = false;
++	int number = 0;
++	int position = 0;
++	int round = 0;
++};
++
++[[nodiscard]] std::vector<LocalAuctionBidRecord> ParseLocalAuctionBids(
++	const QString &raw);
++[[nodiscard]] QString SerializeLocalAuctionBids(
++	const std::vector<LocalAuctionBidRecord> &records);
++[[nodiscard]] QString NormalizeLocalAuctionBids(QString bids);
++[[nodiscard]] std::optional<LocalAuctionBidRecord> FindLocalAuctionBid(
++	not_null<Main::Session*> session,
++	uint64 giftId);
++void SaveLocalAuctionBid(
++	not_null<Main::Session*> session,
++	const LocalAuctionBidRecord &record);
 +
 +struct LocalGiftCollectionDef {
 +	int id = 0;
@@ -16774,6 +16964,130 @@ index 46252a51f..7844bd39b 100644
  	session->api().request(MTPpayments_SendStarsForm(
  		MTP_long(data->formId),
  		data->inputInvoice
+diff --git a/Telegram/SourceFiles/boxes/star_gift_auction_box.cpp b/Telegram/SourceFiles/boxes/star_gift_auction_box.cpp
+index 93b54f9b0..5b2cb4385 100644
+--- a/Telegram/SourceFiles/boxes/star_gift_auction_box.cpp
++++ b/Telegram/SourceFiles/boxes/star_gift_auction_box.cpp
+@@ -8,6 +8,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "boxes/star_gift_auction_box.h"
+ 
+ #include "api/api_text_entities.h"
++#include "ayu/ayu_settings.h"
++#include "ayu/ui/utils/ayu_profile_values.h"
+ #include "base/random.h"
+ #include "base/timer_rpl.h"
+ #include "base/unixtime.h"
+@@ -342,42 +344,58 @@ void PlaceAuctionBid(
+ 		const Data::GiftAuctionState &state,
+ 		std::unique_ptr<Info::PeerGifts::GiftSendDetails> details,
+ 		Fn<void(Payments::CheckoutResult)> done) {
+-	auto paymentDone = [=](
+-			Payments::CheckoutResult result,
+-			const MTPUpdates *updates) {
+-		done(result);
+-	};
+-	const auto passDetails = (details || !state.my.bid);
+-	const auto hideName = passDetails && details && details->anonymous;
+-	const auto text = details ? details->text : TextWithEntities();
+-
+-	using Flag = MTPDinputInvoiceStarGiftAuctionBid::Flag;
+-	const auto invoice = MTP_inputInvoiceStarGiftAuctionBid(
+-		MTP_flags((state.my.bid ? Flag::f_update_bid : Flag())
+-			| (passDetails ? Flag::f_peer : Flag())
+-			| (passDetails ? Flag::f_message : Flag())
+-			| (hideName ? Flag::f_hide_name : Flag())),
+-		passDetails ? to->input() : MTP_inputPeerEmpty(),
+-		MTP_long(state.gift->id),
+-		MTP_long(amount),
+-		MTP_textWithEntities(
+-			MTP_string(text.text),
+-			Api::EntitiesToMTP(&to->session(), text.entities)));
+-	RequestOurForm(show, invoice, [=](
+-			uint64 formId,
+-			CreditsAmount price,
+-			std::optional<Payments::CheckoutResult> failure) {
+-		if (failure) {
+-			paymentDone(*failure, nullptr);
+-		} else {
+-			SubmitStarsForm(
+-				show,
+-				invoice,
+-				formId,
+-				price.whole(),
+-				paymentDone);
+-		}
+-	});
++	const auto session = &show->session();
++	const auto giftId = state.gift->id;
++	const auto existing = Ayu::FindLocalAuctionBid(session, giftId);
++	const auto already = existing ? existing->amount : 0;
++	const auto delta = amount - already;
++	if (delta <= 0) {
++		done(Payments::CheckoutResult::Cancelled);
++		return;
++	}
++	const auto title = state.gift->resellTitle;
++	const auto round = state.currentRound;
++	const auto recipientId = to->isSelf() ? 0 : to->id.value;
++	const auto hasDetails = (details != nullptr);
++	const auto detailsText = details ? details->text.text : QString();
++	const auto detailsAnonymous = details && details->anonymous;
++	Settings::MaybeRequestLocalBalanceIncrease(
++		show,
++		uint64(delta),
++		Settings::SmallBalanceStarGift{ to->id },
++		[=](Settings::SmallBalanceResult result) {
++			if (result == Settings::SmallBalanceResult::Cancelled
++				|| result == Settings::SmallBalanceResult::Blocked) {
++				done(Payments::CheckoutResult::Cancelled);
++				return;
++			}
++			auto &settings = AyuSettings::localStars(session);
++			settings.setLocalStarsBalance(
++				settings.localStarsBalance() - int(delta));
++			auto record = existing.value_or(Ayu::LocalAuctionBidRecord());
++			record.giftId = giftId;
++			record.amount = amount;
++			record.date = base::unixtime::now();
++			record.title = title;
++			record.round = round;
++			if (!existing || hasDetails) {
++				record.recipientId = recipientId;
++			}
++			if (hasDetails) {
++				record.message = detailsText;
++				record.anonymous = detailsAnonymous;
++			}
++			Ayu::SaveLocalAuctionBid(session, record);
++			Ayu::AppendLocalStarsActivity(session, {
++				.date = base::unixtime::now(),
++				.amount = delta,
++				.kind = Ayu::LocalStarsActivityKind::AuctionBid,
++				.note = title,
++				.peerId = record.recipientId,
++			});
++			session->giftAuctions().refreshLocalBid(giftId);
++			done(Payments::CheckoutResult::Paid);
++		});
+ }
+ 
+ object_ptr<RpWidget> MakeAuctionInfoBlocks(
+@@ -929,11 +947,13 @@ void AuctionBidBox(not_null<GenericBox*> box, AuctionBidBoxArgs &&args) {
+ 				tr::marked);
+ 	}) | rpl::flatten_latest());
+ 
+-	show->session().credits().load(true);
+ 	AddStarSelectBalance(
+ 		box,
+ 		&show->session(),
+-		show->session().credits().balanceValue());
++		AyuSettings::localStars(&show->session()).localStarsBalanceValue()
++			| rpl::map([](int value) {
++				return CreditsAmount(value);
++			}));
+ }
+ 
+ [[nodiscard]] object_ptr<RpWidget> MakeAveragePriceValue(
 diff --git a/Telegram/SourceFiles/boxes/star_gift_box.cpp b/Telegram/SourceFiles/boxes/star_gift_box.cpp
 index d2931ec42..44d48a63c 100644
 --- a/Telegram/SourceFiles/boxes/star_gift_box.cpp
@@ -18762,6 +19076,298 @@ index 76a1df56d..cbfe81cbd 100644
  	rpl::event_stream<BusinessShortcutId> _updates;
  
  	Shortcuts _shortcuts;
+diff --git a/Telegram/SourceFiles/data/components/gift_auctions.cpp b/Telegram/SourceFiles/data/components/gift_auctions.cpp
+index d06a53894..03a972eb0 100644
+--- a/Telegram/SourceFiles/data/components/gift_auctions.cpp
++++ b/Telegram/SourceFiles/data/components/gift_auctions.cpp
+@@ -11,8 +11,13 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "api/api_premium.h"
+ #include "api/api_text_entities.h"
+ #include "apiwrap.h"
++#include "ayu/ayu_settings.h"
++#include "ayu/ui/utils/ayu_profile_values.h"
++#include "base/random.h"
++#include "base/unixtime.h"
+ #include "data/data_session.h"
+ #include "main/main_session.h"
++#include "settings/settings_credits_graphics.h"
+ 
+ namespace Data {
+ 
+@@ -71,7 +76,7 @@ void GiftAuctions::resolveSlug(const QString &slug, Fn<void(uint64)> done) {
+ 		const auto raw = entry.get();
+ 		raw->state.gift = std::move(gift);
+ 
+-		applyStateResponse(raw, result);
++		applyStateResponse(raw, giftId, result);
+ 
+ 		auto callbacks = std::move(_slugRequests[slug].callbacks);
+ 		_slugRequests.erase(slug);
+@@ -85,6 +90,7 @@ void GiftAuctions::resolveSlug(const QString &slug, Fn<void(uint64)> done) {
+ 
+ void GiftAuctions::applyStateResponse(
+ 		not_null<Entry*> entry,
++		uint64 giftId,
+ 		const MTPpayments_StarGiftAuctionState &result) {
+ 	const auto &data = result.data();
+ 
+@@ -95,6 +101,8 @@ void GiftAuctions::applyStateResponse(
+ 	const auto was = myStateKey(entry->state);
+ 	apply(entry, data.vstate());
+ 	apply(entry, data.vuser_state());
++	settleLocalBid(entry, giftId);
++	applyLocalBid(entry, giftId);
+ 
+ 	if (entry->changes.has_consumers()) {
+ 		entry->changes.fire({});
+@@ -137,6 +145,8 @@ void GiftAuctions::apply(const MTPDupdateStarGiftAuctionState &data) {
+ 	if (const auto entry = find(data.vgift_id().v)) {
+ 		const auto was = myStateKey(entry->state);
+ 		apply(entry, data.vstate());
++		settleLocalBid(entry, data.vgift_id().v);
++		applyLocalBid(entry, data.vgift_id().v);
+ 		entry->changes.fire({});
+ 		if (was != myStateKey(entry->state)) {
+ 			_activeChanged.fire({});
+@@ -150,6 +160,7 @@ void GiftAuctions::apply(const MTPDupdateStarGiftAuctionUserState &data) {
+ 	if (const auto entry = find(data.vgift_id().v)) {
+ 		const auto was = myStateKey(entry->state);
+ 		apply(entry, data.vuser_state());
++		applyLocalBid(entry, data.vgift_id().v);
+ 		entry->changes.fire({});
+ 		if (was != myStateKey(entry->state)) {
+ 			_activeChanged.fire({});
+@@ -191,6 +202,21 @@ void GiftAuctions::requestAcquired(
+ 				.nameHidden = data.is_name_hidden(),
+ 			});
+ 		}
++		if (const auto record = Ayu::FindLocalAuctionBid(_session, giftId);
++				record && record->won) {
++			gifts.push_back({
++				.to = owner->peer(record->recipientId
++					? PeerId(record->recipientId)
++					: _session->userPeerId()),
++				.message = { record->message, {} },
++				.date = TimeId(record->date),
++				.bidAmount = record->amount,
++				.round = record->round,
++				.number = record->number,
++				.position = record->position,
++				.nameHidden = record->anonymous,
++			});
++		}
+ 		if (const auto entry = find(giftId)) {
+ 			const auto count = int(gifts.size());
+ 			if (entry->state.my.gotCount != count) {
+@@ -397,6 +423,9 @@ void GiftAuctions::requestActive() {
+ 					giftsFound.emplace(giftId);
+ 				}
+ 			}
++			for (const auto &[giftId, entry] : _map) {
++				applyLocalBid(entry.get(), giftId);
++			}
+ 			for (const auto &giftId : giftsFound) {
+ 				_map[giftId]->changes.fire({});
+ 			}
+@@ -437,7 +466,7 @@ void GiftAuctions::request(uint64 giftId) {
+ 			return;
+ 		}
+ 
+-		applyStateResponse(raw, result);
++		applyStateResponse(raw, giftId, result);
+ 	}).fail([=] {
+ 		auto it = _map.find(giftId);
+ 		if (it != _map.end()) {
+@@ -545,6 +574,151 @@ void GiftAuctions::apply(
+ 	entry->returned = data.is_returned();
+ }
+ 
++void GiftAuctions::refreshLocalBid(uint64 giftId) {
++	if (const auto entry = find(giftId)) {
++		const auto was = myStateKey(entry->state);
++		applyLocalBid(entry, giftId);
++		entry->changes.fire({});
++		if (was != myStateKey(entry->state)) {
++			_activeChanged.fire({});
++		}
++	}
++}
++
++void GiftAuctions::applyLocalBid(not_null<Entry*> entry, uint64 giftId) {
++	const auto record = Ayu::FindLocalAuctionBid(_session, giftId);
++	if (!record) {
++		return;
++	}
++	auto &my = entry->state.my;
++	if (record->settled) {
++		if (record->won) {
++			my.gotCount = std::max(my.gotCount, 1);
++		}
++		return;
++	}
++	my.bid = record->amount;
++	my.date = TimeId(record->date);
++	my.to = _session->data().peer(record->recipientId
++		? PeerId(record->recipientId)
++		: _session->userPeerId()).get();
++	my.returned = false;
++}
++
++void GiftAuctions::settleLocalBid(not_null<Entry*> entry, uint64 giftId) {
++	if (!entry->state.finished() || !entry->state.gift) {
++		return;
++	}
++	auto record = Ayu::FindLocalAuctionBid(_session, giftId);
++	if (!record || record->settled) {
++		return;
++	}
++	const auto &state = entry->state;
++	auto probe = state;
++	probe.my.bid = record->amount;
++	probe.my.date = TimeId(record->date);
++	const auto perRound = state.gift->auctionGiftsPerRound;
++	auto won = false;
++	auto position = 0;
++	if (!state.bidLevels.empty() && perRound > 0) {
++		position = MyAuctionPosition(probe);
++		won = (position <= perRound);
++	} else {
++		won = (state.averagePrice > 0
++			&& record->amount >= state.averagePrice);
++		position = won ? 1 : (perRound + 1);
++	}
++	record->settled = true;
++	record->won = won;
++	record->position = position;
++	if (won) {
++		record->number = Ayu::NextLocalGiftSerial(_session, giftId);
++		record->date = base::unixtime::now();
++		Ayu::SaveLocalAuctionBid(_session, *record);
++		grantLocalAuctionGift(entry, *record);
++	} else {
++		record->refunded = true;
++		Ayu::SaveLocalAuctionBid(_session, *record);
++		auto &settings = AyuSettings::localStars(_session);
++		const auto balance = std::min<int64>(
++			int64(settings.localStarsBalance()) + record->amount,
++			int64(Ayu::kMaxLocalStarsBalance));
++		settings.setLocalStarsBalance(int(balance));
++		Ayu::AppendLocalStarsActivity(_session, {
++			.date = base::unixtime::now(),
++			.amount = record->amount,
++			.kind = Ayu::LocalStarsActivityKind::AuctionRefund,
++			.note = record->title,
++			.peerId = record->recipientId,
++		});
++	}
++}
++
++void GiftAuctions::grantLocalAuctionGift(
++		not_null<Entry*> entry,
++		const Ayu::LocalAuctionBidRecord &record) {
++	const auto &gift = *entry->state.gift;
++	const auto giftId = gift.id;
++	const auto recipient = _session->data().peer(record.recipientId
++		? PeerId(record.recipientId)
++		: _session->userPeerId());
++	const auto date = base::unixtime::now();
++	auto giftRecord = Ayu::LocalGiftRecord{
++		.giftId = giftId,
++		.stickerId = uint64(gift.document->id),
++		.recipientId = record.recipientId,
++		.title = gift.resellTitle,
++		.stars = record.amount,
++		.date = date,
++		.message = record.message,
++		.anonymous = record.anonymous,
++		.upgraded = false,
++		.auction = true,
++		.number = record.number,
++	};
++	if (const auto lists = attributes(giftId)) {
++		if (!lists->models.empty()) {
++			const auto &model = lists->models[base::RandomIndex(
++				int(lists->models.size()))];
++			giftRecord.modelName = model.name;
++			giftRecord.modelRarity = model.rarityValue;
++		}
++		if (!lists->patterns.empty()) {
++			const auto &pattern = lists->patterns[base::RandomIndex(
++				int(lists->patterns.size()))];
++			giftRecord.patternName = pattern.name;
++			giftRecord.patternRarity = pattern.rarityValue;
++		}
++		if (!lists->backdrops.empty()) {
++			const auto &backdrop = lists->backdrops[base::RandomIndex(
++				int(lists->backdrops.size()))];
++			giftRecord.backdropName = backdrop.name;
++			giftRecord.backdropId = backdrop.id;
++			giftRecord.backdropCenter = uint32(
++				backdrop.centerColor.rgba());
++			giftRecord.backdropEdge = uint32(backdrop.edgeColor.rgba());
++			giftRecord.backdropPattern = uint32(
++				backdrop.patternColor.rgba());
++			giftRecord.backdropText = uint32(backdrop.textColor.rgba());
++		}
++	}
++	Ayu::AppendLocalGift(_session, giftRecord);
++	Settings::InsertLocalGiftMessage(
++		_session,
++		recipient,
++		giftId,
++		date,
++		Data::StarGift{
++			.id = giftId,
++			.stars = record.amount,
++			.starsConverted = Ayu::LocalGiftConvertValue(
++				record.amount),
++			.document = gift.document,
++			.resellTitle = gift.resellTitle,
++		});
++	_session->data().notifyGiftAuctionGot({ giftId, recipient });
++}
++
+ int MyAuctionPosition(const GiftAuctionState &state) {
+ 	const auto &levels = state.bidLevels;
+ 	for (auto i = begin(levels), e = end(levels); i != e; ++i) {
+diff --git a/Telegram/SourceFiles/data/components/gift_auctions.h b/Telegram/SourceFiles/data/components/gift_auctions.h
+index 5a24f3ab7..ce86da53f 100644
+--- a/Telegram/SourceFiles/data/components/gift_auctions.h
++++ b/Telegram/SourceFiles/data/components/gift_auctions.h
+@@ -14,6 +14,10 @@ namespace Main {
+ class Session;
+ } // namespace Main
+ 
++namespace Ayu {
++struct LocalAuctionBidRecord;
++} // namespace Ayu
++
+ namespace Data {
+ 
+ struct GiftAuctionBidLevel {
+@@ -86,6 +90,8 @@ public:
+ 	void apply(const MTPDupdateStarGiftAuctionState &data);
+ 	void apply(const MTPDupdateStarGiftAuctionUserState &data);
+ 
++	void refreshLocalBid(uint64 giftId);
++
+ 	void requestAcquired(
+ 		uint64 giftId,
+ 		Fn<void(std::vector<Data::GiftAcquired>)> done);
+@@ -126,7 +132,13 @@ private:
+ 	Entry *find(uint64 giftId) const;
+ 	void applyStateResponse(
+ 		not_null<Entry*> entry,
++		uint64 giftId,
+ 		const MTPpayments_StarGiftAuctionState &result);
++	void applyLocalBid(not_null<Entry*> entry, uint64 giftId);
++	void settleLocalBid(not_null<Entry*> entry, uint64 giftId);
++	void grantLocalAuctionGift(
++		not_null<Entry*> entry,
++		const Ayu::LocalAuctionBidRecord &record);
+ 	void apply(
+ 		not_null<Entry*> entry,
+ 		const MTPStarGiftAuctionState &state);
 diff --git a/Telegram/SourceFiles/data/components/recent_shared_media_gifts.cpp b/Telegram/SourceFiles/data/components/recent_shared_media_gifts.cpp
 index 2cafa5dac..1483df26a 100644
 --- a/Telegram/SourceFiles/data/components/recent_shared_media_gifts.cpp
@@ -18976,6 +19582,29 @@ index 89b57e07a..22f89f281 100644
  	bool fromGiftsList : 1 = false;
  	bool fromGiftSlug : 1 = false;
  	bool soldOutInfo : 1 = false;
+diff --git a/Telegram/SourceFiles/data/data_media_types.cpp b/Telegram/SourceFiles/data/data_media_types.cpp
+index 580fcd3ba..d52842d69 100644
+--- a/Telegram/SourceFiles/data/data_media_types.cpp
++++ b/Telegram/SourceFiles/data/data_media_types.cpp
+@@ -53,6 +53,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "ui/emoji_config.h"
+ #include "api/api_sending.h"
+ #include "api/api_transcribes.h"
++#include "settings/settings_credits_graphics.h" // LocalPremiumBotInvoicePhoto.
+ #include "storage/storage_shared_media.h"
+ #include "storage/localstorage.h"
+ #include "chat_helpers/stickers_dice_pack.h" // Stickers::DicePacks::IsSlot.
+@@ -456,7 +457,9 @@ Invoice ComputeInvoiceData(
+ 			? item->history()->owner().photoFromWeb(
+ 				*data.vphoto(),
+ 				ImageLocation())
+-			: nullptr),
++			: Settings::LocalPremiumBotInvoicePhoto(
++				item,
++				qs(data.vtitle()))),
+ 		.isTest = data.is_test(),
+ 	};
+ 	if (const auto &media = data.vextended_media()) {
 diff --git a/Telegram/SourceFiles/data/data_message_reactions.cpp b/Telegram/SourceFiles/data/data_message_reactions.cpp
 index 922cfcc4b..83c89529c 100644
 --- a/Telegram/SourceFiles/data/data_message_reactions.cpp
@@ -24221,7 +24850,7 @@ index 57098491a..d8fa95d24 100644
  
  bool Location::mapSupported() const {
 diff --git a/Telegram/SourceFiles/settings/sections/settings_credits.cpp b/Telegram/SourceFiles/settings/sections/settings_credits.cpp
-index c12649275..3895b6ffc 100644
+index c12649275..e1022937b 100644
 --- a/Telegram/SourceFiles/settings/sections/settings_credits.cpp
 +++ b/Telegram/SourceFiles/settings/sections/settings_credits.cpp
 @@ -10,8 +10,11 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -24236,7 +24865,7 @@ index c12649275..3895b6ffc 100644
  #include "boxes/gift_credits_box.h"
  #include "boxes/gift_premium_box.h"
  #include "boxes/star_gift_box.h"
-@@ -77,6 +80,81 @@ namespace {
+@@ -77,6 +80,94 @@ namespace {
  
  using namespace Builder;
  
@@ -24249,7 +24878,8 @@ index c12649275..3895b6ffc 100644
 +	for (const auto &entry : activity) {
 +		const auto in = (entry.kind == Ayu::LocalStarsActivityKind::TopUp)
 +			|| (entry.kind == Ayu::LocalStarsActivityKind::Earned)
-+			|| (entry.kind == Ayu::LocalStarsActivityKind::Converted);
++			|| (entry.kind == Ayu::LocalStarsActivityKind::Converted)
++			|| (entry.kind == Ayu::LocalStarsActivityKind::AuctionRefund);
 +		auto title = QString();
 +		switch (entry.kind) {
 +		case Ayu::LocalStarsActivityKind::TopUp:
@@ -24285,6 +24915,12 @@ index c12649275..3895b6ffc 100644
 +		case Ayu::LocalStarsActivityKind::PremiumSpent:
 +			title = entry.note;
 +			break;
++		case Ayu::LocalStarsActivityKind::AuctionBid:
++			title = entry.note;
++			break;
++		case Ayu::LocalStarsActivityKind::AuctionRefund:
++			title = entry.note;
++			break;
 +		}
 +		using PeerType = Data::CreditsHistoryEntry::PeerType;
 +		auto peerType = PeerType::PremiumBot;
@@ -24307,8 +24943,14 @@ index c12649275..3895b6ffc 100644
 +			.peerType = peerType,
 +			.converted = (entry.kind
 +				== Ayu::LocalStarsActivityKind::Converted),
++			.auction = (entry.kind
++				== Ayu::LocalStarsActivityKind::AuctionBid)
++				|| (entry.kind
++					== Ayu::LocalStarsActivityKind::AuctionRefund),
 +			.reaction = (entry.kind
 +				== Ayu::LocalStarsActivityKind::ReactionSpent),
++			.refunded = (entry.kind
++				== Ayu::LocalStarsActivityKind::AuctionRefund),
 +			.in = in,
 +		});
 +	}
@@ -24318,7 +24960,7 @@ index c12649275..3895b6ffc 100644
  void BuildCurrencyWithdrawalSection(
  	not_null<Ui::VerticalLayout*> content,
  	not_null<Window::SessionController*> controller);
-@@ -289,12 +367,33 @@ void Credits::setupHistory(not_null<Ui::VerticalLayout*> container) {
+@@ -289,12 +380,33 @@ void Credits::setupHistory(not_null<Ui::VerticalLayout*> container) {
  			const Data::CreditsStatusSlice &inSlice,
  			const Data::CreditsStatusSlice &outSlice) {
  		const auto inner = content;
@@ -24356,7 +24998,7 @@ index c12649275..3895b6ffc 100644
  		const auto fullTabText = tr::lng_credits_summary_history_tab_full(
  			tr::now);
  		const auto inTabText = tr::lng_credits_summary_history_tab_in(
-@@ -378,7 +477,7 @@ void Credits::setupHistory(not_null<Ui::VerticalLayout*> container) {
+@@ -378,7 +490,7 @@ void Credits::setupHistory(not_null<Ui::VerticalLayout*> container) {
  
  		Info::Statistics::AddCreditsHistoryList(
  			window->uiShow(),
@@ -24365,7 +25007,7 @@ index c12649275..3895b6ffc 100644
  			fullTab,
  			entryClicked,
  			self,
-@@ -388,7 +487,7 @@ void Credits::setupHistory(not_null<Ui::VerticalLayout*> container) {
+@@ -388,7 +500,7 @@ void Credits::setupHistory(not_null<Ui::VerticalLayout*> container) {
  			currency);
  		Info::Statistics::AddCreditsHistoryList(
  			window->uiShow(),
@@ -24374,7 +25016,7 @@ index c12649275..3895b6ffc 100644
  			inTab,
  			entryClicked,
  			self,
-@@ -398,7 +497,7 @@ void Credits::setupHistory(not_null<Ui::VerticalLayout*> container) {
+@@ -398,7 +510,7 @@ void Credits::setupHistory(not_null<Ui::VerticalLayout*> container) {
  			currency);
  		Info::Statistics::AddCreditsHistoryList(
  			window->uiShow(),
@@ -24383,7 +25025,7 @@ index c12649275..3895b6ffc 100644
  			outTab,
  			std::move(entryClicked),
  			self,
-@@ -592,7 +691,11 @@ void Credits::setupContent() {
+@@ -592,7 +704,11 @@ void Credits::setupContent() {
  				lt_amount,
  				(isCurrency
  					? controller()->session().credits().tonBalanceValue()
@@ -24396,7 +25038,7 @@ index c12649275..3895b6ffc 100644
  				) | rpl::map(
  					Lang::FormatCreditsAmountDecimal
  				) | rpl::map(tr::bold),
-@@ -732,7 +835,11 @@ base::weak_qptr<Ui::RpWidget> Credits::createPinnedToTop(
+@@ -732,7 +848,11 @@ base::weak_qptr<Ui::RpWidget> Credits::createPinnedToTop(
  			&controller()->session(),
  			isCurrency
  				? controller()->session().credits().tonBalanceValue()
@@ -24409,7 +25051,7 @@ index c12649275..3895b6ffc 100644
  			true,
  			content->heightValue() | rpl::map([=](int height) {
  				const auto ratio = float64(height - content->minimumHeight())
-@@ -957,10 +1064,6 @@ void BuildCreditsButtons(
+@@ -957,10 +1077,6 @@ void BuildCreditsButtons(
  	const auto self = session->user();
  
  	if (!isCurrency) {
@@ -24420,7 +25062,7 @@ index c12649275..3895b6ffc 100644
  		const auto stats = builder.addButton({
  			.id = u"stars/stats"_q,
  			.title = tr::lng_credits_stats_button(),
-@@ -971,7 +1074,6 @@ void BuildCreditsButtons(
+@@ -971,7 +1087,6 @@ void BuildCreditsButtons(
  					Info::BotEarn::Make(self));
  			},
  			.keywords = { u"statistics"_q },
@@ -24428,7 +25070,7 @@ index c12649275..3895b6ffc 100644
  		});
  		if (statsButton) {
  			*statsButton = stats;
-@@ -995,15 +1097,14 @@ void BuildCreditsButtons(
+@@ -995,15 +1110,14 @@ void BuildCreditsButtons(
  		}
  	}
  
@@ -24447,7 +25089,7 @@ index c12649275..3895b6ffc 100644
  			},
  			.keywords = { u"affiliate"_q, u"referral"_q },
  		});
-@@ -1117,11 +1218,10 @@ Fn<void()> BuyStarsHandler::handler(
+@@ -1117,11 +1231,10 @@ Fn<void()> BuyStarsHandler::handler(
  		box->setTitle(tr::lng_credits_summary_options_subtitle());
  		const auto inner = box->verticalLayout();
  		const auto self = show->session().user();
@@ -24461,7 +25103,7 @@ index c12649275..3895b6ffc 100644
  		FillCreditOptions(show, inner, self, amount, [=] {
  			if (const auto strong = weak.get()) {
  				strong->closeBox();
-@@ -1129,29 +1229,15 @@ Fn<void()> BuyStarsHandler::handler(
+@@ -1129,29 +1242,15 @@ Fn<void()> BuyStarsHandler::handler(
  			if (const auto onstack = paid) {
  				onstack();
  			}
@@ -24837,7 +25479,7 @@ index 894e07c35..a46e4f9d8 100644
  	bool showPromo = false;
  };
 diff --git a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
-index bffdc9f50..4fb9022fb 100644
+index bffdc9f50..acbf1a6da 100644
 --- a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 +++ b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 @@ -12,6 +12,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -24885,7 +25527,7 @@ index bffdc9f50..4fb9022fb 100644
  #include "info/channel_statistics/boosts/giveaway/boost_badge.h" // InfiniteRadialAnimationWidget.
  #include "info/channel_statistics/earn/info_channel_earn_widget.h" // Info::ChannelEarn::Make.
  #include "info/channel_statistics/earn/earn_format.h"
-@@ -59,12 +69,19 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -59,18 +69,26 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "lottie/lottie_single_player.h"
  #include "main/main_app_config.h"
  #include "main/main_session.h"
@@ -24905,7 +25547,14 @@ index bffdc9f50..4fb9022fb 100644
  #include "ui/boxes/confirm_box.h"
  #include "ui/controls/button_labels.h"
  #include "ui/controls/ton_common.h"
-@@ -97,6 +114,11 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "ui/controls/userpic_button.h"
+ #include "ui/dynamic_image.h"
+ #include "ui/dynamic_thumbnails.h"
++#include "ui/image/image_location_factory.h"
+ #include "ui/effects/credits_graphics.h"
+ #include "ui/effects/loading_element.h"
+ #include "ui/effects/premium_graphics.h"
+@@ -97,6 +115,11 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "ui/wrap/slide_wrap.h"
  #include "ui/wrap/vertical_layout.h"
  #include "ui/ui_utility.h"
@@ -24917,7 +25566,7 @@ index bffdc9f50..4fb9022fb 100644
  #include "window/window_session_controller.h"
  #include "styles/style_boxes.h"
  #include "styles/style_calls.h"
-@@ -109,14 +131,24 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -109,14 +132,24 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "styles/style_layers.h"
  #include "styles/style_media_view.h"
  #include "styles/style_menu_icons.h"
@@ -24942,7 +25591,7 @@ index bffdc9f50..4fb9022fb 100644
  namespace Settings {
  namespace {
  
-@@ -282,6 +314,48 @@ void ConvertStarGift(
+@@ -282,6 +315,48 @@ void ConvertStarGift(
  	}).send();
  }
  
@@ -24991,7 +25640,7 @@ index bffdc9f50..4fb9022fb 100644
  void AddViewMediaHandler(
  		not_null<Ui::RpWidget*> thumb,
  		std::shared_ptr<ChatHelpers::Show> show,
-@@ -362,65 +436,1713 @@ void AddViewMediaHandler(
+@@ -362,65 +437,1804 @@ void AddViewMediaHandler(
  			}
  		}
  	};
@@ -25558,6 +26207,52 @@ index bffdc9f50..4fb9022fb 100644
 +
 +	result = Images::Round(std::move(result), ImageRoundRadius::Large);
 +
++	result.setDevicePixelRatio(ratio);
++	return result;
++}
++
++[[nodiscard]] QImage LocalPremiumInvoiceCover() {
++	const auto ratio = style::DevicePixelRatio();
++	const auto size = QSize(860, 430);
++	auto result = QImage(
++		size * ratio,
++		QImage::Format_ARGB32_Premultiplied);
++	result.fill(Qt::transparent);
++	{
++		auto p = QPainter(&result);
++		p.setRenderHint(QPainter::Antialiasing);
++		p.scale(ratio, ratio);
++		const auto rect = QRectF(0, 0, size.width(), size.height());
++		auto background = QLinearGradient(rect.topLeft(), rect.bottomRight());
++		background.setColorAt(0, QColor(0x1E, 0x2A, 0x4A));
++		background.setColorAt(1, QColor(0x0E, 0x13, 0x2B));
++		p.fillRect(rect, background);
++		p.setPen(Qt::NoPen);
++		p.setBrush(QColor(0xFF, 0xFF, 0xFF, 0x66));
++		p.drawPath(SparklePath(QPointF(96, 84), 11));
++		p.drawPath(SparklePath(QPointF(724, 64), 8));
++		p.drawPath(SparklePath(QPointF(782, 318), 12));
++		p.drawPath(SparklePath(QPointF(84, 342), 8));
++		p.drawPath(SparklePath(QPointF(196, 268), 6));
++		p.drawPath(SparklePath(QPointF(668, 238), 6));
++		const auto center = QPointF(size.width() / 2., size.height() / 2.);
++		auto violet = QLinearGradient(
++			QPointF(center.x(), center.y() - 130),
++			QPointF(center.x(), center.y() + 130));
++		violet.setColorAt(0, QColor(0xC4, 0xB5, 0xFD));
++		violet.setColorAt(0.5, QColor(0x8B, 0x5C, 0xF6));
++		violet.setColorAt(1, QColor(0x63, 0x66, 0xF1));
++		p.setBrush(violet);
++		p.drawPath(StarPath(center, 130));
++		auto side = QLinearGradient(
++			QPointF(0, center.y() - 44),
++			QPointF(0, center.y() + 44));
++		side.setColorAt(0, QColor(0x93, 0xC5, 0xFD));
++		side.setColorAt(1, QColor(0x3B, 0x82, 0xF6));
++		p.setBrush(side);
++		p.drawPath(StarPath(QPointF(238, center.y() + 58), 44));
++		p.drawPath(StarPath(QPointF(622, center.y() - 58), 44));
++	}
 +	result.setDevicePixelRatio(ratio);
 +	return result;
 +}
@@ -26329,6 +27024,11 @@ index bffdc9f50..4fb9022fb 100644
 +	if (!record.message.isEmpty()) {
 +		actionFlags |= ActionFlag::f_message;
 +	}
++	if (record.auction) {
++		actionFlags |= ActionFlag::f_auction_acquired
++			| ActionFlag::f_to_id
++			| ActionFlag::f_gift_num;
++	}
 +	const auto regularAction = MTP_messageActionStarGift(
 +		MTP_flags(actionFlags),
 +		starGift,
@@ -26345,8 +27045,10 @@ index bffdc9f50..4fb9022fb 100644
 +		MTP_long(0),
 +		MTP_string(),
 +		MTPint(),
-+		peerToMTP(PeerId()),
-+		MTPint());
++		record.auction
++			? peerToMTP(history->peer->id)
++			: peerToMTP(PeerId()),
++		record.auction ? MTP_int(record.number) : MTPint());
 +	const auto action = record.upgraded ? uniqueAction : regularAction;
 +	using ServiceFlag = MTPDmessageService::Flag;
 +	const auto item = history->addNewMessage(
@@ -26384,6 +27086,44 @@ index bffdc9f50..4fb9022fb 100644
 +		wanted = u"PremiumBot"_q;
 +	}
 +	return peer->username().compare(wanted, Qt::CaseInsensitive) == 0;
++}
++
++PhotoData *LocalPremiumBotInvoicePhoto(
++		not_null<HistoryItem*> item,
++		const QString &title) {
++	if (!item->isLocal()) {
++		return nullptr;
++	}
++	const auto history = item->history();
++	if (!IsPremiumBotPeer(&history->session(), history->peer)) {
++		return nullptr;
++	}
++	if (title != LocalPremiumPlanTitle(1)
++		&& title != LocalPremiumPlanTitle(6)
++		&& title != LocalPremiumPlanTitle(12)
++		&& title != LocalPremiumPlanTitle(24)
++		&& title != LocalPremiumPlanTitle(0)) {
++		return nullptr;
++	}
++	const auto image = LocalPremiumInvoiceCover();
++	if (image.isNull()) {
++		return nullptr;
++	}
++	const auto photoImage = Images::FromImageInMemory(image, "PNG");
++	return history->owner().photo(
++		base::RandomValue<PhotoId>(),
++		uint64(0),
++		QByteArray(),
++		base::unixtime::now(),
++		0,
++		false,
++		QByteArray(),
++		ImageWithLocation{},
++		photoImage,
++		photoImage,
++		ImageWithLocation{},
++		ImageWithLocation{},
++		crl::time(0));
 +}
 +
 +bool PremiumBotCommandHandled(
@@ -26757,7 +27497,7 @@ index bffdc9f50..4fb9022fb 100644
  void AddMiniStars(
  		not_null<Ui::VerticalLayout*> content,
  		not_null<Ui::RpWidget*> widget,
-@@ -503,6 +2225,29 @@ void FillCreditOptions(
+@@ -503,6 +2317,29 @@ void FillCreditOptions(
  		std::vector<Data::CreditTopupOption> preloadedTopupOptions,
  		bool dark,
  		PeerId spendPurposePeerId) {
@@ -26787,7 +27527,7 @@ index bffdc9f50..4fb9022fb 100644
  	const auto options = container->add(
  		object_ptr<Ui::SlideWrap<Ui::VerticalLayout>>(
  			container,
-@@ -686,7 +2431,56 @@ void FillCreditOptions(
+@@ -686,7 +2523,56 @@ void FillCreditOptions(
  					width - price->width() - st.padding.left(),
  					buttonHeight);
  			}, button->lifetime());
@@ -26844,7 +27584,7 @@ index bffdc9f50..4fb9022fb 100644
  				const auto invoice = Payments::InvoiceCredits{
  					.session = &show->session(),
  					.randomId = UniqueIdFromOption(option),
-@@ -741,7 +2535,9 @@ void FillCreditOptions(
+@@ -741,7 +2627,9 @@ void FillCreditOptions(
  	using ApiOptions = Api::CreditsTopupOptions;
  	const auto apiCredits = content->lifetime().make_state<ApiOptions>(peer);
  
@@ -26855,7 +27595,7 @@ index bffdc9f50..4fb9022fb 100644
  		if (preloadedTopupOptions.empty()) {
  			fillLoading();
  			std::move(showFinishes) | rpl::on_next([=] {
-@@ -761,12 +2557,14 @@ void FillCreditOptions(
+@@ -761,12 +2649,14 @@ void FillCreditOptions(
  		}
  	}
  
@@ -26876,7 +27616,7 @@ index bffdc9f50..4fb9022fb 100644
  }
  
  [[nodiscard]] object_ptr<Ui::FlatLabel> CreateCreditsTermsLabel(
-@@ -1044,6 +2842,22 @@ void ProcessReceivedSubscriptions(
+@@ -1044,6 +2934,22 @@ void ProcessReceivedSubscriptions(
  	// (owner->isChannel() && !owner->asChannel()->canTransferGifts());
  }
  
@@ -26899,7 +27639,7 @@ index bffdc9f50..4fb9022fb 100644
  void FillUniqueGiftMenu(
  		std::shared_ptr<ChatHelpers::Show> show,
  		not_null<Ui::PopupMenu*> menu,
-@@ -1092,7 +2906,10 @@ void FillUniqueGiftMenu(
+@@ -1092,7 +2998,10 @@ void FillUniqueGiftMenu(
  				auto already = ids(list);
  				if (list.size() >= limit) {
  					Info::PeerGifts::SelectGiftToUnpin(show, list, [=](
@@ -26911,7 +27651,7 @@ index bffdc9f50..4fb9022fb 100644
  						auto copy = already;
  						const auto i = ranges::find(copy, id);
  						const auto replaced = (i != end(copy))
-@@ -1127,7 +2944,70 @@ void FillUniqueGiftMenu(
+@@ -1127,7 +3036,70 @@ void FillUniqueGiftMenu(
  			}, st.pin ? st.pin : &st::menuIconPin);
  		}
  	}
@@ -26983,7 +27723,7 @@ index bffdc9f50..4fb9022fb 100644
  		const auto local = u"nft/"_q + unique->slug;
  		const auto url = show->session().createInternalLinkFull(local);
  		menu->addAction(tr::lng_context_copy_link(tr::now), [=] {
-@@ -1160,6 +3040,28 @@ void FillUniqueGiftMenu(
+@@ -1160,6 +3132,28 @@ void FillUniqueGiftMenu(
  		}
  	}
  
@@ -27012,7 +27752,7 @@ index bffdc9f50..4fb9022fb 100644
  	if (!unique) {
  		return;
  	}
-@@ -1206,9 +3108,9 @@ void FillUniqueGiftMenu(
+@@ -1206,9 +3200,9 @@ void FillUniqueGiftMenu(
  			}
  		}, st.transfer ? st.transfer : &st::menuIconReplace);
  	}
@@ -27024,7 +27764,7 @@ index bffdc9f50..4fb9022fb 100644
  	if (wear) {
  		const auto name = UniqueGiftName(*unique);
  		const auto now = host->emojiStatusId().collectible;
-@@ -1224,7 +3126,7 @@ void FillUniqueGiftMenu(
+@@ -1224,7 +3218,7 @@ void FillUniqueGiftMenu(
  			}, st.wear ? st.wear : &st::menuIconNftWear);
  		}
  	}
@@ -27033,7 +27773,7 @@ index bffdc9f50..4fb9022fb 100644
  		const auto can = CanResellGift(&show->session(), e);
  		const auto inResale = (unique->starsForResale > 0);
  		const auto editPrice = (inResale
-@@ -2091,6 +3993,21 @@ void GenericCreditsEntryBody(
+@@ -2091,6 +4085,21 @@ void GenericCreditsEntryBody(
  		&& !e.giftRefunded
  		&& !e.converted;
  	const auto toggleVisibility = [=, weak = base::make_weak(box)](bool save) {
@@ -27055,7 +27795,7 @@ index bffdc9f50..4fb9022fb 100644
  		const auto showSection = !e.fromGiftsList;
  		const auto savedId = EntryToSavedStarGiftId(&show->session(), e);
  		const auto done = [=](bool ok) {
-@@ -2113,7 +4030,7 @@ void GenericCreditsEntryBody(
+@@ -2113,7 +4122,7 @@ void GenericCreditsEntryBody(
  
  	const auto canUpgrade = e.stargiftId
  		&& e.canUpgradeGift
@@ -27064,7 +27804,7 @@ index bffdc9f50..4fb9022fb 100644
  		&& !e.uniqueGift;
  	const auto canUpgradeFree = canUpgrade && (e.starsUpgradedBySender > 0);
  	const auto canGiftUpgrade = !e.uniqueGift
-@@ -2129,7 +4046,7 @@ void GenericCreditsEntryBody(
+@@ -2129,7 +4138,7 @@ void GenericCreditsEntryBody(
  		}
  		*upgradeGuard = true;
  		const auto savedId = EntryToSavedStarGiftId(&window->session(), e);
@@ -27073,7 +27813,7 @@ index bffdc9f50..4fb9022fb 100644
  			? window->session().data().peer(PeerId(e.bareGiftOwnerId)).get()
  			: starGiftSender;
  		using namespace Ui;
-@@ -2140,6 +4057,7 @@ void GenericCreditsEntryBody(
+@@ -2140,6 +4149,7 @@ void GenericCreditsEntryBody(
  				.unique = e.uniqueGift,
  				.stars = e.credits.ton() ? 0 : int(e.credits.whole()),
  				.document = starGiftSticker,
@@ -27081,7 +27821,7 @@ index bffdc9f50..4fb9022fb 100644
  				.limitedLeft = e.limitedLeft,
  				.limitedCount = e.limitedCount,
  			},
-@@ -2158,6 +4076,10 @@ void GenericCreditsEntryBody(
+@@ -2158,6 +4168,10 @@ void GenericCreditsEntryBody(
  				|| (e.starsUpgradedBySender
  					&& !e.giftUpgradeSeparate
  					&& !e.anonymous)),
@@ -27092,7 +27832,7 @@ index bffdc9f50..4fb9022fb 100644
  		});
  	};
  
-@@ -2189,7 +4111,7 @@ void GenericCreditsEntryBody(
+@@ -2189,7 +4203,7 @@ void GenericCreditsEntryBody(
  					e);
  				if (stars) {
  					const auto done = [=](bool ok) {
@@ -27101,7 +27841,7 @@ index bffdc9f50..4fb9022fb 100644
  							using GiftAction = Data::GiftUpdate::Action;
  							show->session().data().notifyGiftUpdate({
  								.id = savedId,
-@@ -2204,7 +4126,11 @@ void GenericCreditsEntryBody(
+@@ -2204,7 +4218,11 @@ void GenericCreditsEntryBody(
  							}
  						}
  					};
@@ -27114,7 +27854,7 @@ index bffdc9f50..4fb9022fb 100644
  				}
  			});
  		};
-@@ -2451,7 +4377,8 @@ void GenericCreditsEntryBody(
+@@ -2451,7 +4469,8 @@ void GenericCreditsEntryBody(
  					e.uniqueGift,
  					e.giftResaleForceTon,
  					to,
@@ -27124,7 +27864,7 @@ index bffdc9f50..4fb9022fb 100644
  			} else if (canUpgrade || canGiftUpgrade) {
  				upgrade();
  			} else if (canToggle && !e.savedToProfile) {
-@@ -2788,7 +4715,11 @@ void GlobalStarGiftBox(
+@@ -2788,7 +4807,11 @@ void GlobalStarGiftBox(
  		CreditsEntryBoxStyleOverrides st) {
  	const auto selfId = show->session().userPeerId();
  	const auto ownerId = data.unique ? data.unique->ownerId.value : 0;
@@ -27137,7 +27877,7 @@ index bffdc9f50..4fb9022fb 100644
  	Settings::GenericCreditsEntryBox(
  		box,
  		show,
-@@ -2839,13 +4770,18 @@ Data::CreditsHistoryEntry SavedStarGiftEntry(
+@@ -2839,13 +4862,18 @@ Data::CreditsHistoryEntry SavedStarGiftEntry(
  		.bareEntryOwnerId = chatGiftPeer ? chatGiftPeer->id.value : 0,
  		.giftChannelSavedId = data.manageId.chatSavedId(),
  		.stargiftId = data.info.id,
@@ -27157,7 +27897,7 @@ index bffdc9f50..4fb9022fb 100644
  		.starsToUpgrade = int(data.info.starsToUpgrade),
  		.starsUpgradedBySender = int(data.starsUpgradedBySender),
  		.starsForDetailsRemove = int(data.starsForDetailsRemove),
-@@ -2856,6 +4792,7 @@ Data::CreditsHistoryEntry SavedStarGiftEntry(
+@@ -2856,6 +4884,7 @@ Data::CreditsHistoryEntry SavedStarGiftEntry(
  		.giftUpgradeSeparate = data.upgradeSeparate,
  		.giftPinned = data.pinned,
  		.savedToProfile = !data.hidden,
@@ -27165,7 +27905,7 @@ index bffdc9f50..4fb9022fb 100644
  		.fromGiftsList = true,
  		.canUpgradeGift = data.upgradable,
  		.hasGiftComment = !data.message.empty(),
-@@ -2933,7 +4870,7 @@ void ShowStarGiftViewBox(
+@@ -2933,7 +4962,7 @@ void ShowStarGiftViewBox(
  			controller->session().data().peer(ownerId),
  			*upgradeNext); }
  		: Fn<void()>();
@@ -27174,7 +27914,7 @@ index bffdc9f50..4fb9022fb 100644
  		.id = data.slug,
  		.description = data.message,
  		.date = base::unixtime::parse(item->date()),
-@@ -2982,6 +4919,27 @@ void ShowStarGiftViewBox(
+@@ -2982,6 +5011,27 @@ void ShowStarGiftViewBox(
  		.in = incoming,
  		.gift = true,
  	};
@@ -27202,7 +27942,7 @@ index bffdc9f50..4fb9022fb 100644
  	controller->show(Box(
  		Settings::ReceiptCreditsBox,
  		controller,
-@@ -3134,8 +5092,9 @@ void SmallBalanceBox(
+@@ -3134,8 +5184,9 @@ void SmallBalanceBox(
  		std::shared_ptr<Main::SessionShow> show,
  		uint64 wholeCredits,
  		SmallBalanceSource source,
@@ -27214,7 +27954,7 @@ index bffdc9f50..4fb9022fb 100644
  
  	auto credits = CreditsAmount(wholeCredits);
  
-@@ -3146,6 +5105,19 @@ void SmallBalanceBox(
+@@ -3146,6 +5197,19 @@ void SmallBalanceBox(
  		paid();
  	};
  
@@ -27234,7 +27974,7 @@ index bffdc9f50..4fb9022fb 100644
  	auto dark = false;
  	const auto owner = &show->session().data();
  	const auto name = v::match(source, [&](SmallBalanceBot value) {
-@@ -3177,7 +5149,7 @@ void SmallBalanceBox(
+@@ -3177,7 +5241,7 @@ void SmallBalanceBox(
  		return QString();
  	});
  
@@ -27243,7 +27983,7 @@ index bffdc9f50..4fb9022fb 100644
  	) | rpl::map([=](CreditsAmount balance) {
  		return (balance < credits) ? (credits - balance) : CreditsAmount();
  	});
-@@ -3256,7 +5228,7 @@ void SmallBalanceBox(
+@@ -3256,7 +5320,7 @@ void SmallBalanceBox(
  		show,
  		box->verticalLayout(),
  		show->session().user(),
@@ -27252,7 +27992,7 @@ index bffdc9f50..4fb9022fb 100644
  		[=] { show->session().credits().load(true); },
  		box->showFinishes(),
  		tr::lng_credits_summary_options_subtitle(),
-@@ -3282,7 +5254,7 @@ void SmallBalanceBox(
+@@ -3282,7 +5346,7 @@ void SmallBalanceBox(
  		const auto balance = AddBalanceWidget(
  			content,
  			&show->session(),
@@ -27261,7 +28001,7 @@ index bffdc9f50..4fb9022fb 100644
  			true,
  			nullptr,
  			dark);
-@@ -3314,7 +5286,8 @@ void AddWithdrawalWidget(
+@@ -3314,7 +5378,8 @@ void AddWithdrawalWidget(
  		rpl::producer<CreditsAmount> availableBalanceValue,
  		rpl::producer<QDateTime> dateValue,
  		bool withdrawalEnabled,
@@ -27271,7 +28011,7 @@ index bffdc9f50..4fb9022fb 100644
  	Ui::AddSkip(container);
  
  	const auto labels = container->add(
-@@ -3607,38 +5580,101 @@ void AddWithdrawalWidget(
+@@ -3607,38 +5672,101 @@ void AddWithdrawalWidget(
  		}, state->dateUpdateLifetime);
  	}, lockedLabel->lifetime());
  
@@ -27402,7 +28142,7 @@ index bffdc9f50..4fb9022fb 100644
  	Ui::ToggleChildrenVisibility(button, true);
  
  	Ui::AddSkip(container);
-@@ -3710,7 +5746,8 @@ void MaybeRequestBalanceIncrease(
+@@ -3710,7 +5838,8 @@ void MaybeRequestBalanceIncrease(
  				show,
  				credits,
  				source,
@@ -27412,7 +28152,7 @@ index bffdc9f50..4fb9022fb 100644
  			box->boxClosing() | rpl::on_next([=] {
  				crl::on_main([=] {
  					if (!state->success) {
-@@ -3730,6 +5767,179 @@ void MaybeRequestBalanceIncrease(
+@@ -3730,6 +5859,179 @@ void MaybeRequestBalanceIncrease(
  	}, state->lifetime);
  }
  
@@ -27593,13 +28333,14 @@ index bffdc9f50..4fb9022fb 100644
  		not_null<Ui::GenericBox*> box,
  		Settings::CreditsEntryBoxStyleOverrides st,
 diff --git a/Telegram/SourceFiles/settings/settings_credits_graphics.h b/Telegram/SourceFiles/settings/settings_credits_graphics.h
-index f517eb4c8..71f88a9f8 100644
+index f517eb4c8..6ccd63139 100644
 --- a/Telegram/SourceFiles/settings/settings_credits_graphics.h
 +++ b/Telegram/SourceFiles/settings/settings_credits_graphics.h
-@@ -11,8 +11,16 @@ template <typename Object>
+@@ -11,8 +11,17 @@ template <typename Object>
  class object_ptr;
  
  class PeerData;
++class PhotoData;
 +class DocumentData;
 +class History;
 +class HistoryItem;
@@ -27613,7 +28354,7 @@ index f517eb4c8..71f88a9f8 100644
  namespace ChatHelpers {
  class Show;
  } // namespace ChatHelpers
-@@ -22,6 +30,7 @@ struct Boost;
+@@ -22,6 +31,7 @@ struct Boost;
  struct CreditsHistoryEntry;
  struct SubscriptionEntry;
  struct GiftCode;
@@ -27621,7 +28362,7 @@ index f517eb4c8..71f88a9f8 100644
  struct CreditTopupOption;
  struct SavedStarGift;
  class SavedStarGiftId;
-@@ -98,7 +107,8 @@ void AddWithdrawalWidget(
+@@ -98,7 +108,8 @@ void AddWithdrawalWidget(
  	rpl::producer<CreditsAmount> availableBalanceValue,
  	rpl::producer<QDateTime> dateValue,
  	bool withdrawalEnabled,
@@ -27631,7 +28372,7 @@ index f517eb4c8..71f88a9f8 100644
  
  struct GiftWearBoxStyleOverride {
  	const style::Box *box = nullptr;
-@@ -193,6 +203,7 @@ void CreditsPrizeBox(
+@@ -193,6 +204,7 @@ void CreditsPrizeBox(
  
  struct StarGiftResaleInfo {
  	PeerId recipientId;
@@ -27639,7 +28380,7 @@ index f517eb4c8..71f88a9f8 100644
  	bool forceTon = false;
  };
  void GlobalStarGiftBox(
-@@ -301,7 +312,8 @@ void SmallBalanceBox(
+@@ -301,7 +313,8 @@ void SmallBalanceBox(
  	std::shared_ptr<::Main::SessionShow> show,
  	uint64 wholeCredits,
  	SmallBalanceSource source,
@@ -27649,7 +28390,7 @@ index f517eb4c8..71f88a9f8 100644
  
  enum class SmallBalanceResult {
  	Already,
-@@ -316,6 +328,56 @@ void MaybeRequestBalanceIncrease(
+@@ -316,6 +329,59 @@ void MaybeRequestBalanceIncrease(
  	SmallBalanceSource source,
  	Fn<void(SmallBalanceResult)> done);
  
@@ -27674,6 +28415,9 @@ index f517eb4c8..71f88a9f8 100644
 +[[nodiscard]] bool IsPremiumBotPeer(
 +	not_null<::Main::Session*> session,
 +	PeerData *peer);
++[[nodiscard]] PhotoData *LocalPremiumBotInvoicePhoto(
++	not_null<HistoryItem*> item,
++	const QString &title);
 +[[nodiscard]] bool PremiumBotCommandHandled(
 +	not_null<History*> history,
 +	const QString &text);

@@ -5,7 +5,7 @@ patch relative to official AyuGram Desktop `v7.2.9` commit
 `d4b7546e77f93ac4c9bb53a3fcf7e9ffbbecf1b5`.
 
 Patch SHA-256:
-`b82c64e5562eba8e6f3ea502e660ae9236717a4475a5fcf84d6106eac8b44f45`
+`ca199e04e6f349c9c1dc33d095d373d735c47460050a22fe8dee664bd1c50e44`
 
 ## Added
 
@@ -66,6 +66,7 @@ Patch SHA-256:
 - `Telegram/SourceFiles/boxes/peers/edit_peer_color_box.cpp`
 - `Telegram/SourceFiles/boxes/peers/prepare_short_info_box.cpp`
 - `Telegram/SourceFiles/boxes/send_credits_box.cpp`
+- `Telegram/SourceFiles/boxes/star_gift_auction_box.cpp`
 - `Telegram/SourceFiles/boxes/star_gift_box.cpp`
 - `Telegram/SourceFiles/boxes/star_gift_box.h`
 - `Telegram/SourceFiles/boxes/star_gift_resale_box.cpp`
@@ -78,10 +79,13 @@ Patch SHA-256:
 - `Telegram/SourceFiles/data/business/data_business_info.h`
 - `Telegram/SourceFiles/data/business/data_shortcut_messages.cpp`
 - `Telegram/SourceFiles/data/business/data_shortcut_messages.h`
+- `Telegram/SourceFiles/data/components/gift_auctions.cpp`
+- `Telegram/SourceFiles/data/components/gift_auctions.h`
 - `Telegram/SourceFiles/data/components/recent_shared_media_gifts.cpp`
 - `Telegram/SourceFiles/data/components/recent_shared_media_gifts.h`
 - `Telegram/SourceFiles/data/data_auto_download.cpp`
 - `Telegram/SourceFiles/data/data_credits.h`
+- `Telegram/SourceFiles/data/data_media_types.cpp`
 - `Telegram/SourceFiles/data/data_message_reactions.cpp`
 - `Telegram/SourceFiles/data/data_message_reactions.h`
 - `Telegram/SourceFiles/data/data_peer.cpp`
