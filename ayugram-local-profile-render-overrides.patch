@@ -1114,7 +1114,7 @@ literal 0
 HcmV?d00001
 
 diff --git a/Telegram/Resources/langs/lang.strings b/Telegram/Resources/langs/lang.strings
-index 7f492089e..13edcd9e5 100644
+index 7f492089e..012e06fde 100644
 --- a/Telegram/Resources/langs/lang.strings
 +++ b/Telegram/Resources/langs/lang.strings
 @@ -8778,14 +8778,60 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -1217,10 +1217,10 @@ index 7f492089e..13edcd9e5 100644
 +"ayu_IntelGramUpdateLogTitle" = "IntelGram update log";
 +"ayu_IntelGramUpdateLogCurrentTitle" = "Latest update";
 +"ayu_IntelGramUpdateLogDisguise" = "**Telegram disguise mode**\n- Triple-click anywhere on the blue IntelGram Desktop version heading in IntelGram Preferences to switch the visible app name, logo, Dock or taskbar icon, tray icon, window title, menus, About surface, and drawer branding to Telegram Desktop.\n- The trigger counts physical mouse clicks and allows 1.2 seconds for the three-click sequence.\n- The app immediately returns to Telegram's normal Settings screen so IntelGram-only labels are no longer visible.\n- macOS menu refreshes now skip Ghost Mode actions hidden by the disguise, preventing focus changes and @username links from closing the app.\n- Settings search now indexes Vault reminders through the active session instead of requiring a live settings window, preventing its previous quit.\n- The disguised macOS running app and Dock label use the exact title Telegram.\n- The disguised macOS Dock icon is rendered directly from the full rounded-square Telegram artwork without a duplicate white tile or extra system frame.\n- Decorative glass highlights now refresh efficiently at 30 Hz instead of repainting the entire window at up to 120 Hz; scrolling and normal UI animations remain independent.\n- Local profile, collectible, badge, and local channel presentation remains enabled because the switch changes only this client's visible product identity.\n- To restore IntelGram, open the main drawer and triple-click the Telegram Desktop footer.\n- The choice is saved locally and never changes your Telegram account or sends a request.";
-+"ayu_IntelGramUpdateLogCurrent" = "**Stars in My Stars**\n- Stars live in Telegram's native My Stars screen, with Top Up Balance listing Telegram's 15 Stars packages and prices, from 100 to 150,000 Stars.\n- Tapping a package opens Telegram's checkout panel with the saved American Express card already on file; Pay adds the Stars to your balance, and the checkout invoice carries a cover thumbnail.\n\n**Gifts, Premium & Business**\n- Gift Stars to friends and buy/send gifts with Stars at Telegram's native star prices. Owned gifts show in the profile Gifts tab in Telegram's native grid, up to 200 gifts.\n- Stars Balance and proceeds follow the 21-day maturity rule with a Fragment-style withdrawal flow. Earn Stars from Mini Apps: Daily Quest 50, Mini Game 25, Watch Ad 10.\n- Premium and Business purchases run the native plan picker and checkout panel with the saved card; the badge, subscribed state, and features then appear as if the account owns them.\n\n**Per-account profiles, Stars & Premium**\n- Each account keeps its own profile clone and NFT collections, its own Stars balance, gifts, earnings, and Premium — switching accounts restores the right setup, and an account with no clone shows its real profile.\n- Your existing clone, balance, gifts, and Premium carry over to the account you are currently using.\n\n**Gift upgrades, boosts & giveaways**\n- Upgrade a gift to a collectible with the native Upgrade action: the upgrade fee comes out of your Stars balance, and the gift gains a generated model, pattern, and backdrop.\n- Paid Stars reactions deduct from your balance and display on the message.\n- Boost channels from the native Boost UI using Premium boosts; the channel level reflects your boosts.\n- Create Premium and Stars giveaways from the native giveaway flow; they complete and appear in the channel as giveaways.\n- Business greeting, away, working hours, location, and intro settings now save, and quick-reply shortcuts persist across restarts.\n- Gifts can join collections and can be hidden or pinned, all from the native gift menu.\n\n**Native local channel ownership**\n- Open a broadcast channel's three-dot menu, choose IntelGram, then Local ownership.\n- The existing channel view gains Telegram's native Broadcast a message composer, owner-style Manage actions, and persistent local text broadcasts inside the real timeline.\n- Right-click a local broadcast for Telegram's reaction strip plus Reply, Edit, Pin or Unpin, Copy Text, Copy Post Link, Forward, Delete, and Select.\n- Local replies, edits, pins, reactions, Stars, and links persist. Broadcast engagement controls starting and maximum views, increment size, interval, six baseline reactions, and paid Stars.\n- Views and reaction clicks update only this client. Forward creates a text handoff; no synthetic message ID, reaction, payment, pin, edit, delete, or post is sent to Telegram.\n- Local ownership hides contradictory Join, Leave, and Report rows while active and can be disabled independently for every channel.\n- Media, voice, stickers, inline results, scheduled posts, and files remain blocked so nothing can upload to Telegram.\n\n**Liquid Glass & Motion**\n- Liquid Glass layers adaptive tint and contrast, wallpaper-aware diffusion, cursor-reactive specular light, refractive edges, internal reflections, and subtle film grain over native desktop blur.\n- Slow decorative material highlights use a paced 30 Hz refresh to avoid full-window repaint lag; normal scrolling and interaction animations stay on Telegram's independent display-synced path.\n- Control sidebar, chat, menu, dialog, and panel transparency separately; choose a private local backdrop and tune image opacity, blur, tint, surface opacity, and optical intensity without fading text, icons, avatars, or media.\n- Quick Snap is compact and immediate. Smooth Flow is calm and critically damped. Diabolical is brisk with stronger depth. Springy settles gently. The optional Liquid Bounce pack adds the most elastic lift and a controlled overshoot.\n- The profile username editor matches Telegram's native title, @username field, validation row, help text, and button layout while saving only IntelGram's local render value.\n- Universal local full-text search covers messages, filenames, media types, and links already received by IntelGram, with a unified view across signed-in accounts.\n- Export Center creates chat or account HTML, PDF, Markdown, JSON, and ZIP archives. Frozen Account Backup streams the full set and permitted downloaded files into one AES-256-GCM encrypted archive without leaving plaintext exports behind.\n- Telegram's protected-content and self-destruct restrictions remain enforced throughout the vault, rules, exports, and legacy local save paths.";
++"ayu_IntelGramUpdateLogCurrent" = "**Stars in My Stars**\n- Stars live in Telegram's native My Stars screen, with Top Up Balance listing Telegram's 15 Stars packages and prices, from 100 to 150,000 Stars.\n- Tapping a package opens Telegram's checkout panel with the saved American Express card already on file; Pay adds the Stars to your balance, and the checkout invoice carries a cover thumbnail.\n\n**Gifts, Premium & Business**\n- Gift Stars to friends and buy/send gifts with Stars at Telegram's native star prices. Received gifts arrive as a gift message in the chat and open the native Received Gift view. Owned gifts show in the profile Gifts tab in Telegram's native grid, up to 200 gifts.\n- Stars Balance matches your My Stars balance, and proceeds can be withdrawn through a Fragment-style flow. Earn Stars from Mini Apps: Daily Quest 50, Mini Game 25, Watch Ad 10.\n- Premium and Business purchases run the native plan picker and checkout panel with the saved card; the badge, subscribed state, and features then appear as if the account owns them. Premium Bot's chat works end to end too: its invoice opens the same checkout, the plan buttons switch the offer, and /stars, /gift and /giveaway open the native flows.\n\n**Per-account profiles, Stars & Premium**\n- Each account keeps its own profile clone and NFT collections, its own Stars balance, gifts, earnings, and Premium — switching accounts restores the right setup, and an account with no clone shows its real profile.\n- Your existing clone, balance, gifts, and Premium carry over to the account you are currently using.\n\n**Gift upgrades, boosts & giveaways**\n- Upgrade a gift to a collectible with the native Upgrade action: the upgrade fee comes out of your Stars balance, and the gift gains a generated model, pattern, and backdrop.\n- Paid Stars reactions deduct from your balance and display on the message.\n- Boost channels from the native Boost UI using Premium boosts; the channel level reflects your boosts.\n- Create Premium and Stars giveaways from the native giveaway flow; they complete and appear in the channel as giveaways.\n- Business greeting, away, working hours, location, and intro settings now save, and quick-reply shortcut names and text persist across restarts.\n- Gifts can join collections and can be hidden or pinned, all from the native gift menu.\n\n**Native local channel ownership**\n- Open a broadcast channel's three-dot menu, choose IntelGram, then Local ownership.\n- The existing channel view gains Telegram's native Broadcast a message composer, owner-style Manage actions, and persistent local text broadcasts inside the real timeline.\n- Right-click a local broadcast for Telegram's reaction strip plus Reply, Edit, Pin or Unpin, Copy Text, Copy Post Link, Forward, Delete, and Select.\n- Local replies, edits, pins, reactions, Stars, and links persist. Broadcast engagement controls starting and maximum views, increment size, interval, six baseline reactions, and paid Stars.\n- Views and reaction clicks update only this client. Forward creates a text handoff; no synthetic message ID, reaction, payment, pin, edit, delete, or post is sent to Telegram.\n- Local ownership hides contradictory Join, Leave, and Report rows while active and can be disabled independently for every channel.\n- Media, voice, stickers, inline results, scheduled posts, and files remain blocked so nothing can upload to Telegram.\n\n**Liquid Glass & Motion**\n- Liquid Glass layers adaptive tint and contrast, wallpaper-aware diffusion, cursor-reactive specular light, refractive edges, internal reflections, and subtle film grain over native desktop blur.\n- Slow decorative material highlights use a paced 30 Hz refresh to avoid full-window repaint lag; normal scrolling and interaction animations stay on Telegram's independent display-synced path.\n- Control sidebar, chat, menu, dialog, and panel transparency separately; choose a private local backdrop and tune image opacity, blur, tint, surface opacity, and optical intensity without fading text, icons, avatars, or media.\n- Quick Snap is compact and immediate. Smooth Flow is calm and critically damped. Diabolical is brisk with stronger depth. Springy settles gently. The optional Liquid Bounce pack adds the most elastic lift and a controlled overshoot.\n- The profile username editor matches Telegram's native title, @username field, validation row, help text, and button layout while saving only IntelGram's local render value.\n- Universal local full-text search covers messages, filenames, media types, and links already received by IntelGram, with a unified view across signed-in accounts.\n- Export Center creates chat or account HTML, PDF, Markdown, JSON, and ZIP archives. Frozen Account Backup streams the full set and permitted downloaded files into one AES-256-GCM encrypted archive without leaving plaintext exports behind.\n- Telegram's protected-content and self-destruct restrictions remain enforced throughout the vault, rules, exports, and legacy local save paths.";
 +"ayu_IntelGramUpdateLogFeaturesTitle" = "Main IntelGram features";
 +"ayu_IntelGramUpdateLogFeatures" = "**Local profile, channels, and collectibles**\n- Display name, UID, primary and other usernames, anonymous number, bio, profile photo, personal channel rendering, and public-channel showcase rendering.\n- Automatic clone mirroring and manual local controls cover Premium, verified, SCAM, FAKE, DIRECT, emoji status, and organization verification badges.\n- Per-channel local ownership with native owner-style controls and persistent text broadcasts rendered inside the selected channel's real timeline.\n- Local profile cloning from a user already visible to IntelGram, plus cached lookup by UID or a phone number visible to your account.\n- Native collectible collection galleries, one featured collectible, up to six pinned collectibles, and local owner/profile rendering.\n\n**Private productivity and customization**\n- Universal message vault, unified account inbox, timeline tools, edit/deletion history, smart folders, contact notes with reminders and history, identity inspector, local rules, anti-spam review, and per-chat controls.\n- Native themes, cloud theme browsing, chat wallpapers, adaptive Liquid Glass, native blur, five motion packs, icon swapping, and interface controls.\n- Local HTML, PDF, Markdown, JSON, ZIP, and encrypted Frozen Account Backup exports with permitted cached media.";
-+"ayu_IntelGramUpdateLogPrivacyTitle" = "Local-only boundary";
++"ayu_IntelGramUpdateLogPrivacyTitle" = "What stays on this device";
 +"ayu_IntelGramUpdateLogPrivacy" = "Local profile and ownership tools never update your Telegram profile, obtain Telegram channel ownership, change channel permissions, change collectible ownership, or join a channel automatically. Owner-style channel controls and text broadcasts are private IntelGram render data only; they never become Telegram channel activity. Unsupported channel post types are blocked before Telegram upload paths. Vault tools only process data already received by this client. Restrict Saving Content and self-destructing media are preserved: IntelGram stores a jump-back reference and basic metadata, never the protected body or media.";
 +"ayu_IntelGramUpdateLogCredit" = "IntelGram local profile tools by fool.";
 +"ayu_IntelGramUpdateLogFull" = "View full changelog";
@@ -1350,7 +1350,7 @@ index 7f492089e..13edcd9e5 100644
 +"ayu_LocalProfileGiftPickerInvalid" = "That collectible could not be found.";
 +"ayu_LocalProfileGiftPickerResolving" = "Finding collectible...";
 +"ayu_LocalProfileGiftPickerLimit" = "You can pin up to six collectible gifts.";
-+"ayu_LocalProfileGiftPickerSaved" = "{gift} is now rendered locally.";
++"ayu_LocalProfileGiftPickerSaved" = "{gift} is now shown on your profile.";
 +"ayu_LocalProfileGiftPickerUseFeatured" = "Use as featured gift";
 +"ayu_LocalProfileGiftPickerAddPinned" = "Add to pinned gifts";
 +"ayu_LocalProfileGiftPickerTitle" = "Choose a collectible";
@@ -1364,7 +1364,7 @@ index 7f492089e..13edcd9e5 100644
 +"ayu_LocalProfileGiftPickerCurrent" = "Current pinned gifts";
 +"ayu_LocalProfileGiftPickerRemove" = "Remove {gift}";
 +"ayu_LocalProfileGiftPickerClearPinned" = "Clear pinned gifts";
-+"ayu_LocalProfileGiftPickerLocalOnly" = "These selections are displayed only in IntelGram. No gift ownership or Telegram profile data is changed.";
++"ayu_LocalProfileGiftPickerLocalOnly" = "These selections appear on your profile in IntelGram only. Your Telegram profile is not changed.";
 +"ayu_LocalProfileGiftPickerChooseFeatured" = "Choose featured collectible";
 +"ayu_LocalProfileGiftPickerClearFeatured" = "Clear featured collectible";
 +"ayu_LocalStarsHeader" = "Stars & Gifts";
@@ -6375,7 +6375,7 @@ index 000000000..d02375f9a
 +} // namespace Ayu
 diff --git a/Telegram/SourceFiles/ayu/ui/local_channel_ownership.cpp b/Telegram/SourceFiles/ayu/ui/local_channel_ownership.cpp
 new file mode 100644
-index 000000000..2836e6982
+index 000000000..8af87d49b
 --- /dev/null
 +++ b/Telegram/SourceFiles/ayu/ui/local_channel_ownership.cpp
 @@ -0,0 +1,1876 @@
@@ -7549,7 +7549,7 @@ index 000000000..2836e6982
 +			.additionalPrize = record.prize,
 +			.untilDate = TimeId(record.untilDate),
 +			.launchId = launchId,
-+			.winnersCount = record.quantity,
++			.winnersCount = int(winners.size()),
 +			.months = record.months,
 +			.credits = uint64(record.credits),
 +			.all = !record.onlyNewSubscribers,
@@ -7587,20 +7587,20 @@ index 000000000..2836e6982
 +		if (expired && !record.resultsPosted) {
 +			if (record.winners.empty()) {
 +				const auto mgInfo = channel->mgInfo.get();
-+				if (!mgInfo || mgInfo->lastParticipants.empty()) {
-+					if (mgInfo) {
-+						session->api().chatParticipants().requestLast(
-+							channel);
-+					}
++				if (mgInfo && mgInfo->lastParticipants.empty()) {
++					session->api().chatParticipants().requestLast(
++						channel);
 +					if (!exists) {
 +						AddLocalGiveawayMessage(history, record);
 +					}
 +					continue;
 +				}
 +				auto pool = std::vector<not_null<UserData*>>();
-+				for (const auto user : mgInfo->lastParticipants) {
-+					if (!user->isBot() && !user->isSelf()) {
-+						pool.push_back(user);
++				if (mgInfo) {
++					for (const auto user : mgInfo->lastParticipants) {
++						if (!user->isBot() && !user->isSelf()) {
++							pool.push_back(user);
++						}
 +					}
 +				}
 +				for (auto i = int(pool.size()) - 1; i > 0; --i) {
@@ -8325,10 +8325,10 @@ index 000000000..cd788052b
 +} // namespace Ayu
 diff --git a/Telegram/SourceFiles/ayu/ui/local_channel_workspace.cpp b/Telegram/SourceFiles/ayu/ui/local_channel_workspace.cpp
 new file mode 100644
-index 000000000..fffd86f82
+index 000000000..db89c0fd6
 --- /dev/null
 +++ b/Telegram/SourceFiles/ayu/ui/local_channel_workspace.cpp
-@@ -0,0 +1,777 @@
+@@ -0,0 +1,790 @@
 +#include "ayu/ui/local_channel_workspace.h"
 +
 +#include "apiwrap.h"
@@ -8408,14 +8408,16 @@ index 000000000..fffd86f82
 +	rpl::variable<QString> photoLabel;
 +};
 +
-+[[nodiscard]] QString CurrentChannelUsername() {
++[[nodiscard]] QString CurrentChannelUsername(
++		not_null<Main::Session*> session) {
 +	return NormalizeLocalProfileUsername(
-+		AyuSettings::localProfile().localProfileChannel());
++		AyuSettings::localProfile(session).localProfileChannel());
 +}
 +
-+[[nodiscard]] QJsonObject ReadWorkspaceRoot() {
++[[nodiscard]] QJsonObject ReadWorkspaceRoot(
++		not_null<Main::Session*> session) {
 +	const auto encoded = AyuSettings::localProfile(
-+		).localProfileChannelWorkspace().toUtf8();
++		session).localProfileChannelWorkspace().toUtf8();
 +	if (encoded.isEmpty()) {
 +		return {};
 +	}
@@ -8451,12 +8453,13 @@ index 000000000..fffd86f82
 +	};
 +}
 +
-+[[nodiscard]] LocalChannelState ReadChannelState() {
-+	const auto username = CurrentChannelUsername();
++[[nodiscard]] LocalChannelState ReadChannelState(
++		not_null<Main::Session*> session) {
++	const auto username = CurrentChannelUsername(session);
 +	if (username.isEmpty()) {
 +		return {};
 +	}
-+	const auto root = ReadWorkspaceRoot();
++	const auto root = ReadWorkspaceRoot(session);
 +	const auto object = root.value(u"channels"_q).toObject(
 +		).value(username).toObject();
 +	auto result = LocalChannelState{
@@ -8502,13 +8505,15 @@ index 000000000..fffd86f82
 +	};
 +}
 +
-+void SaveChannelState(LocalChannelState state) {
-+	const auto username = CurrentChannelUsername();
++void SaveChannelState(
++		not_null<Main::Session*> session,
++		LocalChannelState state) {
++	const auto username = CurrentChannelUsername(session);
 +	if (username.isEmpty()) {
 +		return;
 +	}
 +	state.updatedAt = QDateTime::currentSecsSinceEpoch();
-+	auto root = ReadWorkspaceRoot();
++	auto root = ReadWorkspaceRoot(session);
 +	auto channels = root.value(u"channels"_q).toObject();
 +	channels.insert(username, WriteChannelState(state));
 +	while (channels.size() > kMaxLocalChannels) {
@@ -8554,16 +8559,19 @@ index 000000000..fffd86f82
 +		encoded = QString::fromUtf8(
 +			QJsonDocument(root).toJson(QJsonDocument::Compact));
 +	}
-+	AyuSettings::localProfile().setLocalProfileChannelWorkspace(encoded);
++	AyuSettings::localProfile(session).setLocalProfileChannelWorkspace(encoded);
 +}
 +
 +[[nodiscard]] QString ChannelTitle(
++		not_null<Main::Session*> session,
 +		ChannelData *channel,
 +		const LocalChannelState &state) {
 +	if (!state.title.trimmed().isEmpty()) {
 +		return state.title.trimmed();
 +	}
-+	return channel ? channel->name() : CurrentChannelUsername();
++	return channel
++		? channel->name()
++		: CurrentChannelUsername(session);
 +}
 +
 +[[nodiscard]] QString AttachmentLabel(const QString &path) {
@@ -8634,7 +8642,8 @@ index 000000000..fffd86f82
 +void ResolveChannel(
 +		not_null<Window::SessionController*> controller,
 +		Fn<void(not_null<ChannelData*>)> done) {
-+	const auto username = CurrentChannelUsername();
++	const auto username = CurrentChannelUsername(
++		&controller->session());
 +	if (username.isEmpty()) {
 +		controller->showToast(
 +			tr::ayu_LocalChannelWorkspaceMissing(tr::now));
@@ -8680,7 +8689,7 @@ index 000000000..fffd86f82
 +		not_null<Window::SessionController*> controller,
 +		not_null<ChannelData*> channel,
 +		qint64 postId) {
-+	auto saved = ReadChannelState();
++	auto saved = ReadChannelState(&controller->session());
 +	const auto existing = postId ? FindPost(saved, postId) : nullptr;
 +	const auto initialText = existing ? existing->text : QString();
 +	const auto initialAttachment = existing
@@ -8728,7 +8737,7 @@ index 000000000..fffd86f82
 +					});
 +			});
 +		const auto save = [=] {
-+			auto state = ReadChannelState();
++			auto state = ReadChannelState(&controller->session());
 +			const auto text = field->getLastText().trimmed().left(
 +				kMaxLocalChannelPostLength);
 +			const auto attachment = composer->attachment.left(
@@ -8757,7 +8766,7 @@ index 000000000..fffd86f82
 +					state.posts.erase(state.posts.begin());
 +				}
 +			}
-+			SaveChannelState(std::move(state));
++			SaveChannelState(&controller->session(), std::move(state));
 +			box->closeBox();
 +			controller->showToast(
 +				tr::ayu_LocalChannelWorkspacePostSaved(tr::now));
@@ -8777,7 +8786,7 @@ index 000000000..fffd86f82
 +		not_null<Window::SessionController*> controller,
 +		not_null<ChannelData*> channel,
 +		qint64 postId) {
-+	auto state = ReadChannelState();
++	auto state = ReadChannelState(&controller->session());
 +	const auto found = FindPost(state, postId);
 +	if (!found) {
 +		ShowChannelBox(controller, channel);
@@ -8805,10 +8814,10 @@ index 000000000..fffd86f82
 +				? tr::ayu_LocalChannelWorkspaceUnpin()
 +				: tr::ayu_LocalChannelWorkspacePin(),
 +			[=] {
-+				auto changed = ReadChannelState();
++				auto changed = ReadChannelState(&controller->session());
 +				if (const auto current = FindPost(changed, postId)) {
 +					current->pinned = !current->pinned;
-+					SaveChannelState(std::move(changed));
++					SaveChannelState(&controller->session(), std::move(changed));
 +				}
 +				box->closeBox();
 +				ShowChannelBox(controller, channel);
@@ -8837,7 +8846,7 @@ index 000000000..fffd86f82
 +				controller->show(Ui::MakeConfirmBox({
 +					.text = tr::ayu_LocalChannelWorkspaceDeleteConfirm(),
 +					.confirmed = [=](Fn<void()> close) {
-+						auto changed = ReadChannelState();
++						auto changed = ReadChannelState(&controller->session());
 +						changed.posts.erase(
 +							std::remove_if(
 +								changed.posts.begin(),
@@ -8846,7 +8855,7 @@ index 000000000..fffd86f82
 +									return entry.id == postId;
 +								}),
 +							changed.posts.end());
-+						SaveChannelState(std::move(changed));
++						SaveChannelState(&controller->session(), std::move(changed));
 +						close();
 +						ShowChannelBox(controller, channel);
 +					},
@@ -8867,7 +8876,7 @@ index 000000000..fffd86f82
 +void ShowChannelSettings(
 +		not_null<Window::SessionController*> controller,
 +		not_null<ChannelData*> channel) {
-+	const auto saved = ReadChannelState();
++	const auto saved = ReadChannelState(&controller->session());
 +	controller->show(Box([=](not_null<Ui::GenericBox*> box) {
 +		box->setTitle(tr::ayu_LocalChannelWorkspaceSettingsTitle());
 +		const auto title = box->addRow(
@@ -8934,14 +8943,14 @@ index 000000000..fffd86f82
 +		box->addButton(
 +			tr::ayu_LocalChannelWorkspaceSettingsSave(),
 +			[=] {
-+				auto state = ReadChannelState();
++				auto state = ReadChannelState(&controller->session());
 +				state.title = title->getLastText().trimmed().left(
 +					kMaxLocalChannelTitleLength);
 +				state.about = about->getLastText().trimmed().left(
 +					kMaxLocalChannelAboutLength);
 +				state.photo = settings->photo.left(
 +					kMaxLocalChannelPathLength);
-+				SaveChannelState(std::move(state));
++				SaveChannelState(&controller->session(), std::move(state));
 +				box->closeBox();
 +				controller->showToast(
 +					tr::ayu_LocalChannelWorkspaceSettingsSaved(tr::now));
@@ -8950,11 +8959,11 @@ index 000000000..fffd86f82
 +		box->addButton(
 +			tr::ayu_LocalChannelWorkspaceSettingsReset(),
 +			[=] {
-+				auto state = ReadChannelState();
++				auto state = ReadChannelState(&controller->session());
 +				state.title = QString();
 +				state.about = QString();
 +				state.photo = QString();
-+				SaveChannelState(std::move(state));
++				SaveChannelState(&controller->session(), std::move(state));
 +				box->closeBox();
 +				ShowChannelBox(controller, channel);
 +			});
@@ -8966,9 +8975,9 @@ index 000000000..fffd86f82
 +					controller->show(Ui::MakeConfirmBox({
 +						.text = tr::ayu_LocalChannelWorkspacePostsClearConfirm(),
 +						.confirmed = [=](Fn<void()> close) {
-+							auto state = ReadChannelState();
++							auto state = ReadChannelState(&controller->session());
 +							state.posts.clear();
-+							SaveChannelState(std::move(state));
++							SaveChannelState(&controller->session(), std::move(state));
 +							close();
 +							ShowChannelBox(controller, channel);
 +						},
@@ -8990,11 +8999,11 @@ index 000000000..fffd86f82
 +void ShowChannelBox(
 +		not_null<Window::SessionController*> controller,
 +		not_null<ChannelData*> channel) {
-+	const auto state = ReadChannelState();
++	const auto state = ReadChannelState(&controller->session());
 +	controller->show(Box([=](not_null<Ui::GenericBox*> box) {
 +		box->setWidth(st::boxWideWidth);
 +		box->setNoContentMargin(true);
-+		box->setTitle(rpl::single(ChannelTitle(channel, state)));
++		box->setTitle(rpl::single(ChannelTitle(&channel->session(), channel, state)));
 +		const auto content = box->verticalLayout();
 +		Ui::AddSubsectionTitle(
 +			content,
@@ -9095,7 +9104,11 @@ index 000000000..fffd86f82
 +} // namespace
 +
 +QString LocalChannelDisplayTitle(ChannelData *channel) {
-+	return ChannelTitle(channel, ReadChannelState());
++	if (!channel) {
++		return {};
++	}
++	const auto session = &channel->session();
++	return ChannelTitle(session, channel, ReadChannelState(session));
 +}
 +
 +void ShowLocalChannelWorkspace(
@@ -12636,10 +12649,10 @@ index 000000000..57e78a5ff
 +
 +} // namespace Settings
 diff --git a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp
-index c9d247a20..8a0712a22 100644
+index c9d247a20..35f913860 100644
 --- a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp
 +++ b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp
-@@ -6,15 +6,2189 @@
+@@ -6,15 +6,2186 @@
  // Copyright @Radolyn, 2026
  #include "ayu/ui/utils/ayu_profile_values.h"
  
@@ -14190,23 +14203,20 @@ index c9d247a20..8a0712a22 100644
 +}
 +
 +LocalStarsProceeds ComputeLocalStarsProceeds(
-+		not_null<Main::Session*> session,
-+		int64 withdrawn,
-+		int64 now) {
++		not_null<Main::Session*> session) {
 +	auto result = LocalStarsProceeds();
-+	const auto earnings = ParseLocalStarsEarnings(
-+		AyuSettings::localStars(session).localStarsEarnings());
-+	for (const auto &earning : earnings) {
-+		result.lifetime += earning.amount;
-+		const auto matureAt = earning.date + kLocalStarsProceedsMaturitySecs;
-+		if (matureAt <= now) {
-+			result.available += earning.amount;
-+		} else if (!result.nextMaturity || matureAt < result.nextMaturity) {
-+			result.nextMaturity = matureAt;
++	const auto &settings = AyuSettings::localStars(session);
++	const auto activity = ParseLocalStarsActivity(
++		settings.localStarsActivity());
++	for (const auto &entry : activity) {
++		if (entry.kind == LocalStarsActivityKind::TopUp
++			|| entry.kind == LocalStarsActivityKind::Earned
++			|| entry.kind == LocalStarsActivityKind::Converted) {
++			result.lifetime += entry.amount;
 +		}
 +	}
-+	result.total = std::max(result.lifetime - withdrawn, int64(0));
-+	result.available = std::max(result.available - withdrawn, int64(0));
++	result.total = settings.localStarsBalance();
++	result.available = result.total;
 +	return result;
 +}
 +
@@ -14830,7 +14840,7 @@ index c9d247a20..8a0712a22 100644
  
  	const auto &settings = AyuSettings::getInstance();
  	if (settings.showPeerId() == PeerIdDisplay::BotApi) {
-@@ -33,8 +2207,13 @@ QString IDString(MsgId topicRootId) {
+@@ -33,8 +2204,13 @@ QString IDString(MsgId topicRootId) {
  }
  
  rpl::producer<TextWithEntities> IDValue(not_null<PeerData*> peer) {
@@ -14847,10 +14857,10 @@ index c9d247a20..8a0712a22 100644
  			? TextWithEntities()
  			: tr::marked(IDString(peer));
 diff --git a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.h b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.h
-index 950f22d7e..f6dfd8b9e 100644
+index 950f22d7e..d9b95a131 100644
 --- a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.h
 +++ b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.h
-@@ -6,8 +6,372 @@
+@@ -6,8 +6,369 @@
  // Copyright @Radolyn, 2026
  #pragma once
  
@@ -14902,7 +14912,6 @@ index 950f22d7e..f6dfd8b9e 100644
 +constexpr auto kMaxLocalGiftAttributeLength = 128;
 +constexpr auto kMaxLocalStarsEarningsCount = 1000;
 +constexpr auto kMaxLocalStarsEarningsLength = 65536;
-+constexpr auto kLocalStarsProceedsMaturitySecs = 21 * 86400;
 +constexpr auto kMaxLocalPaidReactionsCount = 1000;
 +constexpr auto kMaxLocalPaidReactionsLength = 65536;
 +constexpr auto kMaxLocalBoostsLength = 4096;
@@ -14940,9 +14949,7 @@ index 950f22d7e..f6dfd8b9e 100644
 +	not_null<Main::Session*> session,
 +	LocalStarsEarning earning);
 +[[nodiscard]] LocalStarsProceeds ComputeLocalStarsProceeds(
-+	not_null<Main::Session*> session,
-+	int64 withdrawn,
-+	int64 now);
++	not_null<Main::Session*> session);
 +enum class LocalStarsActivityKind {
 +	TopUp = 0,
 +	GiftSent = 1,
@@ -16303,7 +16310,7 @@ index 46252a51f..7844bd39b 100644
  		MTP_long(data->formId),
  		data->inputInvoice
 diff --git a/Telegram/SourceFiles/boxes/star_gift_box.cpp b/Telegram/SourceFiles/boxes/star_gift_box.cpp
-index d2931ec42..e06f6c662 100644
+index d2931ec42..c2555dbd1 100644
 --- a/Telegram/SourceFiles/boxes/star_gift_box.cpp
 +++ b/Telegram/SourceFiles/boxes/star_gift_box.cpp
 @@ -14,6 +14,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -16705,11 +16712,11 @@ index d2931ec42..e06f6c662 100644
 +					: uint64(args.stargift.id) * 1000000007ULL
 +						+ uint64(args.localDate),
 +				.initialGiftId = args.stargift.id,
-+				.slug = args.localUid
-+					? u"local-%1"_q.arg(args.localUid)
-+					: u"local-%1-%2"_q
-+						.arg(args.stargift.id)
-+						.arg(args.localDate),
++				.slug = [&] {
++					auto base = args.stargift.resellTitle;
++					base.remove(u' ');
++					return base + u"-%1"_q.arg(number);
++				}(),
 +				.title = args.stargift.resellTitle,
 +				.ownerId = ownerId,
 +				.releasedBy = session->user(),
@@ -16809,6 +16816,289 @@ index f8b1db4de..7962212f1 100644
  };
  void ShowStarGiftUpgradeBox(StarGiftUpgradeArgs &&args);
  
+diff --git a/Telegram/SourceFiles/boxes/star_gift_resale_box.cpp b/Telegram/SourceFiles/boxes/star_gift_resale_box.cpp
+index 23ef4000c..7cdf57957 100644
+--- a/Telegram/SourceFiles/boxes/star_gift_resale_box.cpp
++++ b/Telegram/SourceFiles/boxes/star_gift_resale_box.cpp
+@@ -703,14 +703,18 @@ void AddResaleGiftsList(
+ 		customHandler = crl::guard(container, [=](Descriptor descriptor) {
+ 			Expects(v::is<StarGift>(descriptor));
+ 
+-			const auto unique = v::get<StarGift>(descriptor).info.unique;
++			const auto &descriptorGift = v::get<StarGift>(descriptor);
++			const auto unique = descriptorGift.info.unique;
++			const auto stickerId = uint64(
++				descriptorGift.info.document->id);
+ 			const auto done = crl::guard(container, [=](bool ok) {
+ 				if (ok) {
+ 					bought(unique);
+ 				}
+ 			});
+ 			const auto to = peer->session().user();
+-			ShowBuyResaleGiftBox(window->uiShow(), unique, false, to, done);
++			ShowBuyResaleGiftBox(
++				window->uiShow(), unique, false, to, done, stickerId);
+ 		});
+ 	}
+ 
+diff --git a/Telegram/SourceFiles/boxes/transfer_gift_box.cpp b/Telegram/SourceFiles/boxes/transfer_gift_box.cpp
+index 875009640..836b46f81 100644
+--- a/Telegram/SourceFiles/boxes/transfer_gift_box.cpp
++++ b/Telegram/SourceFiles/boxes/transfer_gift_box.cpp
+@@ -11,6 +11,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "api/api_cloud_password.h"
+ #include "api/api_credits.h"
+ #include "api/api_text_entities.h"
++#include "ayu/ayu_settings.h"
++#include "ayu/ui/utils/ayu_profile_values.h"
+ #include "base/unixtime.h"
+ #include "boxes/filters/edit_filter_chats_list.h" // CreatePe...tionSubtitle.
+ #include "boxes/peers/replace_boost_box.h"
+@@ -35,6 +37,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "main/main_session.h"
+ #include "payments/payments_checkout_process.h"
+ #include "settings/settings_common.h"
++#include "settings/settings_credits_graphics.h"
+ #include "ui/boxes/confirm_box.h"
+ #include "ui/controls/sub_tabs.h"
+ #include "ui/controls/ton_common.h"
+@@ -537,50 +540,101 @@ struct ResaleGiftPurchase {
+ 	TextWithEntities message;
+ 	bool hideName = false;
+ 	CreditsType currency = CreditsType::Stars;
++	uint64 stickerId = 0;
+ };
+ 
+ struct ResaleGiftAttemptState {
+ 	bool inFlight = false;
+ };
+ 
+-[[nodiscard]] MTPInputInvoice InputInvoiceForResale(
+-		const ResaleGiftPurchase &purchase) {
+-	using Flag = MTPDinputInvoiceStarGiftResale::Flag;
+-	const auto flags = ((purchase.currency == CreditsType::Ton)
+-		? Flag::f_ton
+-		: Flag())
+-		| (!purchase.hideName ? Flag::f_show_name : Flag())
+-		| (!purchase.message.empty() ? Flag::f_message : Flag());
+-	return MTP_inputInvoiceStarGiftResale(
+-		MTP_flags(flags),
+-		MTP_string(purchase.slug),
+-		purchase.recipient->input(),
+-		MTP_textWithEntities(
+-			MTP_string(purchase.message.text),
+-			Api::EntitiesToMTP(
+-				&purchase.recipient->session(),
+-				purchase.message.entities,
+-				Api::ConvertOption::SkipLocal)));
+-}
+-
+ void BuyResaleGift(
+ 		std::shared_ptr<ChatHelpers::Show> show,
+ 		ResaleGiftPurchase purchase,
+ 		Fn<void(Payments::CheckoutResult)> done) {
+-	const auto invoice = InputInvoiceForResale(purchase);
+-	const auto completed = std::make_shared<bool>(false);
+-	auto paymentDone = [=](
+-			Payments::CheckoutResult result,
+-			const MTPUpdates *updates) {
+-		if (*completed) {
+-			return;
++	const auto session = &purchase.recipient->session();
++	const auto price = std::max(purchase.gift->starsForResale, 0);
++	if (Ayu::ParseLocalGifts(
++		AyuSettings::localStars(session).localGifts()
++	).size() >= Ayu::kMaxLocalGiftsCount) {
++		show->show(Ui::MakeInformBox(tr::ayu_LocalGiftsFull(tr::now)));
++		if (const auto onstack = done) {
++			onstack(Payments::CheckoutResult::Cancelled);
+ 		}
+-		*completed = true;
+-		if (result == Payments::CheckoutResult::Paid) {
+-			purchase.gift->starsForResale = 0;
+-		}
+-		done(result);
+-		if (result == Payments::CheckoutResult::Paid) {
++		return;
++	}
++	Settings::MaybeRequestLocalBalanceIncrease(
++		show,
++		uint64(price),
++		Settings::SmallBalanceStarGift{ purchase.recipient->id },
++		[show, done, purchase = std::move(purchase)](
++				Settings::SmallBalanceResult result) mutable {
++			if (result == Settings::SmallBalanceResult::Cancelled
++				|| result == Settings::SmallBalanceResult::Blocked) {
++				if (const auto onstack = done) {
++					onstack(Payments::CheckoutResult::Cancelled);
++				}
++				return;
++			}
++			const auto session = &purchase.recipient->session();
++			const auto settings = &AyuSettings::localStars(session);
++			const auto gift = purchase.gift;
++			const auto price = std::max(gift->starsForResale, 0);
++			settings->setLocalStarsBalance(
++				settings->localStarsBalance() - price);
++			Ayu::AppendLocalStarsActivity(session, {
++				.date = base::unixtime::now(),
++				.amount = price,
++				.kind = Ayu::LocalStarsActivityKind::GiftSent,
++				.note = gift->title,
++			});
++			auto record = Ayu::LocalGiftRecord{
++				.giftId = gift->initialGiftId,
++				.stickerId = purchase.stickerId,
++				.recipientId = purchase.recipient->isSelf()
++					? 0
++					: purchase.recipient->id.value,
++				.title = gift->title,
++				.stars = price,
++				.date = base::unixtime::now(),
++				.message = purchase.message.text,
++				.anonymous = purchase.hideName,
++				.upgraded = true,
++				.modelName = gift->model.name,
++				.modelRarity = gift->model.rarityValue,
++				.patternName = gift->pattern.name,
++				.patternRarity = gift->pattern.rarityValue,
++				.backdropName = gift->backdrop.name,
++				.backdropId = gift->backdrop.id,
++				.backdropCenter = uint32(
++					gift->backdrop.centerColor.rgba()),
++				.backdropEdge = uint32(
++					gift->backdrop.edgeColor.rgba()),
++				.backdropPattern = uint32(
++					gift->backdrop.patternColor.rgba()),
++				.backdropText = uint32(
++					gift->backdrop.textColor.rgba()),
++				.number = gift->number,
++			};
++			const auto recordGiftId = record.giftId;
++			const auto recordDate = record.date;
++			Ayu::AppendLocalGift(session, std::move(record));
++			Settings::InsertLocalGiftMessage(
++				session,
++				purchase.recipient,
++				recordGiftId,
++				recordDate,
++				Data::StarGift{
++					.id = recordGiftId,
++					.stars = price,
++					.starsConverted = Ayu::LocalGiftConvertValue(price),
++					.document = session->data().document(
++						DocumentId(purchase.stickerId)),
++					.resellTitle = gift->title,
++				});
++			gift->starsForResale = 0;
++			if (const auto onstack = done) {
++				onstack(Payments::CheckoutResult::Paid);
++			}
+ 			purchase.recipient->owner().notifyGiftUpdate({
+ 				.slug = purchase.slug,
+ 				.action = Data::GiftUpdate::Action::ResaleChange,
+@@ -588,67 +642,8 @@ void BuyResaleGift(
+ 			Ui::ShowResaleGiftBoughtToast(
+ 				show,
+ 				purchase.recipient,
+-				*purchase.gift);
+-		}
+-	};
+-
+-	Ui::RequestOurForm(show, invoice, [=](
+-			uint64 formId,
+-			CreditsAmount price,
+-			std::optional<Payments::CheckoutResult> failure) {
+-		if ((purchase.currency == CreditsType::Ton && price.stars())
+-			|| (purchase.currency == CreditsType::Stars && price.ton())) {
+-			paymentDone(Payments::CheckoutResult::Failed, nullptr);
+-			return;
+-		}
+-		const auto submit = [=] {
+-			if (price.stars()) {
+-				SubmitStarsForm(
+-					show,
+-					invoice,
+-					formId,
+-					price.whole(),
+-					paymentDone);
+-			} else {
+-				SubmitTonForm(show, invoice, formId, price, paymentDone);
+-			}
+-		};
+-		const auto was = (purchase.currency == CreditsType::Ton)
+-			? Data::UniqueGiftResaleTon(*purchase.gift)
+-			: Data::UniqueGiftResaleStars(*purchase.gift);
+-		if (failure) {
+-			paymentDone(*failure, nullptr);
+-		} else if (price != was) {
+-			const auto cost = price.ton()
+-				? Ui::Text::IconEmoji(&st::tonIconEmoji).append(
+-					Lang::FormatCreditsAmountDecimal(price))
+-				: Ui::Text::IconEmoji(&st::starIconEmoji).append(
+-					Lang::FormatCountDecimal(price.whole()));
+-			const auto cancelled = [=](Fn<void()> close) {
+-				close();
+-				paymentDone(Payments::CheckoutResult::Cancelled, nullptr);
+-			};
+-			show->show(Ui::MakeConfirmBox({
+-				.text = tr::lng_gift_buy_price_change_text(
+-					tr::now,
+-					lt_price,
+-					Ui::Text::Wrapped(cost, EntityType::Bold),
+-					tr::marked),
+-				.confirmed = [=](Fn<void()> close) {
+-					close();
+-					submit();
+-				},
+-				.cancelled = cancelled,
+-				.confirmText = tr::lng_gift_buy_resale_button(
+-					lt_cost,
+-					rpl::single(cost),
+-					tr::marked),
+-				.title = tr::lng_gift_buy_price_change_title(),
+-			}));
+-		} else {
+-			submit();
+-		}
+-	});
++				*gift);
++		});
+ }
+ 
+ base::weak_qptr<Ui::GenericBox> ShowBuyResaleGiftConfirm(
+@@ -1159,7 +1154,8 @@ void ShowBuyResaleGiftBox(
+ 		std::shared_ptr<Data::UniqueGift> gift,
+ 		bool forceTon,
+ 		not_null<PeerData*> to,
+-		Fn<void(bool ok)> closeParentBox) {
++		Fn<void(bool ok)> closeParentBox,
++		uint64 stickerId) {
+ 	const auto attempt = std::make_shared<ResaleGiftAttemptState>();
+ 	show->show(Box([=](not_null<Ui::GenericBox*> box) {
+ 		struct State {
+@@ -1287,6 +1283,7 @@ void ShowBuyResaleGiftBox(
+ 					.currency = initiallyTon
+ 						? CreditsType::Ton
+ 						: CreditsType::Stars,
++					.stickerId = stickerId,
+ 				},
+ 				state->attempt,
+ 				finish);
+diff --git a/Telegram/SourceFiles/boxes/transfer_gift_box.h b/Telegram/SourceFiles/boxes/transfer_gift_box.h
+index e1929260e..57f702e4d 100644
+--- a/Telegram/SourceFiles/boxes/transfer_gift_box.h
++++ b/Telegram/SourceFiles/boxes/transfer_gift_box.h
+@@ -52,7 +52,8 @@ void ShowBuyResaleGiftBox(
+ 	std::shared_ptr<Data::UniqueGift> gift,
+ 	bool forceTon,
+ 	not_null<PeerData*> to,
+-	Fn<void(bool ok)> closeParentBox);
++	Fn<void(bool ok)> closeParentBox,
++	uint64 stickerId = 0);
+ 
+ bool ShowResaleGiftLater(
+ 	std::shared_ptr<ChatHelpers::Show> show,
 diff --git a/Telegram/SourceFiles/core/local_url_handlers.cpp b/Telegram/SourceFiles/core/local_url_handlers.cpp
 index abffd7134..1f359b24e 100644
 --- a/Telegram/SourceFiles/core/local_url_handlers.cpp
@@ -17906,6 +18196,97 @@ index 76a1df56d..cbfe81cbd 100644
  	rpl::event_stream<BusinessShortcutId> _updates;
  
  	Shortcuts _shortcuts;
+diff --git a/Telegram/SourceFiles/data/components/recent_shared_media_gifts.cpp b/Telegram/SourceFiles/data/components/recent_shared_media_gifts.cpp
+index 2cafa5dac..1483df26a 100644
+--- a/Telegram/SourceFiles/data/components/recent_shared_media_gifts.cpp
++++ b/Telegram/SourceFiles/data/components/recent_shared_media_gifts.cpp
+@@ -16,6 +16,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "data/data_peer.h"
+ #include "data/data_session.h"
+ #include "data/data_user.h"
++#include "info/peer_gifts/info_peer_gifts_common.h"
+ #include "lang/lang_keys.h"
+ #include "main/main_app_config.h"
+ #include "main/main_session.h"
+@@ -58,19 +59,45 @@ void RecentSharedMediaGifts::request(
+ 		not_null<PeerData*> peer,
+ 		Fn<void(std::vector<SavedStarGift>)> done,
+ 		bool onlyPinnedToTop) {
++	const auto deliver = [=, this](
++			const std::deque<SavedStarGift> &gifts) {
++		if (onlyPinnedToTop) {
++			done(filterGifts(gifts, true));
++			return;
++		}
++		Info::PeerGifts::LocalSavedGifts(_session, peer)
++			| rpl::take(1)
++			| rpl::on_next([=, this, gifts](
++					std::vector<SavedStarGift> local) {
++				auto combined = std::deque<SavedStarGift>(
++					std::make_move_iterator(local.begin()),
++					std::make_move_iterator(local.end()));
++				combined.insert(
++					end(combined),
++					begin(gifts),
++					end(gifts));
++				std::stable_partition(
++					combined.begin(),
++					combined.end(),
++					[](const SavedStarGift &gift) {
++						return gift.pinned;
++					});
++				done(filterGifts(combined, false));
++			}, _lifetime);
++	};
+ 	const auto it = _recent.find(peer->id);
+ 	if (it != _recent.end()) {
+ 		auto &entry = it->second;
+ 		if (entry.lastRequestTime
+ 			&& entry.lastRequestTime + kReloadThreshold > crl::now()) {
+-			done(filterGifts(entry.gifts, onlyPinnedToTop));
++			deliver(entry.gifts);
+ 			return;
+ 		}
+ 		if (entry.requestId) {
+ 			entry.pendingCallbacks.push_back([=] {
+ 				const auto it = _recent.find(peer->id);
+ 				if (it != _recent.end()) {
+-					done(filterGifts(it->second.gifts, onlyPinnedToTop));
++					deliver(it->second.gifts);
+ 				}
+ 			});
+ 			return;
+@@ -100,7 +127,7 @@ void RecentSharedMediaGifts::request(
+ 			}
+ 		}
+ 
+-		done(filterGifts(entry.gifts, onlyPinnedToTop));
++		deliver(entry.gifts);
+ 		for (const auto &callback : entry.pendingCallbacks) {
+ 			callback();
+ 		}
+diff --git a/Telegram/SourceFiles/data/components/recent_shared_media_gifts.h b/Telegram/SourceFiles/data/components/recent_shared_media_gifts.h
+index 33da57140..caf6f96e3 100644
+--- a/Telegram/SourceFiles/data/components/recent_shared_media_gifts.h
++++ b/Telegram/SourceFiles/data/components/recent_shared_media_gifts.h
+@@ -9,6 +9,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ 
+ #include "data/data_star_gift.h"
+ 
++#include <rpl/lifetime.h>
++
+ namespace ChatHelpers {
+ class Show;
+ } // namespace ChatHelpers
+@@ -68,6 +70,8 @@ private:
+ 
+ 	base::flat_map<PeerId, Entry> _recent;
+ 
++	rpl::lifetime _lifetime;
++
+ };
+ 
+ } // namespace Data
 diff --git a/Telegram/SourceFiles/data/data_auto_download.cpp b/Telegram/SourceFiles/data/data_auto_download.cpp
 index ffb371158..1fe8b72b0 100644
 --- a/Telegram/SourceFiles/data/data_auto_download.cpp
@@ -18030,7 +18411,7 @@ index 89b57e07a..22f89f281 100644
  	bool fromGiftSlug : 1 = false;
  	bool soldOutInfo : 1 = false;
 diff --git a/Telegram/SourceFiles/data/data_message_reactions.cpp b/Telegram/SourceFiles/data/data_message_reactions.cpp
-index 922cfcc4b..3fb8eda2c 100644
+index 922cfcc4b..f86572d77 100644
 --- a/Telegram/SourceFiles/data/data_message_reactions.cpp
 +++ b/Telegram/SourceFiles/data/data_message_reactions.cpp
 @@ -24,6 +24,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -18053,7 +18434,25 @@ index 922cfcc4b..3fb8eda2c 100644
  
  namespace Data {
  namespace {
-@@ -185,6 +189,20 @@ constexpr auto kPaidAccumulatePeriod = 5 * crl::time(1000) + 500;
+@@ -167,24 +171,25 @@ constexpr auto kPaidAccumulatePeriod = 5 * crl::time(1000) + 500;
+ 	return privacySet ? shownPeer : std::optional<PeerId>();
+ }
+ 
+-[[nodiscard]] MTPPaidReactionPrivacy PaidReactionShownPeerToTL(
+-		not_null<Main::Session*> session,
+-		std::optional<PeerId> shownPeer) {
+-	return !shownPeer
+-		? MTPPaidReactionPrivacy()
+-		: !*shownPeer
+-		? MTP_paidReactionPrivacyAnonymous()
+-		: (*shownPeer == session->userPeerId())
+-		? MTP_paidReactionPrivacyDefault()
+-		: MTP_paidReactionPrivacyPeer(
+-			session->data().peer(*shownPeer)->input());
+-}
+-
+ } // namespace
+ 
  PossibleItemReactionsRef LookupPossibleReactions(
  		not_null<HistoryItem*> item,
  		bool paidInFront) {
@@ -18074,7 +18473,7 @@ index 922cfcc4b..3fb8eda2c 100644
  	if (!item->canReact()) {
  		return {};
  	}
-@@ -1501,6 +1519,10 @@ std::optional<Reaction> Reactions::parse(const MTPAvailableEffect &entry) {
+@@ -1501,6 +1506,10 @@ std::optional<Reaction> Reactions::parse(const MTPAvailableEffect &entry) {
  }
  
  void Reactions::send(not_null<HistoryItem*> item, bool addToRecent) {
@@ -18085,7 +18484,7 @@ index 922cfcc4b..3fb8eda2c 100644
  	const auto id = item->fullId();
  	auto &api = _owner->session().api();
  	auto i = _sentRequests.find(id);
-@@ -1537,6 +1559,10 @@ void Reactions::send(not_null<HistoryItem*> item, bool addToRecent) {
+@@ -1537,6 +1546,10 @@ void Reactions::send(not_null<HistoryItem*> item, bool addToRecent) {
  }
  
  void Reactions::poll(not_null<HistoryItem*> item, crl::time now) {
@@ -18096,7 +18495,7 @@ index 922cfcc4b..3fb8eda2c 100644
  	// Group them by one second.
  	const auto last = item->lastReactionsRefreshTime();
  	const auto grouped = ((last + 999) / 1000) * 1000;
-@@ -1828,6 +1854,11 @@ void Reactions::sendPaid() {
+@@ -1828,6 +1841,11 @@ void Reactions::sendPaid() {
  }
  
  bool Reactions::sendPaid(not_null<HistoryItem*> item) {
@@ -18108,7 +18507,45 @@ index 922cfcc4b..3fb8eda2c 100644
  	const auto send = item->startPaidReactionSending();
  	if (!send.valid) {
  		return false;
-@@ -1875,44 +1906,35 @@ void Reactions::sendPaidRequest(
+@@ -1837,82 +1855,41 @@ bool Reactions::sendPaid(not_null<HistoryItem*> item) {
+ 	return true;
+ }
+ 
+-void Reactions::sendPaidPrivacyRequest(
+-		not_null<HistoryItem*> item,
+-		PaidReactionSend send) {
+-	Expects(!_sendingPaid.contains(item));
+-	Expects(send.shownPeer.has_value());
+-	Expects(!send.count);
+-
+-	const auto id = item->fullId();
+-	auto &api = _owner->session().api();
+-	const auto requestId = api.request(
+-		MTPmessages_TogglePaidReactionPrivacy(
+-			item->history()->peer->input(),
+-			MTP_int(id.msg),
+-			PaidReactionShownPeerToTL(&_owner->session(), send.shownPeer))
+-	).done([=] {
+-		if (const auto item = _owner->message(id)) {
+-			if (_sendingPaid.remove(item)) {
+-				sendPaidFinish(item, send, true);
+-			}
+-		}
+-		checkQuitPreventFinished();
+-	}).fail([=](const MTP::Error &error) {
+-		if (const auto item = _owner->message(id)) {
+-			if (_sendingPaid.remove(item)) {
+-				sendPaidFinish(item, send, false);
+-			}
+-		}
+-		checkQuitPreventFinished();
+-	}).send();
+-	_sendingPaid[item] = requestId;
+-}
+-
+ void Reactions::sendPaidRequest(
+ 		not_null<HistoryItem*> item,
+ 		PaidReactionSend send) {
  	Expects(!_sendingPaid.contains(item));
  
  	if (!send.count) {
@@ -18177,7 +18614,7 @@ index 922cfcc4b..3fb8eda2c 100644
  }
  
  void Reactions::checkQuitPreventFinished() {
-@@ -2299,6 +2321,25 @@ bool MessageReactions::change(
+@@ -2299,6 +2276,25 @@ bool MessageReactions::change(
  			.my = IsMyTop(data, peer, paindTopNow, min),
  		});
  	}
@@ -18203,7 +18640,7 @@ index 922cfcc4b..3fb8eda2c 100644
  	if (paidTop.empty()) {
  		if (_paid && !_paid->top.empty()) {
  			changed = true;
-@@ -2386,9 +2427,6 @@ void MessageReactions::scheduleSendPaid(
+@@ -2386,9 +2382,6 @@ void MessageReactions::scheduleSendPaid(
  		_paid->scheduledShownPeer = *shownPeer;
  		_paid->scheduledPrivacySet = true;
  	}
@@ -18213,7 +18650,7 @@ index 922cfcc4b..3fb8eda2c 100644
  	_item->history()->owner().reactions().schedulePaid(_item);
  }
  
-@@ -2399,10 +2437,6 @@ int MessageReactions::scheduledPaid() const {
+@@ -2399,10 +2392,6 @@ int MessageReactions::scheduledPaid() const {
  void MessageReactions::cancelScheduledPaid() {
  	if (_paid) {
  		if (_paid->scheduledFlag) {
@@ -18224,7 +18661,7 @@ index 922cfcc4b..3fb8eda2c 100644
  			_paid->scheduled = 0;
  			_paid->scheduledFlag = 0;
  			_paid->scheduledShownPeer = 0;
-@@ -2449,6 +2483,24 @@ void MessageReactions::finishPaidSending(
+@@ -2449,6 +2438,24 @@ void MessageReactions::finishPaidSending(
  	_paid->sendingFlag = 0;
  	_paid->sendingShownPeer = 0;
  	_paid->sendingPrivacySet = 0;
@@ -18249,7 +18686,7 @@ index 922cfcc4b..3fb8eda2c 100644
  	if (!_paid->scheduledFlag && _paid->top.empty()) {
  		_paid = nullptr;
  	} else if (!send.count) {
-@@ -2461,14 +2513,6 @@ void MessageReactions::finishPaidSending(
+@@ -2461,14 +2468,6 @@ void MessageReactions::finishPaidSending(
  				: nullptr;
  		}
  	}
@@ -18264,7 +18701,7 @@ index 922cfcc4b..3fb8eda2c 100644
  }
  
  bool MessageReactions::localPaidData() const {
-@@ -2479,6 +2523,19 @@ int MessageReactions::localPaidCount() const {
+@@ -2479,6 +2478,19 @@ int MessageReactions::localPaidCount() const {
  	return _paid ? (_paid->scheduled + _paid->sending) : 0;
  }
  
@@ -18285,10 +18722,20 @@ index 922cfcc4b..3fb8eda2c 100644
  	const auto minePaidShownPeer = [&] {
  		for (const auto &entry : _paid->top) {
 diff --git a/Telegram/SourceFiles/data/data_message_reactions.h b/Telegram/SourceFiles/data/data_message_reactions.h
-index 93cef12b0..430b93448 100644
+index 93cef12b0..15b116cee 100644
 --- a/Telegram/SourceFiles/data/data_message_reactions.h
 +++ b/Telegram/SourceFiles/data/data_message_reactions.h
-@@ -436,6 +436,7 @@ public:
+@@ -273,9 +273,6 @@ private:
+ 	void sendPaidRequest(
+ 		not_null<HistoryItem*> item,
+ 		PaidReactionSend send);
+-	void sendPaidPrivacyRequest(
+-		not_null<HistoryItem*> item,
+-		PaidReactionSend send);
+ 	void sendPaidFinish(
+ 		not_null<HistoryItem*> item,
+ 		PaidReactionSend send,
+@@ -436,6 +433,7 @@ public:
  
  	[[nodiscard]] bool localPaidData() const;
  	[[nodiscard]] int localPaidCount() const;
@@ -20184,7 +20631,7 @@ index f24149e9c..26cad0c89 100644
  	}
  
 diff --git a/Telegram/SourceFiles/info/bot/earn/info_bot_earn_list.cpp b/Telegram/SourceFiles/info/bot/earn/info_bot_earn_list.cpp
-index 7e81adc13..9587e6cae 100644
+index 7e81adc13..d1a1e4bf7 100644
 --- a/Telegram/SourceFiles/info/bot/earn/info_bot_earn_list.cpp
 +++ b/Telegram/SourceFiles/info/bot/earn/info_bot_earn_list.cpp
 @@ -9,6 +9,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -20205,7 +20652,7 @@ index 7e81adc13..9587e6cae 100644
  #include "main/main_session.h"
  #include "settings/settings_credits_graphics.h"
  #include "statistics/chart_widget.h"
-@@ -62,6 +66,87 @@ void AddHeader(
+@@ -62,6 +66,83 @@ void AddHeader(
  	header->resizeToWidth(header->width());
  }
  
@@ -20271,11 +20718,7 @@ index 7e81adc13..9587e6cae 100644
 +
 +[[nodiscard]] Data::CreditsEarnStatistics LocalEarnStatistics(
 +		not_null<Main::Session*> session) {
-+	const auto now = base::unixtime::now();
-+	const auto proceeds = Ayu::ComputeLocalStarsProceeds(
-+		session,
-+		AyuSettings::localStars(session).localStarsWithdrawn(),
-+		now);
++	const auto proceeds = Ayu::ComputeLocalStarsProceeds(session);
 +	auto result = Data::CreditsEarnStatistics();
 +	result.currentBalance = CreditsAmount(proceeds.total);
 +	result.availableBalance = CreditsAmount(proceeds.available);
@@ -20293,7 +20736,7 @@ index 7e81adc13..9587e6cae 100644
  } // namespace
  
  InnerWidget::InnerWidget(QWidget *parent, not_null<Controller*> controller)
-@@ -93,6 +178,12 @@ void InnerWidget::load() {
+@@ -93,6 +174,12 @@ void InnerWidget::load() {
  
  	_showFinished.events(
  	) | rpl::take(1) | rpl::on_next([=, this, peer = peer()] {
@@ -20306,7 +20749,7 @@ index 7e81adc13..9587e6cae 100644
  		request([=](Data::CreditsEarnStatistics state) {
  			_state = state;
  			_loaded.fire(true);
-@@ -129,6 +220,13 @@ void InnerWidget::fill() {
+@@ -129,6 +216,13 @@ void InnerWidget::fill() {
  			return _state.availableBalance;
  		})
  	);
@@ -20320,7 +20763,7 @@ index 7e81adc13..9587e6cae 100644
  	auto overallBalanceValue = rpl::single(
  		data.overallRevenue
  	) | rpl::then(
-@@ -217,7 +315,7 @@ void InnerWidget::fill() {
+@@ -217,7 +311,7 @@ void InnerWidget::fill() {
  		Ui::AddSkip(container);
  		Ui::AddSkip(container);
  		addOverview(
@@ -20329,7 +20772,7 @@ index 7e81adc13..9587e6cae 100644
  			tr::lng_bot_earn_reward);
  		Ui::AddSkip(container);
  		Ui::AddSkip(container);
-@@ -239,6 +337,10 @@ void InnerWidget::fill() {
+@@ -239,6 +333,10 @@ void InnerWidget::fill() {
  				return _state.nextWithdrawalAt;
  			})
  		);
@@ -20340,7 +20783,7 @@ index 7e81adc13..9587e6cae 100644
  		::Settings::AddWithdrawalWidget(
  			container,
  			_controller->parentController(),
-@@ -257,7 +359,8 @@ void InnerWidget::fill() {
+@@ -257,7 +355,8 @@ void InnerWidget::fill() {
  				availableBalanceValue
  			) | rpl::map([=](CreditsAmount v) {
  				return v ? ToUsd(v, multiplier, kMinorLength) : QString();
@@ -20593,10 +21036,147 @@ index 45206c745..d41831365 100644
  	const auto hasGifts = (status.firstSliceGifts.multipliedTotal > 0);
  	if (hasBoosts || hasGifts) {
 diff --git a/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.cpp b/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.cpp
-index a038859a4..0f4888238 100644
+index a038859a4..1ab61c8eb 100644
 --- a/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.cpp
 +++ b/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.cpp
-@@ -1470,7 +1470,7 @@ QImage ValidateRotatedBadge(
+@@ -43,8 +43,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "styles/style_overview.h"
+ 
+ // AyuGram includes
++#include "ayu/ayu_settings.h"
+ #include "ayu/ayu_ui_settings.h"
+ #include "ayu/ui/ayu_userpic.h"
++#include "ayu/ui/utils/ayu_profile_values.h"
+ 
+ 
+ namespace Info::PeerGifts {
+@@ -163,6 +165,125 @@ rpl::producer<std::vector<GiftTypeStars>> GiftsStars(
+ 	};
+ }
+ 
++namespace {
++
++[[nodiscard]] QString LocalUniqueSlug(
++		const Ayu::LocalGiftRecord &record,
++		const QString &title) {
++	auto base = title;
++	base.remove(u' ');
++	return base + u"-%1"_q.arg(record.number
++		? record.number
++		: int64(record.uid));
++}
++
++} // namespace
++
++rpl::producer<std::vector<Data::SavedStarGift>> LocalSavedGifts(
++		not_null<Main::Session*> session,
++		not_null<PeerData*> peer) {
++	const auto records = Ayu::ParseLocalGifts(
++		AyuSettings::localStars(session).localGifts());
++	auto selected = std::vector<Ayu::LocalGiftRecord>();
++	for (auto i = records.rbegin(); i != records.rend(); ++i) {
++		if (i->recipientId
++			? (i->recipientId != peer->id.value)
++			: !peer->isSelf()) {
++			continue;
++		}
++		selected.push_back(*i);
++	}
++	if (selected.empty()) {
++		return rpl::single(std::vector<Data::SavedStarGift>());
++	}
++	return GiftsStars(session, peer) | rpl::take(1) | rpl::map(
++		[=, selected = std::move(selected)](
++				std::vector<GiftTypeStars> catalog) {
++			auto result = std::vector<Data::SavedStarGift>();
++			for (const auto &record : selected) {
++				const auto found = ranges::find_if(
++					catalog,
++					[&](const GiftTypeStars &gift) {
++						return !gift.resale
++							&& gift.info.id == record.giftId;
++					});
++				auto info = (found != end(catalog))
++					? std::optional<Data::StarGift>(found->info)
++					: (record.stickerId
++						? std::optional<Data::StarGift>(Data::StarGift{
++							.id = record.giftId,
++							.stars = record.stars,
++							.document = session->data().document(
++								record.stickerId),
++							.resellTitle = record.title,
++						})
++						: std::nullopt);
++				if (!info) {
++					continue;
++				}
++				if (record.upgraded) {
++					info->upgradable = false;
++					auto model = Data::UniqueGiftModel{
++						.document = info->document,
++					};
++					model.name = record.modelName;
++					model.rarityValue = record.modelRarity;
++					auto pattern = Data::UniqueGiftPattern{
++						.document = info->document,
++					};
++					pattern.name = record.patternName;
++					pattern.rarityValue = record.patternRarity;
++					auto backdrop = Data::UniqueGiftBackdrop{
++						.id = record.backdropId,
++					};
++					backdrop.name = record.backdropName;
++					backdrop.centerColor = QColor::fromRgba(
++						record.backdropCenter);
++					backdrop.edgeColor = QColor::fromRgba(
++						record.backdropEdge);
++					backdrop.patternColor = QColor::fromRgba(
++						record.backdropPattern);
++					backdrop.textColor = QColor::fromRgba(
++						record.backdropText);
++					info->unique = std::make_shared<Data::UniqueGift>(
++						Data::UniqueGift{
++							.id = record.uid
++								? record.uid
++								: uint64(record.giftId) * 1000000007ULL
++									+ uint64(record.date),
++							.initialGiftId = record.giftId,
++							.slug = LocalUniqueSlug(
++								record,
++								info->resellTitle),
++							.title = info->resellTitle,
++							.ownerId = peer->id,
++							.number = record.number,
++							.model = std::move(model),
++							.pattern = std::move(pattern),
++							.backdrop = std::move(backdrop),
++						});
++				}
++				const auto upgradable = info->upgradable;
++				result.push_back(Data::SavedStarGift{
++					.info = std::move(*info),
++					.localUid = record.uid,
++					.collectionIds = record.collections,
++					.message = TextWithEntities{ record.message },
++					.fromId = record.recipientId
++						? session->userPeerId()
++						: peer->id,
++					.date = TimeId(record.date),
++					.upgradable = upgradable,
++					.anonymous = record.anonymous,
++					.pinned = record.pinned,
++					.hidden = record.hidden,
++					.mine = !record.recipientId,
++				});
++			}
++			return result;
++		});
++}
++
+ GiftButton::GiftButton(
+ 	QWidget *parent,
+ 	not_null<GiftButtonDelegate*> delegate)
+@@ -1470,7 +1591,7 @@ QImage ValidateRotatedBadge(
  void SelectGiftToUnpin(
  		std::shared_ptr<ChatHelpers::Show> show,
  		const std::vector<Data::CreditsHistoryEntry> &pinned,
@@ -20605,7 +21185,7 @@ index a038859a4..0f4888238 100644
  	show->show(Box([=](not_null<Ui::GenericBox*> box) {
  		struct State {
  			explicit State(not_null<Main::Session*> session)
-@@ -1518,7 +1518,10 @@ void SelectGiftToUnpin(
+@@ -1518,7 +1639,10 @@ void SelectGiftToUnpin(
  				.info = {
  					.id = entry.stargiftId,
  					.unique = entry.uniqueGift,
@@ -20617,7 +21197,7 @@ index a038859a4..0f4888238 100644
  				},
  				.pinnedSelection = true,
  			}, GiftButton::Mode::Minimal);
-@@ -1577,7 +1580,7 @@ void SelectGiftToUnpin(
+@@ -1577,7 +1701,7 @@ void SelectGiftToUnpin(
  			Assert(index < int(pinned.size()));
  			const auto &entry = pinned[index];
  			const auto weak = base::make_weak(box);
@@ -20627,10 +21207,21 @@ index a038859a4..0f4888238 100644
  				strong->closeBox();
  			}
 diff --git a/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.h b/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.h
-index 0b31fd321..0517eae6b 100644
+index 0b31fd321..6c2fdef2a 100644
 --- a/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.h
 +++ b/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.h
-@@ -339,7 +339,7 @@ private:
+@@ -97,6 +97,10 @@ struct GiftTypeStars {
+ 	not_null<Main::Session*> session,
+ 	not_null<PeerData*> peer);
+ 
++[[nodiscard]] rpl::producer<std::vector<Data::SavedStarGift>> LocalSavedGifts(
++	not_null<Main::Session*> session,
++	not_null<PeerData*> peer);
++
+ struct GiftDescriptor : std::variant<GiftTypePremium, GiftTypeStars> {
+ 	using variant::variant;
+ 
+@@ -339,7 +343,7 @@ private:
  void SelectGiftToUnpin(
  	std::shared_ptr<ChatHelpers::Show> show,
  	const std::vector<Data::CreditsHistoryEntry> &pinned,
@@ -20640,7 +21231,7 @@ index 0b31fd321..0517eae6b 100644
  [[nodiscard]] QColor BurnedBadgeBg();
  
 diff --git a/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_widget.cpp b/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_widget.cpp
-index fa2a473e2..316f2ec5e 100644
+index fa2a473e2..81e8301ce 100644
 --- a/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_widget.cpp
 +++ b/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_widget.cpp
 @@ -11,6 +11,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -20727,7 +21318,7 @@ index fa2a473e2..316f2ec5e 100644
 +			const auto eraseLocal = [](Entries &entries) {
 +				entries.list.erase(
 +					ranges::remove_if(entries.list, [](const Entry &entry) {
-+						return !entry.gift.manageId;
++						return entry.localUid != 0;
 +					}),
 +					end(entries.list));
 +				entries.total = entries.allLoaded
@@ -20769,7 +21360,7 @@ index fa2a473e2..316f2ec5e 100644
  	}
  	_list->reserve(_list->size() + data.vgifts().v.size());
  
-@@ -739,14 +788,176 @@ void InnerWidget::loaded(const MTPpayments_SavedStarGifts &result) {
+@@ -739,14 +788,93 @@ void InnerWidget::loaded(const MTPpayments_SavedStarGifts &result) {
  	}
  	refreshButtons();
  	refreshAbout();
@@ -20792,124 +21383,41 @@ index fa2a473e2..316f2ec5e 100644
 +		return;
 +	}
 +	const auto addingToCollection = _addingToCollectionId;
-+	GiftsStars(
++	LocalSavedGifts(
 +		&_peer->session(),
 +		_peer
-+	) | rpl::take(1) | rpl::on_next([=](std::vector<GiftTypeStars> catalog) {
++	) | rpl::take(1) | rpl::on_next([=](
++			std::vector<Data::SavedStarGift> gifts) {
 +		if (_descriptor.current().collectionId != collectionId
 +			|| _addingToCollectionId != addingToCollection) {
 +			return;
 +		}
 +		_entries->localGiftsMerged = true;
 +		const auto filter = _descriptor.current().filter;
-+		const auto self = _peer->isSelf();
 +		auto entries = std::vector<Entry>();
-+		for (auto i = records.rbegin(); i != records.rend(); ++i) {
-+			const auto &record = *i;
-+			if (record.recipientId
-+				? (record.recipientId != _peer->id.value)
-+				: !self) {
-+				continue;
-+			}
++		for (auto &saved : gifts) {
 +			if (collectionId
-+				&& !ranges::contains(record.collections, collectionId)) {
++				&& !ranges::contains(saved.collectionIds, collectionId)) {
 +				continue;
 +			}
-+			const auto found = ranges::find_if(
-+				catalog,
-+				[&](const GiftTypeStars &gift) {
-+					return !gift.resale && gift.info.id == record.giftId;
-+				});
-+			auto info = (found != end(catalog))
-+				? std::optional<Data::StarGift>(found->info)
-+				: (record.stickerId
-+					? std::optional<Data::StarGift>(Data::StarGift{
-+						.id = record.giftId,
-+						.stars = record.stars,
-+						.document = _peer->session().data().document(
-+							record.stickerId),
-+						.resellTitle = record.title,
-+					})
-+					: std::nullopt);
-+			if (!info) {
++			const auto &info = saved.info;
++			if ((filter.skipUnlimited && !info.limitedCount)
++				|| (filter.skipLimited && info.limitedCount)
++				|| (filter.skipUpgradable && info.upgradable)
++				|| (filter.skipUnique && info.unique)
++				|| (filter.skipSaved && !saved.hidden)
++				|| (filter.skipUnsaved && saved.hidden)) {
 +				continue;
 +			}
-+			if (record.upgraded) {
-+				info->upgradable = false;
-+				auto model = Data::UniqueGiftModel{
-+					.document = info->document,
-+				};
-+				model.name = record.modelName;
-+				model.rarityValue = record.modelRarity;
-+				auto pattern = Data::UniqueGiftPattern{
-+					.document = info->document,
-+				};
-+				pattern.name = record.patternName;
-+				pattern.rarityValue = record.patternRarity;
-+				auto backdrop = Data::UniqueGiftBackdrop{
-+					.id = record.backdropId,
-+				};
-+				backdrop.name = record.backdropName;
-+				backdrop.centerColor = QColor::fromRgba(
-+					record.backdropCenter);
-+				backdrop.edgeColor = QColor::fromRgba(
-+					record.backdropEdge);
-+				backdrop.patternColor = QColor::fromRgba(
-+					record.backdropPattern);
-+				backdrop.textColor = QColor::fromRgba(
-+					record.backdropText);
-+				info->unique = std::make_shared<Data::UniqueGift>(
-+					Data::UniqueGift{
-+						.id = record.uid
-+							? record.uid
-+							: uint64(record.giftId) * 1000000007ULL
-+								+ uint64(record.date),
-+						.initialGiftId = record.giftId,
-+						.slug = record.uid
-+							? u"local-%1"_q.arg(record.uid)
-+							: u"local-%1-%2"_q
-+								.arg(record.giftId)
-+								.arg(record.date),
-+						.title = info->resellTitle,
-+						.ownerId = _peer->id,
-+						.number = record.number,
-+						.model = std::move(model),
-+						.pattern = std::move(pattern),
-+						.backdrop = std::move(backdrop),
-+					});
-+			}
-+			if ((filter.skipUnlimited && !info->limitedCount)
-+				|| (filter.skipLimited && info->limitedCount)
-+				|| (filter.skipUpgradable && info->upgradable)
-+				|| (filter.skipUnique && record.upgraded)
-+				|| (filter.skipSaved && !record.hidden)
-+				|| (filter.skipUnsaved && record.hidden)) {
-+				continue;
-+			}
-+			const auto upgradable = info->upgradable;
-+			auto saved = Data::SavedStarGift{
-+				.info = std::move(*info),
-+				.localUid = record.uid,
-+				.collectionIds = record.collections,
-+				.message = TextWithEntities{ record.message },
-+				.fromId = record.recipientId
-+					? _peer->session().userPeerId()
-+					: _peer->id,
-+				.date = TimeId(record.date),
-+				.upgradable = upgradable,
-+				.anonymous = record.anonymous,
-+				.pinned = record.pinned,
-+				.hidden = record.hidden,
-+				.mine = !record.recipientId,
-+			};
++			const auto localUid = saved.localUid;
 +			auto descriptor = DescriptorForGift(_peer, saved);
 +			if (addingToCollection) {
-+				markInCollection(saved, record.uid);
++				markInCollection(saved, localUid);
 +			}
 +			entries.push_back({
 +				.gift = std::move(saved),
 +				.descriptor = std::move(descriptor),
-+				.localUid = record.uid,
++				.localUid = localUid,
 +			});
 +		}
 +		if (entries.empty()) {
@@ -20947,7 +21455,7 @@ index fa2a473e2..316f2ec5e 100644
  		const auto id = gift.manageId;
  		if (ranges::contains(gift.collectionIds, collectionId)) {
  			const auto &changes = _collectionChanges.current();
-@@ -874,7 +1085,8 @@ void InnerWidget::validateButtons() {
+@@ -874,7 +1002,8 @@ void InnerWidget::validateButtons() {
  		view.giftId = giftId;
  		if (_addingToCollectionId) {
  			view.button->toggleSelected(
@@ -20957,7 +21465,7 @@ index fa2a473e2..316f2ec5e 100644
  				GiftSelectionMode::Check,
  				anim::type::instant);
  		}
-@@ -941,7 +1153,8 @@ void InnerWidget::validateButtons() {
+@@ -941,7 +1070,8 @@ void InnerWidget::validateButtons() {
  				_draggedView->button->setDescriptor(entry.descriptor, _mode);
  				if (_addingToCollectionId) {
  					_draggedView->button->toggleSelected(
@@ -20967,7 +21475,7 @@ index fa2a473e2..316f2ec5e 100644
  						GiftSelectionMode::Check,
  						anim::type::instant);
  				}
-@@ -966,18 +1179,25 @@ auto InnerWidget::pinnedSavedGifts()
+@@ -966,18 +1096,25 @@ auto InnerWidget::pinnedSavedGifts()
  -> Fn<std::vector<Data::CreditsHistoryEntry>()> {
  	struct Entry {
  		Data::SavedStarGiftId id;
@@ -20996,7 +21504,7 @@ index fa2a473e2..316f2ec5e 100644
  		}
  	}
  	return [entries] {
-@@ -986,9 +1206,14 @@ auto InnerWidget::pinnedSavedGifts()
+@@ -986,9 +1123,14 @@ auto InnerWidget::pinnedSavedGifts()
  		for (const auto &entry : entries) {
  			const auto &id = entry.id;
  			result.push_back({
@@ -21011,7 +21519,7 @@ index fa2a473e2..316f2ec5e 100644
  				.uniqueGift = entry.unique,
  				.stargift = true,
  			});
-@@ -1095,6 +1320,42 @@ void InnerWidget::fillCollectionsMenu(
+@@ -1095,6 +1237,42 @@ void InnerWidget::fillCollectionsMenu(
  		const auto title = collection.title;
  
  		auto callback = [=] {
@@ -21054,7 +21562,7 @@ index fa2a473e2..316f2ec5e 100644
  			if (contains) {
  				removeGiftFromCollection(gift.manageId, id);
  			} else {
-@@ -1188,8 +1449,8 @@ void InnerWidget::showMenuFor(not_null<GiftButton*> button, QPoint point) {
+@@ -1188,8 +1366,8 @@ void InnerWidget::showMenuFor(not_null<GiftButton*> button, QPoint point) {
  	const auto collectionId = _descriptor.current().collectionId;
  	entry.pinnedSavedGifts = collectionId > 0 ? nullptr : pinnedSavedGifts();
  	_menu = base::make_unique_q<Ui::PopupMenu>(this, st::popupMenuWithIcons);
@@ -21064,7 +21572,7 @@ index fa2a473e2..316f2ec5e 100644
  		const auto addAction = Ui::Menu::CreateAddActionCallback(_menu);
  		addAction(Ui::Menu::MenuCallback::Args{
  			.text = tr::lng_gift_collection_add_to(tr::now),
-@@ -1207,12 +1468,39 @@ void InnerWidget::showMenuFor(not_null<GiftButton*> button, QPoint point) {
+@@ -1207,12 +1385,39 @@ void InnerWidget::showMenuFor(not_null<GiftButton*> button, QPoint point) {
  		::Settings::SavedStarGiftMenuType::List);
  
  	if (collectionId > 0 && _peer->canManageGifts()) {
@@ -21105,7 +21613,7 @@ index fa2a473e2..316f2ec5e 100644
  					removeGiftFromCollection(gift.manageId, collectionId);
  				},
  				.icon = &st::menuIconDeleteAttention,
-@@ -1231,6 +1519,38 @@ void InnerWidget::showGift(int index) {
+@@ -1231,6 +1436,38 @@ void InnerWidget::showGift(int index) {
  	Expects(index >= 0 && index < _list->size());
  
  	if (const auto id = _addingToCollectionId) {
@@ -21144,7 +21652,7 @@ index fa2a473e2..316f2ec5e 100644
  		const auto &gift = (*_list)[index].gift;
  		auto changes = _collectionChanges.current();
  		const auto selected = _inCollection.contains(gift.manageId);
-@@ -1445,12 +1765,45 @@ void InnerWidget::editCollectionGifts(int id) {
+@@ -1445,12 +1682,45 @@ void InnerWidget::editCollectionGifts(int id) {
  			for (const auto &id : changes.removed) {
  				remove.push_back(Api::InputSavedStarGiftId(id));
  			}
@@ -21833,10 +22341,10 @@ index a37e99498..9ac9b6061 100644
  	std::unique_ptr<Ui::Animations::Simple> _giftsHiding;
  	rpl::lifetime _giftsLoadingLifetime;
 diff --git a/Telegram/SourceFiles/info/profile/info_profile_values.cpp b/Telegram/SourceFiles/info/profile/info_profile_values.cpp
-index 40cc5e20a..9878b66b6 100644
+index 40cc5e20a..47d0dbaa9 100644
 --- a/Telegram/SourceFiles/info/profile/info_profile_values.cpp
 +++ b/Telegram/SourceFiles/info/profile/info_profile_values.cpp
-@@ -7,6 +7,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -7,10 +7,13 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  */
  #include "info/profile/info_profile_values.h"
  
@@ -21845,7 +22353,12 @@ index 40cc5e20a..9878b66b6 100644
  #include "api/api_chat_participants.h"
  #include "apiwrap.h"
  #include "info/profile/info_profile_phone_menu.h"
-@@ -44,21 +46,11 @@ namespace {
+ #include "info/profile/info_profile_badge.h"
++#include "info/peer_gifts/info_peer_gifts_common.h"
+ #include "core/application.h"
+ #include "core/click_handler_types.h"
+ #include "countries/countries_instance.h"
+@@ -44,21 +47,11 @@ namespace {
  using UpdateFlag = Data::PeerUpdate::Flag;
  
  auto PlainAboutValue(not_null<PeerData*> peer) {
@@ -21869,7 +22382,7 @@ index 40cc5e20a..9878b66b6 100644
  }
  
  auto PlainPrimaryUsernameValue(not_null<PeerData*> peer) {
-@@ -97,10 +89,7 @@ rpl::producer<QString> NameValue(not_null<PeerData*> peer) {
+@@ -97,10 +90,7 @@ rpl::producer<QString> NameValue(not_null<PeerData*> peer) {
  	if (const auto broadcast = peer->monoforumBroadcast()) {
  		return NameValue(broadcast);
  	}
@@ -21881,7 +22394,7 @@ index 40cc5e20a..9878b66b6 100644
  }
  
  rpl::producer<QString> TitleValue(not_null<Data::ForumTopic*> topic) {
-@@ -127,11 +116,9 @@ rpl::producer<int32> ColorIdValue(not_null<Data::ForumTopic*> topic) {
+@@ -127,11 +117,9 @@ rpl::producer<int32> ColorIdValue(not_null<Data::ForumTopic*> topic) {
  rpl::producer<TextWithEntities> PhoneValue(not_null<UserData*> user) {
  	return rpl::merge(
  		Countries::Instance().updated(),
@@ -21895,7 +22408,7 @@ index 40cc5e20a..9878b66b6 100644
  	});
  }
  
-@@ -148,9 +135,12 @@ rpl::producer<TextWithEntities> PhoneOrHiddenValue(not_null<UserData*> user) {
+@@ -148,9 +136,12 @@ rpl::producer<TextWithEntities> PhoneOrHiddenValue(not_null<UserData*> user) {
  			const QString &hidden) {
  		if (phone.text.isEmpty() && username.isEmpty() && about.isEmpty()) {
  			return tr::marked(hidden);
@@ -21910,7 +22423,7 @@ index 40cc5e20a..9878b66b6 100644
  		} else {
  			return phone;
  		}
-@@ -197,7 +187,8 @@ QString UsernameUrl(
+@@ -197,7 +188,8 @@ QString UsernameUrl(
  		not_null<PeerData*> peer,
  		const QString &username,
  		bool link) {
@@ -21920,7 +22433,7 @@ index 40cc5e20a..9878b66b6 100644
  		? u"collectible_username"_q
  		: link
  		? u"username_link"_q
-@@ -219,21 +210,11 @@ rpl::producer<std::vector<TextWithEntities>> UsernamesValue(
+@@ -219,21 +211,11 @@ rpl::producer<std::vector<TextWithEntities>> UsernamesValue(
  			return tr::link(u, UsernameUrl(peer, u));
  		}) | ranges::to_vector;
  	};
@@ -21947,7 +22460,38 @@ index 40cc5e20a..9878b66b6 100644
  }
  
  TextWithEntities AboutWithEntities(
-@@ -736,23 +717,85 @@ rpl::producer<BadgeType> BadgeValueFromFlags(Peer peer) {
+@@ -663,11 +645,25 @@ rpl::producer<int> SavedSublistCountValue(
+ }
+ 
+ rpl::producer<int> PeerGiftsCountValue(not_null<PeerData*> peer) {
+-	return peer->session().changes().peerFlagsValue(
+-		peer,
+-		UpdateFlag::PeerGifts
+-	) | rpl::map([=] {
+-		return peer->peerGiftsCount();
++	const auto session = &peer->session();
++	auto local = AyuSettings::localStars(session).localGiftsValue()
++		| rpl::map([=](const QString &) {
++			return Info::PeerGifts::LocalSavedGifts(session, peer);
++		})
++		| rpl::flatten_latest()
++		| rpl::map([](std::vector<Data::SavedStarGift> gifts) {
++			return int(gifts.size());
++		});
++	return rpl::combine(
++		session->changes().peerFlagsValue(
++			peer,
++			UpdateFlag::PeerGifts
++		) | rpl::map([=] {
++			return peer->peerGiftsCount();
++		}),
++		std::move(local)
++	) | rpl::map([](int server, int local) {
++		return server + local;
+ 	});
+ }
+ 
+@@ -736,23 +732,85 @@ rpl::producer<BadgeType> BadgeValueFromFlags(Peer peer) {
  	});
  }
  
@@ -23160,7 +23704,7 @@ index f31a51542..5a4c5ff66 100644
  
  		st::notifyClose.icon.paint(p, w - st::notifyClosePos.x() - st::notifyClose.width + st::notifyClose.iconPosition.x(), st::notifyClosePos.y() + st::notifyClose.iconPosition.y(), w);
 diff --git a/Telegram/SourceFiles/settings/sections/settings_premium.cpp b/Telegram/SourceFiles/settings/sections/settings_premium.cpp
-index 34915a5f7..a6e4c6fd9 100644
+index 34915a5f7..37aeb3447 100644
 --- a/Telegram/SourceFiles/settings/sections/settings_premium.cpp
 +++ b/Telegram/SourceFiles/settings/sections/settings_premium.cpp
 @@ -32,6 +32,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -23294,19 +23838,6 @@ index 34915a5f7..a6e4c6fd9 100644
  		}
  	});
  
-@@ -2072,6 +2039,12 @@ not_null<Ui::GradientButton*> CreateSubscribeButton(
- 
- 	const auto premium = &show->session().api().premium();
- 	premium->reload();
-+	premium->statusTextValue(
-+	) | rpl::map([=] {
-+		return premium->subscriptionOptions().empty();
-+	}) | rpl::on_next([=](bool noOptions) {
-+		result->setDisabled(noOptions);
-+	}, result->lifetime());
- 	const auto computeCost = [=] {
- 		const auto amount = premium->monthlyAmount();
- 		const auto currency = premium->monthlyCurrency();
 diff --git a/Telegram/SourceFiles/settings/sections/settings_premium.h b/Telegram/SourceFiles/settings/sections/settings_premium.h
 index 894e07c35..a46e4f9d8 100644
 --- a/Telegram/SourceFiles/settings/sections/settings_premium.h
@@ -23339,7 +23870,7 @@ index 894e07c35..a46e4f9d8 100644
  	bool showPromo = false;
  };
 diff --git a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
-index bffdc9f50..5def08a1c 100644
+index bffdc9f50..5f5a5394e 100644
 --- a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 +++ b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 @@ -12,6 +12,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -23493,7 +24024,7 @@ index bffdc9f50..5def08a1c 100644
  void AddViewMediaHandler(
  		not_null<Ui::RpWidget*> thumb,
  		std::shared_ptr<ChatHelpers::Show> show,
-@@ -369,57 +443,1405 @@ void AddViewMediaHandler(
+@@ -369,57 +443,1414 @@ void AddViewMediaHandler(
  				state->over = true;
  				state->pressed = true;
  			}
@@ -24053,13 +24584,17 @@ index bffdc9f50..5def08a1c 100644
 +			u"Go beyond the limits and unlock dozens of exclusive "
 +			u"features by subscribing to Telegram Premium."_q
 +		};
-+		_invoice.cover.seller = u"PremiumBot"_q;
++		_invoice.cover.seller = u"Premium Bot"_q;
 +		_invoice.cover.thumbnail = LocalPremiumCheckoutThumbnail();
 +		_invoice.prices = {
 +			Payments::Ui::LabeledPrice{
-+				_option.duration.isEmpty()
-+					? u"1 month"_q
-+					: _option.duration,
++				(_option.months == 12)
++					? u"Annual payment"_q
++					: (_option.months == 1)
++					? u"Monthly payment"_q
++					: (_option.duration.isEmpty()
++						? u"1 month"_q
++						: _option.duration),
 +				_option.amount,
 +			},
 +		};
@@ -24103,9 +24638,14 @@ index bffdc9f50..5def08a1c 100644
 +			if (result == Payments::CheckoutResult::Paid) {
 +				const auto months = std::max(_option.months, 1);
 +				const auto settings = &AyuSettings::localStars(_session);
++				const auto now = base::unixtime::now();
++				const auto base = std::max(
++					settings->localPremiumUntil(),
++					now);
 +				settings->setLocalPremiumUntil(
-+					base::unixtime::now()
-+						+ int64(months) * 30 * 86400);
++					QDateTime::fromSecsSinceEpoch(base, Qt::UTC)
++						.addMonths(months)
++						.toSecsSinceEpoch());
 +				settings->setLocalPremium(true);
 +			}
 +			if (ActiveLocalPremiumCheckout == this) {
@@ -24449,7 +24989,7 @@ index bffdc9f50..5def08a1c 100644
 +		u"Please "_q + phrase
 +			+ u" to subscribe to Telegram Premium Features."_q,
 +	};
-+	text.entities.push_back({ EntityType::Bold, 7, phrase.size() });
++	text.entities.push_back({ EntityType::Bold, 7, int(phrase.size()) });
 +	const auto buttonText = (entry.months == 12)
 +		? u"Switch to Annual (-39% per month)"_q
 +		: u"Switch to Monthly for "_q
@@ -24944,7 +25484,7 @@ index bffdc9f50..5def08a1c 100644
  
  void AddMiniStars(
  		not_null<Ui::VerticalLayout*> content,
-@@ -503,6 +1925,29 @@ void FillCreditOptions(
+@@ -503,6 +1934,29 @@ void FillCreditOptions(
  		std::vector<Data::CreditTopupOption> preloadedTopupOptions,
  		bool dark,
  		PeerId spendPurposePeerId) {
@@ -24974,16 +25514,7 @@ index bffdc9f50..5def08a1c 100644
  	const auto options = container->add(
  		object_ptr<Ui::SlideWrap<Ui::VerticalLayout>>(
  			container,
-@@ -621,7 +2066,7 @@ void FillCreditOptions(
- 		const auto buttonHeight = st.height + rect::m::sum::v(st.padding);
- 		const auto minCredits = (!options.empty()
- 				&& (minimumCredits > CreditsAmount(options.back().credits)))
--			? CreditsAmount()
-+			? CreditsAmount(options.back().credits)
- 			: minimumCredits;
- 		for (auto i = 0; i < options.size(); i++) {
- 			const auto &option = options[i];
-@@ -686,7 +2131,69 @@ void FillCreditOptions(
+@@ -686,7 +2140,69 @@ void FillCreditOptions(
  					width - price->width() - st.padding.left(),
  					buttonHeight);
  			}, button->lifetime());
@@ -25053,7 +25584,7 @@ index bffdc9f50..5def08a1c 100644
  				const auto invoice = Payments::InvoiceCredits{
  					.session = &show->session(),
  					.randomId = UniqueIdFromOption(option),
-@@ -741,7 +2248,9 @@ void FillCreditOptions(
+@@ -741,7 +2257,9 @@ void FillCreditOptions(
  	using ApiOptions = Api::CreditsTopupOptions;
  	const auto apiCredits = content->lifetime().make_state<ApiOptions>(peer);
  
@@ -25064,7 +25595,7 @@ index bffdc9f50..5def08a1c 100644
  		if (preloadedTopupOptions.empty()) {
  			fillLoading();
  			std::move(showFinishes) | rpl::on_next([=] {
-@@ -761,12 +2270,14 @@ void FillCreditOptions(
+@@ -761,12 +2279,14 @@ void FillCreditOptions(
  		}
  	}
  
@@ -25085,7 +25616,7 @@ index bffdc9f50..5def08a1c 100644
  }
  
  [[nodiscard]] object_ptr<Ui::FlatLabel> CreateCreditsTermsLabel(
-@@ -1044,6 +2555,22 @@ void ProcessReceivedSubscriptions(
+@@ -1044,6 +2564,22 @@ void ProcessReceivedSubscriptions(
  	// (owner->isChannel() && !owner->asChannel()->canTransferGifts());
  }
  
@@ -25108,7 +25639,7 @@ index bffdc9f50..5def08a1c 100644
  void FillUniqueGiftMenu(
  		std::shared_ptr<ChatHelpers::Show> show,
  		not_null<Ui::PopupMenu*> menu,
-@@ -1092,7 +2619,10 @@ void FillUniqueGiftMenu(
+@@ -1092,7 +2628,10 @@ void FillUniqueGiftMenu(
  				auto already = ids(list);
  				if (list.size() >= limit) {
  					Info::PeerGifts::SelectGiftToUnpin(show, list, [=](
@@ -25120,7 +25651,7 @@ index bffdc9f50..5def08a1c 100644
  						auto copy = already;
  						const auto i = ranges::find(copy, id);
  						const auto replaced = (i != end(copy))
-@@ -1127,7 +2657,70 @@ void FillUniqueGiftMenu(
+@@ -1127,7 +2666,70 @@ void FillUniqueGiftMenu(
  			}, st.pin ? st.pin : &st::menuIconPin);
  		}
  	}
@@ -25192,7 +25723,7 @@ index bffdc9f50..5def08a1c 100644
  		const auto local = u"nft/"_q + unique->slug;
  		const auto url = show->session().createInternalLinkFull(local);
  		menu->addAction(tr::lng_context_copy_link(tr::now), [=] {
-@@ -1160,6 +2753,28 @@ void FillUniqueGiftMenu(
+@@ -1160,6 +2762,28 @@ void FillUniqueGiftMenu(
  		}
  	}
  
@@ -25221,7 +25752,7 @@ index bffdc9f50..5def08a1c 100644
  	if (!unique) {
  		return;
  	}
-@@ -1206,9 +2821,9 @@ void FillUniqueGiftMenu(
+@@ -1206,9 +2830,9 @@ void FillUniqueGiftMenu(
  			}
  		}, st.transfer ? st.transfer : &st::menuIconReplace);
  	}
@@ -25233,7 +25764,7 @@ index bffdc9f50..5def08a1c 100644
  	if (wear) {
  		const auto name = UniqueGiftName(*unique);
  		const auto now = host->emojiStatusId().collectible;
-@@ -1224,7 +2839,7 @@ void FillUniqueGiftMenu(
+@@ -1224,7 +2848,7 @@ void FillUniqueGiftMenu(
  			}, st.wear ? st.wear : &st::menuIconNftWear);
  		}
  	}
@@ -25242,7 +25773,7 @@ index bffdc9f50..5def08a1c 100644
  		const auto can = CanResellGift(&show->session(), e);
  		const auto inResale = (unique->starsForResale > 0);
  		const auto editPrice = (inResale
-@@ -2091,6 +3706,21 @@ void GenericCreditsEntryBody(
+@@ -2091,6 +3715,21 @@ void GenericCreditsEntryBody(
  		&& !e.giftRefunded
  		&& !e.converted;
  	const auto toggleVisibility = [=, weak = base::make_weak(box)](bool save) {
@@ -25264,7 +25795,7 @@ index bffdc9f50..5def08a1c 100644
  		const auto showSection = !e.fromGiftsList;
  		const auto savedId = EntryToSavedStarGiftId(&show->session(), e);
  		const auto done = [=](bool ok) {
-@@ -2113,7 +3743,7 @@ void GenericCreditsEntryBody(
+@@ -2113,7 +3752,7 @@ void GenericCreditsEntryBody(
  
  	const auto canUpgrade = e.stargiftId
  		&& e.canUpgradeGift
@@ -25273,7 +25804,7 @@ index bffdc9f50..5def08a1c 100644
  		&& !e.uniqueGift;
  	const auto canUpgradeFree = canUpgrade && (e.starsUpgradedBySender > 0);
  	const auto canGiftUpgrade = !e.uniqueGift
-@@ -2129,7 +3759,7 @@ void GenericCreditsEntryBody(
+@@ -2129,7 +3768,7 @@ void GenericCreditsEntryBody(
  		}
  		*upgradeGuard = true;
  		const auto savedId = EntryToSavedStarGiftId(&window->session(), e);
@@ -25282,7 +25813,7 @@ index bffdc9f50..5def08a1c 100644
  			? window->session().data().peer(PeerId(e.bareGiftOwnerId)).get()
  			: starGiftSender;
  		using namespace Ui;
-@@ -2140,6 +3770,7 @@ void GenericCreditsEntryBody(
+@@ -2140,6 +3779,7 @@ void GenericCreditsEntryBody(
  				.unique = e.uniqueGift,
  				.stars = e.credits.ton() ? 0 : int(e.credits.whole()),
  				.document = starGiftSticker,
@@ -25290,7 +25821,7 @@ index bffdc9f50..5def08a1c 100644
  				.limitedLeft = e.limitedLeft,
  				.limitedCount = e.limitedCount,
  			},
-@@ -2158,6 +3789,10 @@ void GenericCreditsEntryBody(
+@@ -2158,6 +3798,10 @@ void GenericCreditsEntryBody(
  				|| (e.starsUpgradedBySender
  					&& !e.giftUpgradeSeparate
  					&& !e.anonymous)),
@@ -25301,7 +25832,7 @@ index bffdc9f50..5def08a1c 100644
  		});
  	};
  
-@@ -2189,7 +3824,7 @@ void GenericCreditsEntryBody(
+@@ -2189,7 +3833,7 @@ void GenericCreditsEntryBody(
  					e);
  				if (stars) {
  					const auto done = [=](bool ok) {
@@ -25310,7 +25841,7 @@ index bffdc9f50..5def08a1c 100644
  							using GiftAction = Data::GiftUpdate::Action;
  							show->session().data().notifyGiftUpdate({
  								.id = savedId,
-@@ -2204,7 +3839,11 @@ void GenericCreditsEntryBody(
+@@ -2204,7 +3848,11 @@ void GenericCreditsEntryBody(
  							}
  						}
  					};
@@ -25323,7 +25854,17 @@ index bffdc9f50..5def08a1c 100644
  				}
  			});
  		};
-@@ -2788,7 +4427,11 @@ void GlobalStarGiftBox(
+@@ -2451,7 +4099,8 @@ void GenericCreditsEntryBody(
+ 					e.uniqueGift,
+ 					e.giftResaleForceTon,
+ 					to,
+-					crl::guard(box, [=](bool) { box->closeBox(); }));
++					crl::guard(box, [=](bool) { box->closeBox(); }),
++					e.bareGiftStickerId);
+ 			} else if (canUpgrade || canGiftUpgrade) {
+ 				upgrade();
+ 			} else if (canToggle && !e.savedToProfile) {
+@@ -2788,7 +4437,11 @@ void GlobalStarGiftBox(
  		CreditsEntryBoxStyleOverrides st) {
  	const auto selfId = show->session().userPeerId();
  	const auto ownerId = data.unique ? data.unique->ownerId.value : 0;
@@ -25336,7 +25877,7 @@ index bffdc9f50..5def08a1c 100644
  	Settings::GenericCreditsEntryBox(
  		box,
  		show,
-@@ -2839,13 +4482,18 @@ Data::CreditsHistoryEntry SavedStarGiftEntry(
+@@ -2839,13 +4492,18 @@ Data::CreditsHistoryEntry SavedStarGiftEntry(
  		.bareEntryOwnerId = chatGiftPeer ? chatGiftPeer->id.value : 0,
  		.giftChannelSavedId = data.manageId.chatSavedId(),
  		.stargiftId = data.info.id,
@@ -25356,7 +25897,7 @@ index bffdc9f50..5def08a1c 100644
  		.starsToUpgrade = int(data.info.starsToUpgrade),
  		.starsUpgradedBySender = int(data.starsUpgradedBySender),
  		.starsForDetailsRemove = int(data.starsForDetailsRemove),
-@@ -2856,6 +4504,7 @@ Data::CreditsHistoryEntry SavedStarGiftEntry(
+@@ -2856,6 +4514,7 @@ Data::CreditsHistoryEntry SavedStarGiftEntry(
  		.giftUpgradeSeparate = data.upgradeSeparate,
  		.giftPinned = data.pinned,
  		.savedToProfile = !data.hidden,
@@ -25364,7 +25905,7 @@ index bffdc9f50..5def08a1c 100644
  		.fromGiftsList = true,
  		.canUpgradeGift = data.upgradable,
  		.hasGiftComment = !data.message.empty(),
-@@ -2933,7 +4582,7 @@ void ShowStarGiftViewBox(
+@@ -2933,7 +4592,7 @@ void ShowStarGiftViewBox(
  			controller->session().data().peer(ownerId),
  			*upgradeNext); }
  		: Fn<void()>();
@@ -25373,7 +25914,7 @@ index bffdc9f50..5def08a1c 100644
  		.id = data.slug,
  		.description = data.message,
  		.date = base::unixtime::parse(item->date()),
-@@ -2982,6 +4631,27 @@ void ShowStarGiftViewBox(
+@@ -2982,6 +4641,27 @@ void ShowStarGiftViewBox(
  		.in = incoming,
  		.gift = true,
  	};
@@ -25401,7 +25942,7 @@ index bffdc9f50..5def08a1c 100644
  	controller->show(Box(
  		Settings::ReceiptCreditsBox,
  		controller,
-@@ -3134,8 +4804,9 @@ void SmallBalanceBox(
+@@ -3134,8 +4814,9 @@ void SmallBalanceBox(
  		std::shared_ptr<Main::SessionShow> show,
  		uint64 wholeCredits,
  		SmallBalanceSource source,
@@ -25413,7 +25954,7 @@ index bffdc9f50..5def08a1c 100644
  
  	auto credits = CreditsAmount(wholeCredits);
  
-@@ -3146,6 +4817,19 @@ void SmallBalanceBox(
+@@ -3146,6 +4827,19 @@ void SmallBalanceBox(
  		paid();
  	};
  
@@ -25433,7 +25974,7 @@ index bffdc9f50..5def08a1c 100644
  	auto dark = false;
  	const auto owner = &show->session().data();
  	const auto name = v::match(source, [&](SmallBalanceBot value) {
-@@ -3177,7 +4861,7 @@ void SmallBalanceBox(
+@@ -3177,7 +4871,7 @@ void SmallBalanceBox(
  		return QString();
  	});
  
@@ -25442,7 +25983,7 @@ index bffdc9f50..5def08a1c 100644
  	) | rpl::map([=](CreditsAmount balance) {
  		return (balance < credits) ? (credits - balance) : CreditsAmount();
  	});
-@@ -3256,7 +4940,7 @@ void SmallBalanceBox(
+@@ -3256,7 +4950,7 @@ void SmallBalanceBox(
  		show,
  		box->verticalLayout(),
  		show->session().user(),
@@ -25451,7 +25992,7 @@ index bffdc9f50..5def08a1c 100644
  		[=] { show->session().credits().load(true); },
  		box->showFinishes(),
  		tr::lng_credits_summary_options_subtitle(),
-@@ -3282,7 +4966,7 @@ void SmallBalanceBox(
+@@ -3282,7 +4976,7 @@ void SmallBalanceBox(
  		const auto balance = AddBalanceWidget(
  			content,
  			&show->session(),
@@ -25460,7 +26001,7 @@ index bffdc9f50..5def08a1c 100644
  			true,
  			nullptr,
  			dark);
-@@ -3314,7 +4998,8 @@ void AddWithdrawalWidget(
+@@ -3314,7 +5008,8 @@ void AddWithdrawalWidget(
  		rpl::producer<CreditsAmount> availableBalanceValue,
  		rpl::producer<QDateTime> dateValue,
  		bool withdrawalEnabled,
@@ -25470,7 +26011,7 @@ index bffdc9f50..5def08a1c 100644
  	Ui::AddSkip(container);
  
  	const auto labels = container->add(
-@@ -3607,38 +5292,105 @@ void AddWithdrawalWidget(
+@@ -3607,38 +5302,101 @@ void AddWithdrawalWidget(
  		}, state->dateUpdateLifetime);
  	}, lockedLabel->lifetime());
  
@@ -25523,9 +26064,7 @@ index bffdc9f50..5def08a1c 100644
 +		}
 +		if (localWithdrawn) {
 +			const auto available = Ayu::ComputeLocalStarsProceeds(
-+				session,
-+				AyuSettings::localStars(session).localStarsWithdrawn(),
-+				base::unixtime::now()).available;
++				session).available;
 +			if (int64(amount) > available) {
 +				show->showToast(
 +					tr::ayu_LocalStarsWithdrawTooMuch(tr::now));
@@ -25556,9 +26095,7 @@ index bffdc9f50..5def08a1c 100644
 +					close();
 +					const auto settings = &AyuSettings::localStars(session);
 +					const auto available = Ayu::ComputeLocalStarsProceeds(
-+						session,
-+						settings->localStarsWithdrawn(),
-+						base::unixtime::now()).available;
++						session).available;
 +					const auto withdraw = int(std::min(
 +						int64(amount),
 +						available));
@@ -25605,7 +26142,7 @@ index bffdc9f50..5def08a1c 100644
  	Ui::ToggleChildrenVisibility(button, true);
  
  	Ui::AddSkip(container);
-@@ -3710,7 +5462,8 @@ void MaybeRequestBalanceIncrease(
+@@ -3710,7 +5468,8 @@ void MaybeRequestBalanceIncrease(
  				show,
  				credits,
  				source,
@@ -25615,7 +26152,7 @@ index bffdc9f50..5def08a1c 100644
  			box->boxClosing() | rpl::on_next([=] {
  				crl::on_main([=] {
  					if (!state->success) {
-@@ -3730,6 +5483,179 @@ void MaybeRequestBalanceIncrease(
+@@ -3730,6 +5489,179 @@ void MaybeRequestBalanceIncrease(
  	}, state->lifetime);
  }
  
@@ -25699,7 +26236,7 @@ index bffdc9f50..5def08a1c 100644
 +	Ui::AddSkip(content);
 +	const auto buttons = content->add(
 +		object_ptr<Ui::VerticalLayout>(content));
-+	const auto today = base::unixtime::now() / 86400;
++	const auto today = int64(QDate::currentDate().toJulianDay());
 +	const auto options = std::vector<std::pair<QString, int>>{
 +		{ tr::ayu_LocalEarnQuest(tr::now), 50 },
 +		{ tr::ayu_LocalEarnGame(tr::now), 25 },
