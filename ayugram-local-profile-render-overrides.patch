@@ -23899,7 +23899,7 @@ index 76e9ae9eb..89b9ef155 100644
  #include "info/info_memento.h"
  #include "info/info_wrap_widget.h"
 diff --git a/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp b/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp
-index e9183a3e1..bc39ba0c4 100644
+index e9183a3e1..042504740 100644
 --- a/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp
 +++ b/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp
 @@ -11,6 +11,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -24614,7 +24614,7 @@ index e9183a3e1..bc39ba0c4 100644
 +				lt_amount,
 +				amount.full);
 +		controller->showSpecialLayer(object_ptr<TonBalanceCard>(
-+			controller->widget(),
++			controller->widget().get(),
 +			headline,
 +			amount.full,
 +			usd,
@@ -24817,7 +24817,7 @@ index e9183a3e1..bc39ba0c4 100644
  		_back->QWidget::show();
  		_back->setDuration(0);
  		_back->entity()->setAccessibleName(tr::lng_go_back(tr::now));
-+		const auto backToggles = (isLayer
++		auto backToggles = (isLayer
 +				&& _source == Source::Stories
 +				&& _peer->isSelf())
 +			? (rpl::merge(
@@ -24826,7 +24826,7 @@ index e9183a3e1..bc39ba0c4 100644
 +			: (_backToggles.value() | rpl::type_erased);
  		_back->toggleOn(isLayer || isSide
 -			? (_backToggles.value() | rpl::type_erased)
-+			? backToggles
++			? std::move(backToggles)
  			: rpl::single(wrap == Wrap::Narrow));
  		_back->entity()->clicks() | rpl::to_empty | rpl::start_to_stream(
  			_backClicks,
