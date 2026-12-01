@@ -5,7 +5,7 @@ patch relative to official AyuGram Desktop `v7.2.9` commit
 `d4b7546e77f93ac4c9bb53a3fcf7e9ffbbecf1b5`.
 
 Patch SHA-256:
-`95fbb47fb59061162d41c80167e61571300885f58b7bfdaadc8ce32fe1098758`
+`b82c64e5562eba8e6f3ea502e660ae9236717a4475a5fcf84d6106eac8b44f45`
 
 ## Added
 
@@ -36,6 +36,8 @@ Patch SHA-256:
 - `Telegram/Resources/langs/lang.strings`
 - `Telegram/Resources/qrc/ayu/ayu.qrc`
 - `Telegram/SourceFiles/api/api_bot.cpp`
+- `Telegram/SourceFiles/api/api_premium.cpp`
+- `Telegram/SourceFiles/api/api_premium.h`
 - `Telegram/SourceFiles/api/api_premium_option.cpp`
 - `Telegram/SourceFiles/api/api_views.cpp`
 - `Telegram/SourceFiles/apiwrap.cpp`
@@ -111,6 +113,7 @@ Patch SHA-256:
 - `Telegram/SourceFiles/info/bot/earn/info_bot_earn_list.cpp`
 - `Telegram/SourceFiles/info/channel_statistics/boosts/create_giveaway_box.cpp`
 - `Telegram/SourceFiles/info/channel_statistics/boosts/info_boosts_inner_widget.cpp`
+- `Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_collections.cpp`
 - `Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.cpp`
 - `Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.h`
 - `Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_widget.cpp`
