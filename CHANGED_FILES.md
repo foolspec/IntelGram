@@ -5,7 +5,7 @@ patch relative to official AyuGram Desktop `v7.2.9` commit
 `d4b7546e77f93ac4c9bb53a3fcf7e9ffbbecf1b5`.
 
 Patch SHA-256:
-`ca199e04e6f349c9c1dc33d095d373d735c47460050a22fe8dee664bd1c50e44`
+`befa17a682d9c74aa0c74609995c1f70106279e1712d2da1ef8ac89eedc377f5`
 
 ## Added
 
