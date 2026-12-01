@@ -19410,7 +19410,7 @@ index 5a24f3ab7..ce86da53f 100644
  		not_null<Entry*> entry,
  		const MTPStarGiftAuctionState &state);
 diff --git a/Telegram/SourceFiles/data/components/recent_shared_media_gifts.cpp b/Telegram/SourceFiles/data/components/recent_shared_media_gifts.cpp
-index 2cafa5dac..a5c2f3b7f 100644
+index 2cafa5dac..e9766e624 100644
 --- a/Telegram/SourceFiles/data/components/recent_shared_media_gifts.cpp
 +++ b/Telegram/SourceFiles/data/components/recent_shared_media_gifts.cpp
 @@ -16,6 +16,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -19433,7 +19433,7 @@ index 2cafa5dac..a5c2f3b7f 100644
 +		}
 +		Info::PeerGifts::LocalSavedGifts(_session, peer)
 +			| rpl::take(1)
-+			| rpl::on_next([=, this, gifts](
++			| rpl::on_next([=, this](
 +					std::vector<SavedStarGift> local) {
 +				auto combined = std::deque<SavedStarGift>(
 +					std::make_move_iterator(local.begin()),
