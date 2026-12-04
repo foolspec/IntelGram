@@ -16113,10 +16113,10 @@ index 950f22d7e..94a19794a 100644
 +rpl::producer<TextWithEntities> IDValue(MsgId topicRootId);
 diff --git a/Telegram/SourceFiles/ayu/ui/visual_effects.cpp b/Telegram/SourceFiles/ayu/ui/visual_effects.cpp
 new file mode 100644
-index 000000000..e2afc158c
+index 000000000..88aa37e14
 --- /dev/null
 +++ b/Telegram/SourceFiles/ayu/ui/visual_effects.cpp
-@@ -0,0 +1,582 @@
+@@ -0,0 +1,581 @@
 +#include "ayu/ui/visual_effects.h"
 +
 +#include "ayu/ayu_settings.h"
@@ -16469,7 +16469,6 @@ index 000000000..e2afc158c
 +} // namespace
 +
 +void PrepareWindow(QWidget *window) {
-+	window->setAttribute(Qt::WA_TranslucentBackground);
 +	window->setAutoFillBackground(false);
 +}
 +
