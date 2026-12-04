@@ -19,6 +19,12 @@ on:
           - macos
           - windows
           - linux
+      stock_control:
+        description: Build pristine AyuGram without the IntelGram patch (control)
+        required: false
+        default: false
+        type: boolean        
+  
       windows_dependency_run_id:
         description: Optional completed run ID containing the final Windows dependency cache
         required: false
@@ -221,6 +227,7 @@ jobs:
         run: test -f macos-dependencies-final.complete
 
       - name: Apply IntelGram changes
+        if: ${{ inputs.stock_control != true }}
         run: |
           set -euxo pipefail
           test "$(shasum -a 256 intelgram-local-profile-render-overrides.patch | awk '{print $1}')" = "$PATCH_SHA256"
@@ -280,6 +287,19 @@ jobs:
             -D CMAKE_OSX_ARCHITECTURES=arm64
           cmake --build ../out --config Release --target Telegram --parallel 3
 
+      
+       - name: Rename stock app for control smoke test
+       if: ${{ inputs.stock_control == true }}
+                run: |
+       set -euxo pipefail
+       APP_PATH="$(find tdesktop/out/Release -maxdepth 2 -type d -name '*.app' | head -n 1)"
+       test -d "$APP_PATH"
+       ditto "$APP_PATH" "tdesktop/out/Release/IntelGram.app"
+       APP_NAME="$(basename "$APP_PATH" .app)"
+       cp "tdesktop/out/Release/IntelGram.app/Contents/MacOS/$APP_NAME" "tdesktop/out/Release/IntelGram.app/Contents/MacOS/IntelGram"
+       /usr/libexec/PlistBuddy -c 'Delete :CFBundleIdentifier' "tdesktop/out/Release/IntelGram.app/Contents/Info.plist" || true
+       /usr/libexec/PlistBuddy -c 'Add :CFBundleIdentifier string io.github.foolspec.IntelGram' "tdesktop/out/Release/IntelGram.app/Contents/Info.plist"
+       
       - name: Verify, launch, and package
         run: |
           set -euxo pipefail
