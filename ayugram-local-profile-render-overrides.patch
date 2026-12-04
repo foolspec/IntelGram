@@ -16113,10 +16113,10 @@ index 950f22d7e..94a19794a 100644
 +rpl::producer<TextWithEntities> IDValue(MsgId topicRootId);
 diff --git a/Telegram/SourceFiles/ayu/ui/visual_effects.cpp b/Telegram/SourceFiles/ayu/ui/visual_effects.cpp
 new file mode 100644
-index 000000000..88aa37e14
+index 000000000..97200c7c8
 --- /dev/null
 +++ b/Telegram/SourceFiles/ayu/ui/visual_effects.cpp
-@@ -0,0 +1,581 @@
+@@ -0,0 +1,601 @@
 +#include "ayu/ui/visual_effects.h"
 +
 +#include "ayu/ayu_settings.h"
@@ -16466,7 +16466,34 @@ index 000000000..88aa37e14
 +	Unexpected("IntelGramMotionStyle value.");
 +}
 +
++// WHY: SetWindowVisualEffect forces winId() and mutates the NSWindow/HWND
++// lib_ui manages. Before the first paint Qt may still recreate the native
++// window at show() while lib_ui's async poll re-applies title state, so
++// applying the effect in that window races the recreation and segfaults.
++void ApplyWindowVisualEffect(QWidget *window) {
++	if (window->property("ayuFirstPaintDone").toBool()) {
++		const auto &settings = AyuSettings::getInstance();
++		Platform::SetWindowVisualEffect(
++			window,
++			settings.transparentMode(),
++			settings.transparentBlur());
++	} else {
++		window->setProperty("ayuVisualEffectPending", true);
++	}
++}
++
 +} // namespace
++
++void NoteWindowPainted(QWidget *window) {
++	if (window->property("ayuFirstPaintDone").toBool()) {
++		return;
++	}
++	window->setProperty("ayuFirstPaintDone", true);
++	if (window->property("ayuVisualEffectPending").toBool()) {
++		window->setProperty("ayuVisualEffectPending", false);
++		ApplyWindowVisualEffect(window);
++	}
++}
 +
 +void PrepareWindow(QWidget *window) {
 +	window->setAutoFillBackground(false);
@@ -16476,20 +16503,13 @@ index 000000000..88aa37e14
 +	ApplyMotionSettings();
 +	ApplyGlassPalette(true);
 +	RefreshImage();
-+	const auto &settings = AyuSettings::getInstance();
-+	Platform::SetWindowVisualEffect(
-+		window,
-+		settings.transparentMode(),
-+		settings.transparentBlur());
++	ApplyWindowVisualEffect(window);
 +	window->update();
 +}
 +
 +void HandlePaletteChanged(QWidget *window) {
 +	ApplyGlassPalette(false);
-+	Platform::SetWindowVisualEffect(
-+		window,
-+		AyuSettings::getInstance().transparentMode(),
-+		AyuSettings::getInstance().transparentBlur());
++	ApplyWindowVisualEffect(window);
 +	window->update();
 +}
 +
@@ -16700,10 +16720,10 @@ index 000000000..88aa37e14
 +} // namespace Ayu::VisualEffects
 diff --git a/Telegram/SourceFiles/ayu/ui/visual_effects.h b/Telegram/SourceFiles/ayu/ui/visual_effects.h
 new file mode 100644
-index 000000000..fb06376f2
+index 000000000..f7e587588
 --- /dev/null
 +++ b/Telegram/SourceFiles/ayu/ui/visual_effects.h
-@@ -0,0 +1,16 @@
+@@ -0,0 +1,18 @@
 +#pragma once
 +
 +class QPainter;
@@ -16714,6 +16734,8 @@ index 000000000..fb06376f2
 +void PrepareWindow(QWidget *window);
 +void RefreshWindow(QWidget *window);
 +void HandlePaletteChanged(QWidget *window);
++// Applies a visual effect deferred until after the first paint.
++void NoteWindowPainted(QWidget *window);
 +void PaintWindow(QWidget *window, QPainter &painter);
 +void ApplyMotionSettings();
 +[[nodiscard]] bool WindowAnimationEnabled(QWidget *window);
@@ -30133,7 +30155,7 @@ index 2f0bde618..4a7af8d0f 100644
  	const auto iconw = descriptor.premium->width() + st::infoVerifiedCheckPosition.x();
  	const auto iconx = rectForName.x()
 diff --git a/Telegram/SourceFiles/window/main_window.cpp b/Telegram/SourceFiles/window/main_window.cpp
-index 999c2b79b..370e46fa4 100644
+index 999c2b79b..b5f1cdd85 100644
 --- a/Telegram/SourceFiles/window/main_window.cpp
 +++ b/Telegram/SourceFiles/window/main_window.cpp
 @@ -61,8 +61,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -30243,7 +30265,7 @@ index 999c2b79b..370e46fa4 100644
  	Platform::ActivateThisProcess();
  	raise();
  	activateWindow();
-@@ -661,6 +710,22 @@ void MainWindow::updatePalette() {
+@@ -661,6 +710,23 @@ void MainWindow::updatePalette() {
  	setPalette(p);
  }
  
@@ -30252,6 +30274,7 @@ index 999c2b79b..370e46fa4 100644
 +	auto p = QPainter(this);
 +	p.setClipRect(e->rect());
 +	Ayu::VisualEffects::PaintWindow(this, p);
++	Ayu::VisualEffects::NoteWindowPainted(this);
 +}
 +
 +void MainWindow::refreshGlassAnimationTimer() {
@@ -30266,7 +30289,7 @@ index 999c2b79b..370e46fa4 100644
  int MainWindow::computeMinWidth() const {
  	auto result = st::windowMinWidth;
  	if (_rightColumn) {
-@@ -688,7 +753,8 @@ int MainWindow::computeMinHeight() const {
+@@ -688,7 +754,8 @@ int MainWindow::computeMinHeight() const {
  }
  
  void MainWindow::refreshTitleWidget() {
@@ -30276,7 +30299,7 @@ index 999c2b79b..370e46fa4 100644
  		&& Core::App().settings().nativeWindowFrame()) {
  		setNativeFrame(true);
  		if (Platform::NativeTitleRequiresShadow()) {
-@@ -827,7 +893,9 @@ QRect MainWindow::countInitialGeometry(WindowPosition position) {
+@@ -827,7 +894,9 @@ QRect MainWindow::countInitialGeometry(WindowPosition position) {
  void MainWindow::firstShow() {
  	updateMinimumSize();
  	if (initGeometryFromSystem()) {
@@ -30286,7 +30309,7 @@ index 999c2b79b..370e46fa4 100644
  		return;
  	}
  	const auto geometry = countInitialGeometry(initialPosition());
-@@ -837,7 +905,39 @@ void MainWindow::firstShow() {
+@@ -837,7 +906,39 @@ void MainWindow::firstShow() {
  		).arg(geometry.width()
  		).arg(geometry.height()));
  	setGeometry(geometry);
@@ -30326,7 +30349,7 @@ index 999c2b79b..370e46fa4 100644
  }
  
  void MainWindow::positionUpdated() {
-@@ -921,7 +1021,9 @@ void MainWindow::updateTitle() {
+@@ -921,7 +1022,9 @@ void MainWindow::updateTitle() {
  		: Dialogs::Key();
  	const auto thread = key ? key.thread() : nullptr;
  	if (!thread) {
