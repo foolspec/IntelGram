@@ -23,8 +23,7 @@ on:
         description: Build pristine AyuGram without the IntelGram patch (control)
         required: false
         default: false
-        type: boolean        
-  
+        type: boolean
       windows_dependency_run_id:
         description: Optional completed run ID containing the final Windows dependency cache
         required: false
@@ -287,19 +286,19 @@ jobs:
             -D CMAKE_OSX_ARCHITECTURES=arm64
           cmake --build ../out --config Release --target Telegram --parallel 3
 
-      
-       - name: Rename stock app for control smoke test
+
+      - name: Rename stock app for control smoke test
          if: ${{ inputs.stock_control == true }}
-            run: |
-       set -euxo pipefail
-       APP_PATH="$(find tdesktop/out/Release -maxdepth 2 -type d -name '*.app' | head -n 1)"
-       test -d "$APP_PATH"
-       ditto "$APP_PATH" "tdesktop/out/Release/IntelGram.app"
-       APP_NAME="$(basename "$APP_PATH" .app)"
-       cp "tdesktop/out/Release/IntelGram.app/Contents/MacOS/$APP_NAME" "tdesktop/out/Release/IntelGram.app/Contents/MacOS/IntelGram"
-       /usr/libexec/PlistBuddy -c 'Delete :CFBundleIdentifier' "tdesktop/out/Release/IntelGram.app/Contents/Info.plist" || true
-       /usr/libexec/PlistBuddy -c 'Add :CFBundleIdentifier string io.github.foolspec.IntelGram' "tdesktop/out/Release/IntelGram.app/Contents/Info.plist"
-       
+    run: |
+          set -euxo pipefail
+          APP_PATH="$(find tdesktop/out/Release -maxdepth 2 -type d -name '*.app' | head -n 1)"
+          test -d "$APP_PATH"
+          ditto "$APP_PATH" "tdesktop/out/Release/IntelGram.app"
+          APP_NAME="$(basename "$APP_PATH" .app)"
+          cp "tdesktop/out/Release/IntelGram.app/Contents/MacOS/$APP_NAME" "tdesktop/out/Release/IntelGram.app/Contents/MacOS/IntelGram"
+          /usr/libexec/PlistBuddy -c 'Delete :CFBundleIdentifier' "tdesktop/out/Release/IntelGram.app/Contents/Info.plist" || true
+          /usr/libexec/PlistBuddy -c 'Add :CFBundleIdentifier string io.github.foolspec.IntelGram' "tdesktop/out/Release/IntelGram.app/Contents/Info.plist"
+
       - name: Verify, launch, and package
         run: |
           set -euxo pipefail
@@ -982,17 +981,17 @@ jobs:
           Premium now works the way it does in Telegram: open the Premium Bot chat, send /start, and the invoice appears right in the chat with its Pay button and plan-switch button; tapping Pay opens the native checkout panel from that invoice, and paying turns Premium on. The same chat covers /gift, /stars, /giveaway, and /stars_giveaway. Received gifts arrive the same way: a gift shows up as a message in the sender's chat, and View opens the Received Gift popup with its From, Date, and Value rows.
 
           Upgrade a gift to a collectible with the native Upgrade action: the upgrade fee comes out of your Stars balance, and the gift gains a generated model, pattern, and backdrop. Paid Stars reactions deduct from your balance and display on the message. Boost channels from the native Boost UI using Premium boosts, and the channel level reflects your boosts. Create Premium and Stars giveaways from the native giveaway flow; they complete and appear in the channel as giveaways.
-          
+
           Business greeting, away, working hours, location, and intro settings now save, and quick-reply shortcuts persist across restarts. Gifts can join collections and can be hidden or pinned, all from the native gift menu. Gifting to a friend now shows the gift under their profile, with Stars gifts deducted from your balance and recorded in your Stars history.
-          
+
           Stars live in Telegram's native My Stars screen, with Top Up Balance listing Telegram's 15 Stars packages and prices, from 100 to 150,000 Stars. Tapping a package opens Telegram's checkout panel with the saved American Express card already on file; Pay adds the Stars to your balance, and the checkout invoice carries a cover thumbnail.
-          
+
           Gift Stars to friends and buy/send gifts with Stars at Telegram's native star prices. Owned gifts show in the profile Gifts tab in Telegram's native grid, up to 200 gifts. Stars Balance and proceeds follow the 21-day maturity rule with a Fragment-style withdrawal flow. Earn Stars from Mini Apps: Daily Quest 50, Mini Game 25, Watch Ad 10.
 
           Premium and Business purchases run the native plan picker and checkout panel with the saved card; the badge, subscribed state, and features then appear as if the account owns them. Each account keeps its own profile clone and NFT collections, its own Stars balance, gifts, earnings, and Premium — switching accounts restores the right setup.
 
           This release also fixes the rough edges found in the v22 audit: converting a gift now returns 85% of its star price, matching Telegram; Stars history is recorded in a proper activity ledger instead of staying empty; Premium now expires as expected; and the in-app update log finally describes the 1:1 checkout and the new gift, Premium, and Business features.
-          
+
           Honest limits: collectibles can't be worn, transferred, resold, or crafted; a gifted Premium badge shows on the friend's profile, but Premium features stay with your own account; local giveaways don't appear in channel statistics.
 
           No real card details are collected, no payment provider is contacted, and no Telegram payment, gift-transfer, or subscription API is invoked. Built from the official AyuGram Desktop v7.2.9 upstream source." \
