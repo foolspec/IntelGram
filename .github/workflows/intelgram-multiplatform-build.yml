@@ -289,8 +289,8 @@ jobs:
 
       
        - name: Rename stock app for control smoke test
-       if: ${{ inputs.stock_control == true }}
-                run: |
+         if: ${{ inputs.stock_control == true }}
+            run: |
        set -euxo pipefail
        APP_PATH="$(find tdesktop/out/Release -maxdepth 2 -type d -name '*.app' | head -n 1)"
        test -d "$APP_PATH"
