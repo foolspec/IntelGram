@@ -564,8 +564,12 @@ jobs:
             "/MP     # Enable multi process build.",
             "/MP1    # Limit compiler fanout for generated Qt resources.")
           if ($updated -eq $options) { throw "Expected the pinned /MP compiler option" }
+          $updated = $updated.Replace(
+          "/MP1    # Limit compiler fanout for generated Qt resources.",
+          "/MP1    # Limit compiler fanout for generated Qt resources.`n        /Zm1000 # Raise the compiler memory limit for large files.")
           [IO.File]::WriteAllText($optionsPath, $updated, [Text.UTF8Encoding]::new($false))
           Select-String -Path $optionsPath -SimpleMatch "/MP1"
+          Select-String -Path $optionsPath -SimpleMatch "/Zm1000"
 
       - name: Apply IntelGram changes
         shell: pwsh
