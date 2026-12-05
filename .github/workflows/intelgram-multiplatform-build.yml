@@ -617,10 +617,10 @@ jobs:
           Select-String -Path tdesktop/Telegram/SourceFiles/ayu/ui/settings/settings_main.cpp -SimpleMatch 'tr::ayu_IntelGramUpdateLogDisguise'
           Select-String -Path tdesktop/Telegram/SourceFiles/intro/intro_widget.cpp -SimpleMatch 'Ayu::VisibleClientName()'
       - name: Enlarge page file for the Windows compiler
-              uses: al-cheb/configure-pagefile-action@v1.4
-                      with:
-                                minimum-size: 32GB
-                                          disk-root: 'D:'
+        uses: al-cheb/configure-pagefile-action@v1.4
+        with:
+          minimum-size: 32GB
+          disk-root: 'D:'
       - name: Configure and build
         shell: cmd
         working-directory: tdesktop\Telegram
