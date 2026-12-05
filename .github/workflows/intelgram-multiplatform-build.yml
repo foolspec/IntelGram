@@ -564,12 +564,8 @@ jobs:
             "/MP     # Enable multi process build.",
             "/MP1    # Limit compiler fanout for generated Qt resources.")
           if ($updated -eq $options) { throw "Expected the pinned /MP compiler option" }
-          $updated = $updated.Replace(
-          "/MP1    # Limit compiler fanout for generated Qt resources.",
-          "/MP1    # Limit compiler fanout for generated Qt resources.`n        /Zm1000 # Raise the compiler memory limit for large files.")
           [IO.File]::WriteAllText($optionsPath, $updated, [Text.UTF8Encoding]::new($false))
           Select-String -Path $optionsPath -SimpleMatch "/MP1"
-          Select-String -Path $optionsPath -SimpleMatch "/Zm1000"
 
       - name: Apply IntelGram changes
         shell: pwsh
@@ -620,7 +616,11 @@ jobs:
           Select-String -Path tdesktop/Telegram/SourceFiles/ayu/ui/settings/settings_main.cpp -SimpleMatch 'showOther(MainId())'
           Select-String -Path tdesktop/Telegram/SourceFiles/ayu/ui/settings/settings_main.cpp -SimpleMatch 'tr::ayu_IntelGramUpdateLogDisguise'
           Select-String -Path tdesktop/Telegram/SourceFiles/intro/intro_widget.cpp -SimpleMatch 'Ayu::VisibleClientName()'
-
+      - name: Enlarge page file for the Windows compiler
+              uses: al-cheb/configure-pagefile-action@v1.4
+                      with:
+                                minimum-size: 32GB
+                                          disk-root: 'D:'
       - name: Configure and build
         shell: cmd
         working-directory: tdesktop\Telegram
@@ -773,7 +773,7 @@ jobs:
           # shellcheck disable=SC2016
           grep -F -- 'cmake --build ../out --config "${CONFIG:-Release}" -- -k 0' \
             tdesktop/Telegram/build/docker/centos_env/build.sh
-          docker pull ghcr.io/telegramdesktop/tdesktop/centos_env:latest
+          docker pull ghcr.io/telegramdesktop/tdesktop/centos_env@sha256:e11e3290000221a77c27b1e033e82808c8104b66ce397681a7f2cd0f7f7c3c4b
           mkdir -p "$GITHUB_WORKSPACE/ada" "$GITHUB_WORKSPACE/protobuf" "$GITHUB_WORKSPACE/tlottie"
           docker run --rm -i \
             -u "$(id -u)" \
@@ -782,7 +782,7 @@ jobs:
             -v "$GITHUB_WORKSPACE/ada:/work/ada" \
             -v "$GITHUB_WORKSPACE/protobuf:/work/protobuf" \
             -v "$GITHUB_WORKSPACE/tlottie:/work/tlottie" \
-            ghcr.io/telegramdesktop/tdesktop/centos_env:latest \
+            ghcr.io/telegramdesktop/tdesktop/centos_env@sha256:e11e3290000221a77c27b1e033e82808c8104b66ce397681a7f2cd0f7f7c3c4b \
             bash -eux <<'CONTAINER_EOS'
           mkdir -p /work/ada
           if [ ! -s /work/ada/config-path.txt ]; then
