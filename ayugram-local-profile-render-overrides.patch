@@ -1,5 +1,5 @@
 diff --git a/.gitmodules b/.gitmodules
-index 133edc0b6..c7e0637eb 100644
+index 133edc0..c7e0637 100644
 --- a/.gitmodules
 +++ b/.gitmodules
 @@ -21,7 +21,7 @@
@@ -12,7 +12,7 @@ index 133edc0b6..c7e0637eb 100644
  	path = Telegram/lib_lottie
  	url = https://github.com/desktop-app/lib_lottie.git
 diff --git a/Telegram/CMakeLists.txt b/Telegram/CMakeLists.txt
-index a957cfd5c..f43d045e2 100644
+index a957cfd..f43d045 100644
 --- a/Telegram/CMakeLists.txt
 +++ b/Telegram/CMakeLists.txt
 @@ -131,10 +131,18 @@ set(ayugram_files
@@ -1115,7 +1115,7 @@ HcmV?d00001
 
 diff --git a/Telegram/Resources/icons/menu/keyboard.svg b/Telegram/Resources/icons/menu/keyboard.svg
 new file mode 100644
-index 000000000..e1d8731da
+index 0000000..e1d8731
 --- /dev/null
 +++ b/Telegram/Resources/icons/menu/keyboard.svg
 @@ -0,0 +1,16 @@
@@ -1137,7 +1137,7 @@ index 000000000..e1d8731da
 +</svg>
 diff --git a/Telegram/Resources/icons/profile/edit_info.svg b/Telegram/Resources/icons/profile/edit_info.svg
 new file mode 100644
-index 000000000..12cb629d7
+index 0000000..12cb629
 --- /dev/null
 +++ b/Telegram/Resources/icons/profile/edit_info.svg
 @@ -0,0 +1,3 @@
@@ -1145,7 +1145,7 @@ index 000000000..12cb629d7
 +  <path fill="#FFFFFF" d="M55.713,10.923L62.077,17.287C64.811,20.02 64.811,24.453 62.077,27.186L28.533,60.73C27.45,61.813 25.993,62.441 24.462,62.485L14.338,62.774C12.13,62.837 10.289,61.098 10.226,58.89L10.226,58.662L10.515,48.538C10.559,47.007 11.187,45.55 12.27,44.467L45.814,10.923C48.547,8.189 52.98,8.189 55.713,10.923ZM41.07,22.737L15.805,48.002C15.625,48.183 15.52,48.425 15.513,48.681L15.254,57.746L24.319,57.487C24.575,57.48 24.817,57.375 24.998,57.195L50.262,31.929L41.07,22.737ZM49.349,14.458L44.605,19.202L53.797,28.394L58.542,23.651C59.323,22.87 59.323,21.603 58.542,20.822L52.178,14.458L52.026,14.321C51.24,13.68 50.081,13.726 49.349,14.458Z"/>
 +</svg>
 diff --git a/Telegram/Resources/langs/lang.strings b/Telegram/Resources/langs/lang.strings
-index 7f492089e..480c64dee 100644
+index 7f49208..480c64d 100644
 --- a/Telegram/Resources/langs/lang.strings
 +++ b/Telegram/Resources/langs/lang.strings
 @@ -1908,6 +1908,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -1693,7 +1693,7 @@ index 7f492089e..480c64dee 100644
 +"ayu_VaultExportComplete" = "IntelGram export completed.";
 +"ayu_VaultProtectedPolicy" = "Telegram's Restrict Saving Content setting is preserved. Protected and self-destructing content is never copied into search, rules, exports, or backups.";
 diff --git a/Telegram/Resources/qrc/ayu/ayu.qrc b/Telegram/Resources/qrc/ayu/ayu.qrc
-index 3b1f5fc04..a09cc249b 100644
+index 3b1f5fc..a09cc24 100644
 --- a/Telegram/Resources/qrc/ayu/ayu.qrc
 +++ b/Telegram/Resources/qrc/ayu/ayu.qrc
 @@ -20,6 +20,8 @@
@@ -1706,7 +1706,7 @@ index 3b1f5fc04..a09cc249b 100644
          <file alias="art/ayu/win95/app_icon.ico">../../art/ayu/win95/app_icon.ico</file>
          <file alias="art/ayu/yaplus/app.svg">../../art/ayu/yaplus/app.svg</file>
 diff --git a/Telegram/SourceFiles/api/api_bot.cpp b/Telegram/SourceFiles/api/api_bot.cpp
-index 7690ee150..732bfbff0 100644
+index 7690ee1..732bfbf 100644
 --- a/Telegram/SourceFiles/api/api_bot.cpp
 +++ b/Telegram/SourceFiles/api/api_bot.cpp
 @@ -32,6 +32,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -1730,7 +1730,7 @@ index 7690ee150..732bfbff0 100644
  }
  
 diff --git a/Telegram/SourceFiles/api/api_premium.cpp b/Telegram/SourceFiles/api/api_premium.cpp
-index 215c9640f..aac39da11 100644
+index 215c964..aac39da 100644
 --- a/Telegram/SourceFiles/api/api_premium.cpp
 +++ b/Telegram/SourceFiles/api/api_premium.cpp
 @@ -648,6 +648,36 @@ Data::PremiumSubscriptionOptions PremiumGiftCodeOptions::optionsForGiveaway(
@@ -1771,7 +1771,7 @@ index 215c9640f..aac39da11 100644
  -> rpl::producer<rpl::no_value, QString> {
  	return [=](auto consumer) {
 diff --git a/Telegram/SourceFiles/api/api_premium.h b/Telegram/SourceFiles/api/api_premium.h
-index 08b0f28b1..f49e49c0b 100644
+index 08b0f28..f49e49c 100644
 --- a/Telegram/SourceFiles/api/api_premium.h
 +++ b/Telegram/SourceFiles/api/api_premium.h
 @@ -182,6 +182,9 @@ public:
@@ -1785,7 +1785,7 @@ index 08b0f28b1..f49e49c0b 100644
  	[[nodiscard]] int monthsFromPreset(int monthsIndex);
  	[[nodiscard]] Payments::InvoicePremiumGiftCode invoice(
 diff --git a/Telegram/SourceFiles/api/api_premium_option.cpp b/Telegram/SourceFiles/api/api_premium_option.cpp
-index 3acd9aca2..7ac532441 100644
+index 3acd9ac..7ac5324 100644
 --- a/Telegram/SourceFiles/api/api_premium_option.cpp
 +++ b/Telegram/SourceFiles/api/api_premium_option.cpp
 @@ -28,6 +28,7 @@ Data::PremiumSubscriptionOption CreateSubscriptionOption(
@@ -1805,7 +1805,7 @@ index 3acd9aca2..7ac532441 100644
  	};
  }
 diff --git a/Telegram/SourceFiles/api/api_views.cpp b/Telegram/SourceFiles/api/api_views.cpp
-index 54e1b7e85..b9cce3683 100644
+index 54e1b7e..b9cce36 100644
 --- a/Telegram/SourceFiles/api/api_views.cpp
 +++ b/Telegram/SourceFiles/api/api_views.cpp
 @@ -17,7 +17,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -1838,7 +1838,7 @@ index 54e1b7e85..b9cce3683 100644
  	}
  	const auto id = item->id;
 diff --git a/Telegram/SourceFiles/apiwrap.cpp b/Telegram/SourceFiles/apiwrap.cpp
-index 8bf7053f5..32b893504 100644
+index 8bf7053..32b8935 100644
 --- a/Telegram/SourceFiles/apiwrap.cpp
 +++ b/Telegram/SourceFiles/apiwrap.cpp
 @@ -41,6 +41,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -1927,7 +1927,7 @@ index 8bf7053f5..32b893504 100644
  				const MTPUpdates &result,
  				const MTP::Response &response) {
 diff --git a/Telegram/SourceFiles/ayu/ayu_infra.cpp b/Telegram/SourceFiles/ayu/ayu_infra.cpp
-index 2fa8a2a3f..2c0ecb5a4 100644
+index 2fa8a2a..2c0ecb5 100644
 --- a/Telegram/SourceFiles/ayu/ayu_infra.cpp
 +++ b/Telegram/SourceFiles/ayu/ayu_infra.cpp
 @@ -11,7 +11,9 @@
@@ -1957,7 +1957,7 @@ index 2fa8a2a3f..2c0ecb5a4 100644
  	initWorker();
  	initRCManager();
 diff --git a/Telegram/SourceFiles/ayu/ayu_settings.cpp b/Telegram/SourceFiles/ayu/ayu_settings.cpp
-index 2711b7c1b..d1be549eb 100644
+index 2711b7c..d1be549 100644
 --- a/Telegram/SourceFiles/ayu/ayu_settings.cpp
 +++ b/Telegram/SourceFiles/ayu/ayu_settings.cpp
 @@ -12,6 +12,7 @@
@@ -2990,7 +2990,7 @@ index 2711b7c1b..d1be549eb 100644
  	s._simpleQuotesAndReplies = j.value("simpleQuotesAndReplies", defaults._simpleQuotesAndReplies.current());
  	s._hideFastShare = j.value("hideFastShare", defaults._hideFastShare.current());
 diff --git a/Telegram/SourceFiles/ayu/ayu_settings.h b/Telegram/SourceFiles/ayu/ayu_settings.h
-index 49e9bff89..01d0dbc57 100644
+index 49e9bff..01d0dbc 100644
 --- a/Telegram/SourceFiles/ayu/ayu_settings.h
 +++ b/Telegram/SourceFiles/ayu/ayu_settings.h
 @@ -51,6 +51,24 @@ enum class SendWithoutSoundOption {
@@ -3462,7 +3462,7 @@ index 49e9bff89..01d0dbc57 100644
  };
 diff --git a/Telegram/SourceFiles/ayu/data/intelgram_export.cpp b/Telegram/SourceFiles/ayu/data/intelgram_export.cpp
 new file mode 100644
-index 000000000..6f0f5ebf7
+index 0000000..6f0f5eb
 --- /dev/null
 +++ b/Telegram/SourceFiles/ayu/data/intelgram_export.cpp
 @@ -0,0 +1,410 @@
@@ -3878,7 +3878,7 @@ index 000000000..6f0f5ebf7
 +} // namespace IntelGram::Export
 diff --git a/Telegram/SourceFiles/ayu/data/intelgram_export.h b/Telegram/SourceFiles/ayu/data/intelgram_export.h
 new file mode 100644
-index 000000000..b4fbcfb3d
+index 0000000..b4fbcfb
 --- /dev/null
 +++ b/Telegram/SourceFiles/ayu/data/intelgram_export.h
 @@ -0,0 +1,36 @@
@@ -3920,7 +3920,7 @@ index 000000000..b4fbcfb3d
 +} // namespace IntelGram::Export
 diff --git a/Telegram/SourceFiles/ayu/data/intelgram_vault.cpp b/Telegram/SourceFiles/ayu/data/intelgram_vault.cpp
 new file mode 100644
-index 000000000..e8e35ffab
+index 0000000..e8e35ff
 --- /dev/null
 +++ b/Telegram/SourceFiles/ayu/data/intelgram_vault.cpp
 @@ -0,0 +1,1809 @@
@@ -5735,7 +5735,7 @@ index 000000000..e8e35ffab
 +} // namespace IntelGram::Vault
 diff --git a/Telegram/SourceFiles/ayu/data/intelgram_vault.h b/Telegram/SourceFiles/ayu/data/intelgram_vault.h
 new file mode 100644
-index 000000000..b38fa07a8
+index 0000000..b38fa07
 --- /dev/null
 +++ b/Telegram/SourceFiles/ayu/data/intelgram_vault.h
 @@ -0,0 +1,239 @@
@@ -5979,7 +5979,7 @@ index 000000000..b38fa07a8
 +
 +} // namespace IntelGram::Vault
 diff --git a/Telegram/SourceFiles/ayu/data/messages_storage.cpp b/Telegram/SourceFiles/ayu/data/messages_storage.cpp
-index 8a658cd55..e21cb3b02 100644
+index 8a658cd..e21cb3b 100644
 --- a/Telegram/SourceFiles/ayu/data/messages_storage.cpp
 +++ b/Telegram/SourceFiles/ayu/data/messages_storage.cpp
 @@ -85,6 +85,12 @@ void map(not_null<HistoryItem*> item, AyuMessageBase &message) {
@@ -6009,7 +6009,7 @@ index 8a658cd55..e21cb3b02 100644
  	map(item, message);
  
 diff --git a/Telegram/SourceFiles/ayu/features/forward/ayu_forward.cpp b/Telegram/SourceFiles/ayu/features/forward/ayu_forward.cpp
-index 7b6bb9b3c..9e5e5c1d2 100644
+index 7b6bb9b..9e5e5c1 100644
 --- a/Telegram/SourceFiles/ayu/features/forward/ayu_forward.cpp
 +++ b/Telegram/SourceFiles/ayu/features/forward/ayu_forward.cpp
 @@ -225,23 +225,16 @@ void sendMedia(
@@ -6042,7 +6042,7 @@ index 7b6bb9b3c..9e5e5c1d2 100644
  
  struct ForwardChunk
 diff --git a/Telegram/SourceFiles/ayu/ui/ayu_logo.cpp b/Telegram/SourceFiles/ayu/ui/ayu_logo.cpp
-index ce1366210..54d1406a7 100644
+index ce13662..54d1406 100644
 --- a/Telegram/SourceFiles/ayu/ui/ayu_logo.cpp
 +++ b/Telegram/SourceFiles/ayu/ui/ayu_logo.cpp
 @@ -7,6 +7,7 @@
@@ -6118,7 +6118,7 @@ index ce1366210..54d1406a7 100644
  }
  
 diff --git a/Telegram/SourceFiles/ayu/ui/ayu_logo.h b/Telegram/SourceFiles/ayu/ui/ayu_logo.h
-index 762bd564c..1812ad0cf 100644
+index 762bd56..1812ad0 100644
 --- a/Telegram/SourceFiles/ayu/ui/ayu_logo.h
 +++ b/Telegram/SourceFiles/ayu/ui/ayu_logo.h
 @@ -22,6 +22,7 @@ ICON(WIN95, "win95");
@@ -6130,7 +6130,7 @@ index 762bd564c..1812ad0cf 100644
  void loadAppIco();
  QString appIcoPath();
 diff --git a/Telegram/SourceFiles/ayu/ui/ayu_styles.style b/Telegram/SourceFiles/ayu/ui/ayu_styles.style
-index 66059b446..29dea0703 100644
+index 66059b4..29dea07 100644
 --- a/Telegram/SourceFiles/ayu/ui/ayu_styles.style
 +++ b/Telegram/SourceFiles/ayu/ui/ayu_styles.style
 @@ -18,6 +18,12 @@ iconPickerSelectedRounding: 12px;
@@ -6147,7 +6147,7 @@ index 66059b446..29dea0703 100644
  imageViewPadding: margins(22px, 10px, 22px, 10px);
  imageViewInnerPadding: margins(16px, 16px, 16px, 16px);
 diff --git a/Telegram/SourceFiles/ayu/ui/context_menu/context_menu.cpp b/Telegram/SourceFiles/ayu/ui/context_menu/context_menu.cpp
-index cd3747cc6..a192504f3 100644
+index cd3747c..a192504 100644
 --- a/Telegram/SourceFiles/ayu/ui/context_menu/context_menu.cpp
 +++ b/Telegram/SourceFiles/ayu/ui/context_menu/context_menu.cpp
 @@ -11,12 +11,15 @@
@@ -6393,7 +6393,7 @@ index cd3747cc6..a192504f3 100644
  	}
  
 diff --git a/Telegram/SourceFiles/ayu/ui/context_menu/context_menu.h b/Telegram/SourceFiles/ayu/ui/context_menu/context_menu.h
-index 02133dda3..833b17a06 100644
+index 02133dd..833b17a 100644
 --- a/Telegram/SourceFiles/ayu/ui/context_menu/context_menu.h
 +++ b/Telegram/SourceFiles/ayu/ui/context_menu/context_menu.h
 @@ -42,6 +42,15 @@ void AddDeleteOwnMessagesAction(PeerData *peerData,
@@ -6414,7 +6414,7 @@ index 02133dda3..833b17a06 100644
  void AddMessageDetailsAction(not_null<Ui::PopupMenu*> menu, HistoryItem *item);
 diff --git a/Telegram/SourceFiles/ayu/ui/discreet_mode.cpp b/Telegram/SourceFiles/ayu/ui/discreet_mode.cpp
 new file mode 100644
-index 000000000..504674cc6
+index 0000000..504674c
 --- /dev/null
 +++ b/Telegram/SourceFiles/ayu/ui/discreet_mode.cpp
 @@ -0,0 +1,83 @@
@@ -6503,7 +6503,7 @@ index 000000000..504674cc6
 +} // namespace Ayu
 diff --git a/Telegram/SourceFiles/ayu/ui/discreet_mode.h b/Telegram/SourceFiles/ayu/ui/discreet_mode.h
 new file mode 100644
-index 000000000..d02375f9a
+index 0000000..d02375f
 --- /dev/null
 +++ b/Telegram/SourceFiles/ayu/ui/discreet_mode.h
 @@ -0,0 +1,18 @@
@@ -6527,7 +6527,7 @@ index 000000000..d02375f9a
 +} // namespace Ayu
 diff --git a/Telegram/SourceFiles/ayu/ui/local_channel_ownership.cpp b/Telegram/SourceFiles/ayu/ui/local_channel_ownership.cpp
 new file mode 100644
-index 000000000..baec192bc
+index 0000000..baec192
 --- /dev/null
 +++ b/Telegram/SourceFiles/ayu/ui/local_channel_ownership.cpp
 @@ -0,0 +1,1946 @@
@@ -8479,7 +8479,7 @@ index 000000000..baec192bc
 +} // namespace Ayu
 diff --git a/Telegram/SourceFiles/ayu/ui/local_channel_ownership.h b/Telegram/SourceFiles/ayu/ui/local_channel_ownership.h
 new file mode 100644
-index 000000000..cd788052b
+index 0000000..cd78805
 --- /dev/null
 +++ b/Telegram/SourceFiles/ayu/ui/local_channel_ownership.h
 @@ -0,0 +1,62 @@
@@ -8547,7 +8547,7 @@ index 000000000..cd788052b
 +} // namespace Ayu
 diff --git a/Telegram/SourceFiles/ayu/ui/local_channel_workspace.cpp b/Telegram/SourceFiles/ayu/ui/local_channel_workspace.cpp
 new file mode 100644
-index 000000000..db89c0fd6
+index 0000000..db89c0f
 --- /dev/null
 +++ b/Telegram/SourceFiles/ayu/ui/local_channel_workspace.cpp
 @@ -0,0 +1,790 @@
@@ -9343,7 +9343,7 @@ index 000000000..db89c0fd6
 +} // namespace Ayu
 diff --git a/Telegram/SourceFiles/ayu/ui/local_channel_workspace.h b/Telegram/SourceFiles/ayu/ui/local_channel_workspace.h
 new file mode 100644
-index 000000000..80ad66290
+index 0000000..80ad662
 --- /dev/null
 +++ b/Telegram/SourceFiles/ayu/ui/local_channel_workspace.h
 @@ -0,0 +1,16 @@
@@ -9364,7 +9364,7 @@ index 000000000..80ad66290
 +
 +} // namespace Ayu
 diff --git a/Telegram/SourceFiles/ayu/ui/settings/settings_appearance.cpp b/Telegram/SourceFiles/ayu/ui/settings/settings_appearance.cpp
-index 98e492a80..f8df2ef68 100644
+index 98e492a..f8df2ef 100644
 --- a/Telegram/SourceFiles/ayu/ui/settings/settings_appearance.cpp
 +++ b/Telegram/SourceFiles/ayu/ui/settings/settings_appearance.cpp
 @@ -15,8 +15,11 @@
@@ -9523,7 +9523,7 @@ index 98e492a80..f8df2ef68 100644
  	return AyuAppearance::Id();
  }
 diff --git a/Telegram/SourceFiles/ayu/ui/settings/settings_appearance.h b/Telegram/SourceFiles/ayu/ui/settings/settings_appearance.h
-index 869861bba..7395a80ec 100644
+index 869861b..7395a80 100644
 --- a/Telegram/SourceFiles/ayu/ui/settings/settings_appearance.h
 +++ b/Telegram/SourceFiles/ayu/ui/settings/settings_appearance.h
 @@ -23,6 +23,18 @@ public:
@@ -9546,7 +9546,7 @@ index 869861bba..7395a80ec 100644
  
  [[nodiscard]] Type AyuAppearanceId();
 diff --git a/Telegram/SourceFiles/ayu/ui/settings/settings_ayu.cpp b/Telegram/SourceFiles/ayu/ui/settings/settings_ayu.cpp
-index 657677d61..5c9576050 100644
+index 657677d..5c95760 100644
 --- a/Telegram/SourceFiles/ayu/ui/settings/settings_ayu.cpp
 +++ b/Telegram/SourceFiles/ayu/ui/settings/settings_ayu.cpp
 @@ -664,12 +664,6 @@ void BuildSpyEssentials(SectionBuilder &builder, AyuSectionBuilder &ayu) {
@@ -9563,7 +9563,7 @@ index 657677d61..5c9576050 100644
  		.id = u"ayu/disableAds"_q,
  		.title = tr::ayu_DisableAds(),
 diff --git a/Telegram/SourceFiles/ayu/ui/settings/settings_main.cpp b/Telegram/SourceFiles/ayu/ui/settings/settings_main.cpp
-index a4b1e7ad4..9e4d787a7 100644
+index a4b1e7a..9e4d787 100644
 --- a/Telegram/SourceFiles/ayu/ui/settings/settings_main.cpp
 +++ b/Telegram/SourceFiles/ayu/ui/settings/settings_main.cpp
 @@ -6,31 +6,43 @@
@@ -9929,7 +9929,7 @@ index a4b1e7ad4..9e4d787a7 100644
  	builder.addSkip();
  }
 diff --git a/Telegram/SourceFiles/ayu/ui/settings/settings_other.cpp b/Telegram/SourceFiles/ayu/ui/settings/settings_other.cpp
-index 929cf4609..d424c0e2e 100644
+index 929cf46..d424c0e 100644
 --- a/Telegram/SourceFiles/ayu/ui/settings/settings_other.cpp
 +++ b/Telegram/SourceFiles/ayu/ui/settings/settings_other.cpp
 @@ -6,33 +6,51 @@
@@ -11403,7 +11403,7 @@ index 929cf4609..d424c0e2e 100644
  	return AyuOther::Id();
  }
 diff --git a/Telegram/SourceFiles/ayu/ui/settings/settings_other.h b/Telegram/SourceFiles/ayu/ui/settings/settings_other.h
-index a7d340f8d..a4095ea60 100644
+index a7d340f..a4095ea 100644
 --- a/Telegram/SourceFiles/ayu/ui/settings/settings_other.h
 +++ b/Telegram/SourceFiles/ayu/ui/settings/settings_other.h
 @@ -23,6 +23,18 @@ public:
@@ -11427,7 +11427,7 @@ index a7d340f8d..a4095ea60 100644
  [[nodiscard]] Type AyuOtherId();
 diff --git a/Telegram/SourceFiles/ayu/ui/settings/settings_vault.cpp b/Telegram/SourceFiles/ayu/ui/settings/settings_vault.cpp
 new file mode 100644
-index 000000000..cdc7f17d5
+index 0000000..cdc7f17
 --- /dev/null
 +++ b/Telegram/SourceFiles/ayu/ui/settings/settings_vault.cpp
 @@ -0,0 +1,1026 @@
@@ -12459,7 +12459,7 @@ index 000000000..cdc7f17d5
 +} // namespace Settings
 diff --git a/Telegram/SourceFiles/ayu/ui/settings/settings_vault.h b/Telegram/SourceFiles/ayu/ui/settings/settings_vault.h
 new file mode 100644
-index 000000000..b4a7a0919
+index 0000000..b4a7a09
 --- /dev/null
 +++ b/Telegram/SourceFiles/ayu/ui/settings/settings_vault.h
 @@ -0,0 +1,53 @@
@@ -12518,7 +12518,7 @@ index 000000000..b4a7a0919
 +} // namespace Settings
 diff --git a/Telegram/SourceFiles/ayu/ui/settings/settings_visual_effects.cpp b/Telegram/SourceFiles/ayu/ui/settings/settings_visual_effects.cpp
 new file mode 100644
-index 000000000..398b9861e
+index 0000000..398b986
 --- /dev/null
 +++ b/Telegram/SourceFiles/ayu/ui/settings/settings_visual_effects.cpp
 @@ -0,0 +1,318 @@
@@ -12842,7 +12842,7 @@ index 000000000..398b9861e
 +} // namespace Settings
 diff --git a/Telegram/SourceFiles/ayu/ui/settings/settings_visual_effects.h b/Telegram/SourceFiles/ayu/ui/settings/settings_visual_effects.h
 new file mode 100644
-index 000000000..57e78a5ff
+index 0000000..57e78a5
 --- /dev/null
 +++ b/Telegram/SourceFiles/ayu/ui/settings/settings_visual_effects.h
 @@ -0,0 +1,24 @@
@@ -12871,7 +12871,7 @@ index 000000000..57e78a5ff
 +
 +} // namespace Settings
 diff --git a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp
-index c9d247a20..86bd7833d 100644
+index c9d247a..86bd783 100644
 --- a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp
 +++ b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp
 @@ -6,15 +6,2754 @@
@@ -15647,7 +15647,7 @@ index c9d247a20..86bd7833d 100644
  			? TextWithEntities()
  			: tr::marked(IDString(peer));
 diff --git a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.h b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.h
-index 950f22d7e..94a19794a 100644
+index 950f22d..94a1979 100644
 --- a/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.h
 +++ b/Telegram/SourceFiles/ayu/ui/utils/ayu_profile_values.h
 @@ -6,8 +6,458 @@
@@ -16113,10 +16113,10 @@ index 950f22d7e..94a19794a 100644
 +rpl::producer<TextWithEntities> IDValue(MsgId topicRootId);
 diff --git a/Telegram/SourceFiles/ayu/ui/visual_effects.cpp b/Telegram/SourceFiles/ayu/ui/visual_effects.cpp
 new file mode 100644
-index 000000000..97200c7c8
+index 0000000..6b2ba29
 --- /dev/null
 +++ b/Telegram/SourceFiles/ayu/ui/visual_effects.cpp
-@@ -0,0 +1,601 @@
+@@ -0,0 +1,613 @@
 +#include "ayu/ui/visual_effects.h"
 +
 +#include "ayu/ayu_settings.h"
@@ -16132,6 +16132,7 @@ index 000000000..97200c7c8
 +#include <algorithm>
 +#include <array>
 +#include <cmath>
++#include <QtCore/QTimer>
 +#include <QtGui/QBrush>
 +#include <QtGui/QCursor>
 +#include <QtGui/QLinearGradient>
@@ -16468,8 +16469,8 @@ index 000000000..97200c7c8
 +
 +// WHY: SetWindowVisualEffect forces winId() and mutates the NSWindow/HWND
 +// lib_ui manages. Before the first paint Qt may still recreate the native
-+// window at show() while lib_ui's async poll re-applies title state, so
-+// applying the effect in that window races the recreation and segfaults.
++// window at show(), so applying the effect there races the recreation and
++// segfaults; the paint path must never touch the native window.
 +void ApplyWindowVisualEffect(QWidget *window) {
 +	if (window->property("ayuFirstPaintDone").toBool()) {
 +		const auto &settings = AyuSettings::getInstance();
@@ -16489,10 +16490,21 @@ index 000000000..97200c7c8
 +		return;
 +	}
 +	window->setProperty("ayuFirstPaintDone", true);
-+	if (window->property("ayuVisualEffectPending").toBool()) {
-+		window->setProperty("ayuVisualEffectPending", false);
-+		ApplyWindowVisualEffect(window);
++	if (!window->property("ayuVisualEffectPending").toBool()) {
++		return;
 +	}
++	window->setProperty("ayuVisualEffectPending", false);
++	// With transparency off a fresh window already has stock state.
++	if (!AyuSettings::getInstance().transparentMode()) {
++		return;
++	}
++	// Apply from the event loop, after the window is shown and settled.
++	QTimer::singleShot(0, window, [window] {
++		if (window->windowHandle() == nullptr) {
++			return;
++		}
++		ApplyWindowVisualEffect(window);
++	});
 +}
 +
 +void PrepareWindow(QWidget *window) {
@@ -16720,7 +16732,7 @@ index 000000000..97200c7c8
 +} // namespace Ayu::VisualEffects
 diff --git a/Telegram/SourceFiles/ayu/ui/visual_effects.h b/Telegram/SourceFiles/ayu/ui/visual_effects.h
 new file mode 100644
-index 000000000..f7e587588
+index 0000000..dcadac2
 --- /dev/null
 +++ b/Telegram/SourceFiles/ayu/ui/visual_effects.h
 @@ -0,0 +1,18 @@
@@ -16734,7 +16746,7 @@ index 000000000..f7e587588
 +void PrepareWindow(QWidget *window);
 +void RefreshWindow(QWidget *window);
 +void HandlePaletteChanged(QWidget *window);
-+// Applies a visual effect deferred until after the first paint.
++// Schedules a pending visual effect from the event loop, after the first paint.
 +void NoteWindowPainted(QWidget *window);
 +void PaintWindow(QWidget *window, QPainter &painter);
 +void ApplyMotionSettings();
@@ -16743,7 +16755,7 @@ index 000000000..f7e587588
 +
 +} // namespace Ayu::VisualEffects
 diff --git a/Telegram/SourceFiles/ayu/utils/telegram_helpers.cpp b/Telegram/SourceFiles/ayu/utils/telegram_helpers.cpp
-index 5d80efc03..c670094d5 100644
+index 5d80efc..c670094 100644
 --- a/Telegram/SourceFiles/ayu/utils/telegram_helpers.cpp
 +++ b/Telegram/SourceFiles/ayu/utils/telegram_helpers.cpp
 @@ -13,6 +13,7 @@
@@ -16928,7 +16940,7 @@ index 5d80efc03..c670094d5 100644
  	const auto botId = isSupporter ? regDateBotId : regDateBotFallbackId;
  	const auto botUsername = isSupporter ? regDateBotUsername : regDateBotFallbackUsername;
 diff --git a/Telegram/SourceFiles/ayu/utils/telegram_helpers.h b/Telegram/SourceFiles/ayu/utils/telegram_helpers.h
-index 5ba9f7bb0..8d815355a 100644
+index 5ba9f7b..8d81535 100644
 --- a/Telegram/SourceFiles/ayu/utils/telegram_helpers.h
 +++ b/Telegram/SourceFiles/ayu/utils/telegram_helpers.h
 @@ -62,6 +62,7 @@ ID getBareID(not_null<PeerData*> peer);
@@ -16940,7 +16952,7 @@ index 5ba9f7bb0..8d815355a 100644
  CustomBadge getCustomBadge(ID peerId);
  
 diff --git a/Telegram/SourceFiles/boxes/about_box.cpp b/Telegram/SourceFiles/boxes/about_box.cpp
-index 31c31395a..f37dcc06f 100644
+index 31c3139..f37dcc0 100644
 --- a/Telegram/SourceFiles/boxes/about_box.cpp
 +++ b/Telegram/SourceFiles/boxes/about_box.cpp
 @@ -7,6 +7,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -17018,7 +17030,7 @@ index 31c31395a..f37dcc06f 100644
  }
 -
 diff --git a/Telegram/SourceFiles/boxes/gift_premium_box.cpp b/Telegram/SourceFiles/boxes/gift_premium_box.cpp
-index b249a7b1e..e1fe1fa83 100644
+index b249a7b..e1fe1fa 100644
 --- a/Telegram/SourceFiles/boxes/gift_premium_box.cpp
 +++ b/Telegram/SourceFiles/boxes/gift_premium_box.cpp
 @@ -49,6 +49,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -17068,7 +17080,7 @@ index b249a7b1e..e1fe1fa83 100644
  						rpl::single(dateText),
  						lt_text,
 diff --git a/Telegram/SourceFiles/boxes/peers/edit_peer_color_box.cpp b/Telegram/SourceFiles/boxes/peers/edit_peer_color_box.cpp
-index 95fa841f7..c43199ea8 100644
+index 95fa841..c43199e 100644
 --- a/Telegram/SourceFiles/boxes/peers/edit_peer_color_box.cpp
 +++ b/Telegram/SourceFiles/boxes/peers/edit_peer_color_box.cpp
 @@ -7,9 +7,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -17096,7 +17108,7 @@ index 95fa841f7..c43199ea8 100644
  	const auto sampleSize = st::settingsColorSampleSize;
  
 diff --git a/Telegram/SourceFiles/boxes/peers/prepare_short_info_box.cpp b/Telegram/SourceFiles/boxes/peers/prepare_short_info_box.cpp
-index e2d4aa8a7..d4b4872cd 100644
+index e2d4aa8..d4b4872 100644
 --- a/Telegram/SourceFiles/boxes/peers/prepare_short_info_box.cpp
 +++ b/Telegram/SourceFiles/boxes/peers/prepare_short_info_box.cpp
 @@ -29,6 +29,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -17191,7 +17203,7 @@ index e2d4aa8a7..d4b4872cd 100644
  	const auto userpicPhoto = (userpicPhotoId
  		&& (userpicPhotoId != PeerData::kUnknownPhotoId)
 diff --git a/Telegram/SourceFiles/boxes/send_credits_box.cpp b/Telegram/SourceFiles/boxes/send_credits_box.cpp
-index 46252a51f..7844bd39b 100644
+index 46252a5..7844bd3 100644
 --- a/Telegram/SourceFiles/boxes/send_credits_box.cpp
 +++ b/Telegram/SourceFiles/boxes/send_credits_box.cpp
 @@ -574,6 +574,14 @@ void SendStarsForm(
@@ -17210,7 +17222,7 @@ index 46252a51f..7844bd39b 100644
  		MTP_long(data->formId),
  		data->inputInvoice
 diff --git a/Telegram/SourceFiles/boxes/star_gift_auction_box.cpp b/Telegram/SourceFiles/boxes/star_gift_auction_box.cpp
-index 93b54f9b0..5b2cb4385 100644
+index 93b54f9..5b2cb43 100644
 --- a/Telegram/SourceFiles/boxes/star_gift_auction_box.cpp
 +++ b/Telegram/SourceFiles/boxes/star_gift_auction_box.cpp
 @@ -8,6 +8,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -17334,7 +17346,7 @@ index 93b54f9b0..5b2cb4385 100644
  
  [[nodiscard]] object_ptr<RpWidget> MakeAveragePriceValue(
 diff --git a/Telegram/SourceFiles/boxes/star_gift_box.cpp b/Telegram/SourceFiles/boxes/star_gift_box.cpp
-index d2931ec42..44d48a63c 100644
+index d2931ec..44d48a6 100644
 --- a/Telegram/SourceFiles/boxes/star_gift_box.cpp
 +++ b/Telegram/SourceFiles/boxes/star_gift_box.cpp
 @@ -14,6 +14,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -17827,7 +17839,7 @@ index d2931ec42..44d48a63c 100644
  			const auto showing = std::make_shared<bool>();
  			AddDivider(container);
 diff --git a/Telegram/SourceFiles/boxes/star_gift_box.h b/Telegram/SourceFiles/boxes/star_gift_box.h
-index f8b1db4de..7962212f1 100644
+index f8b1db4..7962212 100644
 --- a/Telegram/SourceFiles/boxes/star_gift_box.h
 +++ b/Telegram/SourceFiles/boxes/star_gift_box.h
 @@ -145,6 +145,10 @@ struct StarGiftUpgradeArgs {
@@ -17842,7 +17854,7 @@ index f8b1db4de..7962212f1 100644
  void ShowStarGiftUpgradeBox(StarGiftUpgradeArgs &&args);
  
 diff --git a/Telegram/SourceFiles/boxes/star_gift_resale_box.cpp b/Telegram/SourceFiles/boxes/star_gift_resale_box.cpp
-index 23ef4000c..78402c4de 100644
+index 23ef400..78402c4 100644
 --- a/Telegram/SourceFiles/boxes/star_gift_resale_box.cpp
 +++ b/Telegram/SourceFiles/boxes/star_gift_resale_box.cpp
 @@ -12,6 +12,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -17875,7 +17887,7 @@ index 23ef4000c..78402c4de 100644
  	}
  
 diff --git a/Telegram/SourceFiles/boxes/transfer_gift_box.cpp b/Telegram/SourceFiles/boxes/transfer_gift_box.cpp
-index 875009640..37e33f420 100644
+index 8750096..37e33f4 100644
 --- a/Telegram/SourceFiles/boxes/transfer_gift_box.cpp
 +++ b/Telegram/SourceFiles/boxes/transfer_gift_box.cpp
 @@ -11,6 +11,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -18122,7 +18134,7 @@ index 875009640..37e33f420 100644
  				state->attempt,
  				finish);
 diff --git a/Telegram/SourceFiles/boxes/transfer_gift_box.h b/Telegram/SourceFiles/boxes/transfer_gift_box.h
-index e1929260e..57f702e4d 100644
+index e192926..57f702e 100644
 --- a/Telegram/SourceFiles/boxes/transfer_gift_box.h
 +++ b/Telegram/SourceFiles/boxes/transfer_gift_box.h
 @@ -52,7 +52,8 @@ void ShowBuyResaleGiftBox(
@@ -18136,7 +18148,7 @@ index e1929260e..57f702e4d 100644
  bool ShowResaleGiftLater(
  	std::shared_ptr<ChatHelpers::Show> show,
 diff --git a/Telegram/SourceFiles/core/local_url_handlers.cpp b/Telegram/SourceFiles/core/local_url_handlers.cpp
-index abffd7134..1f359b24e 100644
+index abffd71..1f359b2 100644
 --- a/Telegram/SourceFiles/core/local_url_handlers.cpp
 +++ b/Telegram/SourceFiles/core/local_url_handlers.cpp
 @@ -45,6 +45,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -18250,7 +18262,7 @@ index abffd7134..1f359b24e 100644
  	const auto kExp = u"^(?:(\\d+)h)?(?:(\\d+)m)?(?:(\\d+)s)?$"_q;
  	const auto m = QRegularExpression(kExp).match(value);
 diff --git a/Telegram/SourceFiles/core/local_url_handlers.h b/Telegram/SourceFiles/core/local_url_handlers.h
-index 5c0c6b11b..d0a3812cb 100644
+index 5c0c6b1..d0a3812 100644
 --- a/Telegram/SourceFiles/core/local_url_handlers.h
 +++ b/Telegram/SourceFiles/core/local_url_handlers.h
 @@ -15,6 +15,8 @@ namespace ChatHelpers {
@@ -18274,7 +18286,7 @@ index 5c0c6b11b..d0a3812cb 100644
  [[nodiscard]] TimeId ParseVideoTimestamp(QStringView value);
  
 diff --git a/Telegram/SourceFiles/data/business/data_business_chatbots.cpp b/Telegram/SourceFiles/data/business/data_business_chatbots.cpp
-index 6c64c79b3..35785d239 100644
+index 6c64c79..35785d2 100644
 --- a/Telegram/SourceFiles/data/business/data_business_chatbots.cpp
 +++ b/Telegram/SourceFiles/data/business/data_business_chatbots.cpp
 @@ -8,6 +8,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -18506,7 +18518,7 @@ index 6c64c79b3..35785d239 100644
  	const auto api = &_owner->session().api();
  	const auto i = _sentRequests.find(peer);
 diff --git a/Telegram/SourceFiles/data/business/data_business_info.cpp b/Telegram/SourceFiles/data/business/data_business_info.cpp
-index d9bb6ec7a..9656714c8 100644
+index d9bb6ec..9656714 100644
 --- a/Telegram/SourceFiles/data/business/data_business_info.cpp
 +++ b/Telegram/SourceFiles/data/business/data_business_info.cpp
 @@ -8,16 +8,24 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -19132,7 +19144,7 @@ index d9bb6ec7a..9656714c8 100644
  
  void BusinessInfo::preloadTimezones() {
 diff --git a/Telegram/SourceFiles/data/business/data_business_info.h b/Telegram/SourceFiles/data/business/data_business_info.h
-index 01993f223..4c9ef1192 100644
+index 01993f2..4c9ef11 100644
 --- a/Telegram/SourceFiles/data/business/data_business_info.h
 +++ b/Telegram/SourceFiles/data/business/data_business_info.h
 @@ -8,11 +8,18 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -19178,7 +19190,7 @@ index 01993f223..4c9ef1192 100644
  	void saveChatIntro(ChatIntro data, Fn<void(QString)> fail);
  	void saveLocation(BusinessLocation data, Fn<void(QString)> fail);
 diff --git a/Telegram/SourceFiles/data/business/data_shortcut_messages.cpp b/Telegram/SourceFiles/data/business/data_shortcut_messages.cpp
-index 7cea773a7..c7fe0528b 100644
+index 7cea773..c7fe052 100644
 --- a/Telegram/SourceFiles/data/business/data_shortcut_messages.cpp
 +++ b/Telegram/SourceFiles/data/business/data_shortcut_messages.cpp
 @@ -10,6 +10,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -19310,7 +19322,7 @@ index 7cea773a7..c7fe0528b 100644
  	const auto k = ranges::find(list.items, item, &OwnedItem::get);
  	Assert(k != list.items.end());
 diff --git a/Telegram/SourceFiles/data/business/data_shortcut_messages.h b/Telegram/SourceFiles/data/business/data_shortcut_messages.h
-index 76a1df56d..cbfe81cbd 100644
+index 76a1df5..cbfe81c 100644
 --- a/Telegram/SourceFiles/data/business/data_shortcut_messages.h
 +++ b/Telegram/SourceFiles/data/business/data_shortcut_messages.h
 @@ -99,6 +99,7 @@ private:
@@ -19330,7 +19342,7 @@ index 76a1df56d..cbfe81cbd 100644
  
  	Shortcuts _shortcuts;
 diff --git a/Telegram/SourceFiles/data/components/gift_auctions.cpp b/Telegram/SourceFiles/data/components/gift_auctions.cpp
-index d06a53894..737c119fb 100644
+index d06a538..737c119 100644
 --- a/Telegram/SourceFiles/data/components/gift_auctions.cpp
 +++ b/Telegram/SourceFiles/data/components/gift_auctions.cpp
 @@ -11,8 +11,14 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -19585,7 +19597,7 @@ index d06a53894..737c119fb 100644
  	const auto &levels = state.bidLevels;
  	for (auto i = begin(levels), e = end(levels); i != e; ++i) {
 diff --git a/Telegram/SourceFiles/data/components/gift_auctions.h b/Telegram/SourceFiles/data/components/gift_auctions.h
-index 5a24f3ab7..ce86da53f 100644
+index 5a24f3a..ce86da5 100644
 --- a/Telegram/SourceFiles/data/components/gift_auctions.h
 +++ b/Telegram/SourceFiles/data/components/gift_auctions.h
 @@ -14,6 +14,10 @@ namespace Main {
@@ -19623,7 +19635,7 @@ index 5a24f3ab7..ce86da53f 100644
  		not_null<Entry*> entry,
  		const MTPStarGiftAuctionState &state);
 diff --git a/Telegram/SourceFiles/data/components/recent_shared_media_gifts.cpp b/Telegram/SourceFiles/data/components/recent_shared_media_gifts.cpp
-index 2cafa5dac..e9766e624 100644
+index 2cafa5d..e9766e6 100644
 --- a/Telegram/SourceFiles/data/components/recent_shared_media_gifts.cpp
 +++ b/Telegram/SourceFiles/data/components/recent_shared_media_gifts.cpp
 @@ -16,6 +16,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -19700,7 +19712,7 @@ index 2cafa5dac..e9766e624 100644
  			callback();
  		}
 diff --git a/Telegram/SourceFiles/data/components/recent_shared_media_gifts.h b/Telegram/SourceFiles/data/components/recent_shared_media_gifts.h
-index 33da57140..caf6f96e3 100644
+index 33da571..caf6f96 100644
 --- a/Telegram/SourceFiles/data/components/recent_shared_media_gifts.h
 +++ b/Telegram/SourceFiles/data/components/recent_shared_media_gifts.h
 @@ -9,6 +9,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -19722,7 +19734,7 @@ index 33da57140..caf6f96e3 100644
  
  } // namespace Data
 diff --git a/Telegram/SourceFiles/data/data_auto_download.cpp b/Telegram/SourceFiles/data/data_auto_download.cpp
-index ffb371158..1fe8b72b0 100644
+index ffb3711..1fe8b72 100644
 --- a/Telegram/SourceFiles/data/data_auto_download.cpp
 +++ b/Telegram/SourceFiles/data/data_auto_download.cpp
 @@ -7,11 +7,13 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -19825,7 +19837,7 @@ index ffb371158..1fe8b72b0 100644
  		return false;
  	}
 diff --git a/Telegram/SourceFiles/data/data_credits.h b/Telegram/SourceFiles/data/data_credits.h
-index 89b57e07a..22f89f281 100644
+index 89b57e0..22f89f2 100644
 --- a/Telegram/SourceFiles/data/data_credits.h
 +++ b/Telegram/SourceFiles/data/data_credits.h
 @@ -78,6 +78,7 @@ struct CreditsHistoryEntry final {
@@ -19845,7 +19857,7 @@ index 89b57e07a..22f89f281 100644
  	bool fromGiftSlug : 1 = false;
  	bool soldOutInfo : 1 = false;
 diff --git a/Telegram/SourceFiles/data/data_media_types.cpp b/Telegram/SourceFiles/data/data_media_types.cpp
-index 580fcd3ba..d52842d69 100644
+index 580fcd3..d52842d 100644
 --- a/Telegram/SourceFiles/data/data_media_types.cpp
 +++ b/Telegram/SourceFiles/data/data_media_types.cpp
 @@ -53,6 +53,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -19868,7 +19880,7 @@ index 580fcd3ba..d52842d69 100644
  	};
  	if (const auto &media = data.vextended_media()) {
 diff --git a/Telegram/SourceFiles/data/data_message_reactions.cpp b/Telegram/SourceFiles/data/data_message_reactions.cpp
-index 922cfcc4b..83c89529c 100644
+index 922cfcc..83c8952 100644
 --- a/Telegram/SourceFiles/data/data_message_reactions.cpp
 +++ b/Telegram/SourceFiles/data/data_message_reactions.cpp
 @@ -8,6 +8,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -20222,7 +20234,7 @@ index 922cfcc4b..83c89529c 100644
  	const auto minePaidShownPeer = [&] {
  		for (const auto &entry : _paid->top) {
 diff --git a/Telegram/SourceFiles/data/data_message_reactions.h b/Telegram/SourceFiles/data/data_message_reactions.h
-index 93cef12b0..15b116cee 100644
+index 93cef12..15b116c 100644
 --- a/Telegram/SourceFiles/data/data_message_reactions.h
 +++ b/Telegram/SourceFiles/data/data_message_reactions.h
 @@ -273,9 +273,6 @@ private:
@@ -20244,7 +20256,7 @@ index 93cef12b0..15b116cee 100644
  	bool clearCloudData();
  
 diff --git a/Telegram/SourceFiles/data/data_peer.cpp b/Telegram/SourceFiles/data/data_peer.cpp
-index 1791a28c4..4d748b8d2 100644
+index 1791a28..4d748b8 100644
 --- a/Telegram/SourceFiles/data/data_peer.cpp
 +++ b/Telegram/SourceFiles/data/data_peer.cpp
 @@ -57,6 +57,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -20370,7 +20382,7 @@ index 1791a28c4..4d748b8d2 100644
  }
  
 diff --git a/Telegram/SourceFiles/data/data_peer_values.cpp b/Telegram/SourceFiles/data/data_peer_values.cpp
-index e0e294ee4..172fbded9 100644
+index e0e294e..172fbde 100644
 --- a/Telegram/SourceFiles/data/data_peer_values.cpp
 +++ b/Telegram/SourceFiles/data/data_peer_values.cpp
 @@ -421,25 +421,34 @@ rpl::producer<bool> CanManageGroupCallValue(not_null<PeerData*> peer) {
@@ -20415,7 +20427,7 @@ index e0e294ee4..172fbded9 100644
  
  TimeId SortByOnlineValue(not_null<UserData*> user, TimeId now) {
 diff --git a/Telegram/SourceFiles/data/data_premium_subscription_option.h b/Telegram/SourceFiles/data/data_premium_subscription_option.h
-index 3dd9fc0a7..b8145fd8b 100644
+index 3dd9fc0..b8145fd 100644
 --- a/Telegram/SourceFiles/data/data_premium_subscription_option.h
 +++ b/Telegram/SourceFiles/data/data_premium_subscription_option.h
 @@ -11,6 +11,7 @@ namespace Data {
@@ -20427,7 +20439,7 @@ index 3dd9fc0a7..b8145fd8b 100644
  	QString discount;
  	QString costPerMonth;
 diff --git a/Telegram/SourceFiles/data/data_session.cpp b/Telegram/SourceFiles/data/data_session.cpp
-index 0ad8f1ff8..09bd0b22e 100644
+index 0ad8f1f..09bd0b2 100644
 --- a/Telegram/SourceFiles/data/data_session.cpp
 +++ b/Telegram/SourceFiles/data/data_session.cpp
 @@ -95,6 +95,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -20480,7 +20492,7 @@ index 0ad8f1ff8..09bd0b22e 100644
  		CheckForSwitchInlineButton(result);
  	}
 diff --git a/Telegram/SourceFiles/data/data_star_gift.h b/Telegram/SourceFiles/data/data_star_gift.h
-index 8a9f8be81..bf7ac3143 100644
+index 8a9f8be..bf7ac31 100644
 --- a/Telegram/SourceFiles/data/data_star_gift.h
 +++ b/Telegram/SourceFiles/data/data_star_gift.h
 @@ -266,6 +266,7 @@ private:
@@ -20492,7 +20504,7 @@ index 8a9f8be81..bf7ac3143 100644
  	TextWithEntities message;
  	int64 starsConverted = 0;
 diff --git a/Telegram/SourceFiles/data/data_user.cpp b/Telegram/SourceFiles/data/data_user.cpp
-index 486b0cddf..0cf0697c1 100644
+index 486b0cd..0cf0697 100644
 --- a/Telegram/SourceFiles/data/data_user.cpp
 +++ b/Telegram/SourceFiles/data/data_user.cpp
 @@ -624,9 +624,8 @@ bool UserData::isFake() const {
@@ -20516,7 +20528,7 @@ index 486b0cddf..0cf0697c1 100644
  	user->setBotVerifyDetails(
  		ParseBotVerifyDetails(update.vbot_verification()));
 diff --git a/Telegram/SourceFiles/dialogs/dialogs_inner_widget.cpp b/Telegram/SourceFiles/dialogs/dialogs_inner_widget.cpp
-index e8dd8b343..a257cfd56 100644
+index e8dd8b3..a257cfd 100644
 --- a/Telegram/SourceFiles/dialogs/dialogs_inner_widget.cpp
 +++ b/Telegram/SourceFiles/dialogs/dialogs_inner_widget.cpp
 @@ -7,6 +7,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -20563,7 +20575,7 @@ index e8dd8b343..a257cfd56 100644
  	_searchIn->apply({
  		{ ChatSearchTab::ThisTopic, topicIcon },
 diff --git a/Telegram/SourceFiles/dialogs/dialogs_row.cpp b/Telegram/SourceFiles/dialogs/dialogs_row.cpp
-index 0b2e9b4eb..a717447a9 100644
+index 0b2e9b4..a717447 100644
 --- a/Telegram/SourceFiles/dialogs/dialogs_row.cpp
 +++ b/Telegram/SourceFiles/dialogs/dialogs_row.cpp
 @@ -41,6 +41,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -20598,7 +20610,7 @@ index 0b2e9b4eb..a717447a9 100644
  	}
  	return _name;
 diff --git a/Telegram/SourceFiles/dialogs/dialogs_widget.cpp b/Telegram/SourceFiles/dialogs/dialogs_widget.cpp
-index 2e76757f3..97244b5ab 100644
+index 2e76757..97244b5 100644
 --- a/Telegram/SourceFiles/dialogs/dialogs_widget.cpp
 +++ b/Telegram/SourceFiles/dialogs/dialogs_widget.cpp
 @@ -177,6 +177,31 @@ struct IdSearchQuery {
@@ -20800,7 +20812,7 @@ index 2e76757f3..97244b5ab 100644
  		SearchRequestType type,
  		not_null<SearchProcessState*> process) {
 diff --git a/Telegram/SourceFiles/dialogs/dialogs_widget.h b/Telegram/SourceFiles/dialogs/dialogs_widget.h
-index 049789dde..d3f1ec05e 100644
+index 049789d..d3f1ec0 100644
 --- a/Telegram/SourceFiles/dialogs/dialogs_widget.h
 +++ b/Telegram/SourceFiles/dialogs/dialogs_widget.h
 @@ -198,6 +198,7 @@ private:
@@ -20812,7 +20824,7 @@ index 049789dde..d3f1ec05e 100644
  	void submit();
  	void cancelSearchRequest();
 diff --git a/Telegram/SourceFiles/dialogs/suggestions/suggestion_low_credits_subs.cpp b/Telegram/SourceFiles/dialogs/suggestions/suggestion_low_credits_subs.cpp
-index aa19d1cb4..3c1948646 100644
+index aa19d1c..3c19486 100644
 --- a/Telegram/SourceFiles/dialogs/suggestions/suggestion_low_credits_subs.cpp
 +++ b/Telegram/SourceFiles/dialogs/suggestions/suggestion_low_credits_subs.cpp
 @@ -66,7 +66,8 @@ void Activate(ActivateArgs args) {
@@ -20826,7 +20838,7 @@ index aa19d1cb4..3c1948646 100644
  		content->setHideCallback([=] {
  			promo->dismiss(kSugLowCreditsSubs.utf8());
 diff --git a/Telegram/SourceFiles/dialogs/ui/dialogs_video_userpic.cpp b/Telegram/SourceFiles/dialogs/ui/dialogs_video_userpic.cpp
-index 1226dd939..0b20c94be 100644
+index 1226dd9..0b20c94 100644
 --- a/Telegram/SourceFiles/dialogs/ui/dialogs_video_userpic.cpp
 +++ b/Telegram/SourceFiles/dialogs/ui/dialogs_video_userpic.cpp
 @@ -7,6 +7,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -20847,7 +20859,7 @@ index 1226dd939..0b20c94be 100644
  	} else {
  		peer->paintUserpicLeft(p, view, x, y, outerWidth, size);
 diff --git a/Telegram/SourceFiles/history/history_inner_widget.cpp b/Telegram/SourceFiles/history/history_inner_widget.cpp
-index df61c2af7..5d5ff3806 100644
+index df61c2a..5d5ff38 100644
 --- a/Telegram/SourceFiles/history/history_inner_widget.cpp
 +++ b/Telegram/SourceFiles/history/history_inner_widget.cpp
 @@ -140,6 +140,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -20967,7 +20979,7 @@ index df61c2af7..5d5ff3806 100644
  			|| !item->isRegular()
  			|| IsAnchoredEphemeral(item)
 diff --git a/Telegram/SourceFiles/history/history_item.cpp b/Telegram/SourceFiles/history/history_item.cpp
-index 3f9ecd15c..1b5f8e5a5 100644
+index 3f9ecd1..1b5f8e5 100644
 --- a/Telegram/SourceFiles/history/history_item.cpp
 +++ b/Telegram/SourceFiles/history/history_item.cpp
 @@ -3309,9 +3309,9 @@ bool HistoryItem::forbidsForward() const {
@@ -20993,7 +21005,7 @@ index 3f9ecd15c..1b5f8e5a5 100644
  			i->my = true;
  			i->count += local;
 diff --git a/Telegram/SourceFiles/history/history_item_helpers.cpp b/Telegram/SourceFiles/history/history_item_helpers.cpp
-index 199d6dc46..22d2e6d2e 100644
+index 199d6dc..22d2e6d 100644
 --- a/Telegram/SourceFiles/history/history_item_helpers.cpp
 +++ b/Telegram/SourceFiles/history/history_item_helpers.cpp
 @@ -974,8 +974,6 @@ MessageFlags FlagsFromMTP(
@@ -21006,7 +21018,7 @@ index 199d6dc46..22d2e6d2e 100644
  		| ((flags & MTP::f_invert_media) ? Flag::InvertMedia : Flag())
  		| ((flags & MTP::f_video_processing_pending)
 diff --git a/Telegram/SourceFiles/history/history_widget.cpp b/Telegram/SourceFiles/history/history_widget.cpp
-index 520fd336e..3c6def435 100644
+index 520fd33..3c6def4 100644
 --- a/Telegram/SourceFiles/history/history_widget.cpp
 +++ b/Telegram/SourceFiles/history/history_widget.cpp
 @@ -220,6 +220,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -21356,7 +21368,7 @@ index 520fd336e..3c6def435 100644
  		: topic
  		? Data::CanSend(topic, ChatRestriction::SendOther)
 diff --git a/Telegram/SourceFiles/history/view/controls/history_view_compose_controls.cpp b/Telegram/SourceFiles/history/view/controls/history_view_compose_controls.cpp
-index bb0c43d8a..338de40e6 100644
+index bb0c43d..338de40 100644
 --- a/Telegram/SourceFiles/history/view/controls/history_view_compose_controls.cpp
 +++ b/Telegram/SourceFiles/history/view/controls/history_view_compose_controls.cpp
 @@ -143,6 +143,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -21401,7 +21413,7 @@ index bb0c43d8a..338de40e6 100644
  
  InlineBotQuery ComposeControls::parseInlineBotQuery() const {
 diff --git a/Telegram/SourceFiles/history/view/controls/history_view_top_controls.cpp b/Telegram/SourceFiles/history/view/controls/history_view_top_controls.cpp
-index 1040b76e1..4c6080215 100644
+index 1040b76..4c60802 100644
 --- a/Telegram/SourceFiles/history/view/controls/history_view_top_controls.cpp
 +++ b/Telegram/SourceFiles/history/view/controls/history_view_top_controls.cpp
 @@ -8,6 +8,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -21426,7 +21438,7 @@ index 1040b76e1..4c6080215 100644
  	});
  }
 diff --git a/Telegram/SourceFiles/history/view/history_view_about_view.cpp b/Telegram/SourceFiles/history/view/history_view_about_view.cpp
-index 20c988974..153d323ae 100644
+index 20c9889..153d323 100644
 --- a/Telegram/SourceFiles/history/view/history_view_about_view.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_about_view.cpp
 @@ -7,6 +7,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -21462,7 +21474,7 @@ index 20c988974..153d323ae 100644
  		tr::bold(parentName),
  		tr::rich);
 diff --git a/Telegram/SourceFiles/history/view/history_view_chat_section.cpp b/Telegram/SourceFiles/history/view/history_view_chat_section.cpp
-index f0c7b1a7e..94d5b61d5 100644
+index f0c7b1a..94d5b61 100644
 --- a/Telegram/SourceFiles/history/view/history_view_chat_section.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_chat_section.cpp
 @@ -7,6 +7,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -21705,7 +21717,7 @@ index f0c7b1a7e..94d5b61d5 100644
  		return;
  	}
 diff --git a/Telegram/SourceFiles/history/view/history_view_context_menu.cpp b/Telegram/SourceFiles/history/view/history_view_context_menu.cpp
-index 490737b6b..992881814 100644
+index 490737b..9928818 100644
 --- a/Telegram/SourceFiles/history/view/history_view_context_menu.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_context_menu.cpp
 @@ -123,8 +123,13 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -21903,7 +21915,7 @@ index 490737b6b..992881814 100644
  
  } // namespace HistoryView
 diff --git a/Telegram/SourceFiles/history/view/history_view_list_widget.cpp b/Telegram/SourceFiles/history/view/history_view_list_widget.cpp
-index 41d3d0a08..dd55ee4e7 100644
+index 41d3d0a..dd55ee4 100644
 --- a/Telegram/SourceFiles/history/view/history_view_list_widget.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_list_widget.cpp
 @@ -108,6 +108,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -21954,7 +21966,7 @@ index 41d3d0a08..dd55ee4e7 100644
  		Payments::ShowPaidReactionDetails(
  			controller(),
 diff --git a/Telegram/SourceFiles/history/view/history_view_message.cpp b/Telegram/SourceFiles/history/view/history_view_message.cpp
-index 9c0462efd..6d3c1170c 100644
+index 9c0462e..6d3c117 100644
 --- a/Telegram/SourceFiles/history/view/history_view_message.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_message.cpp
 @@ -7,6 +7,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -21989,7 +22001,7 @@ index 9c0462efd..6d3c1170c 100644
  	}
  	if (from->isPremium()
 diff --git a/Telegram/SourceFiles/history/view/history_view_reply.cpp b/Telegram/SourceFiles/history/view/history_view_reply.cpp
-index 8ac7151e9..fd632db96 100644
+index 8ac7151..fd632db 100644
 --- a/Telegram/SourceFiles/history/view/history_view_reply.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_reply.cpp
 @@ -7,6 +7,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -22050,7 +22062,7 @@ index 8ac7151e9..fd632db96 100644
  	return (quote
  		? tr::lng_preview_reply_to_quote
 diff --git a/Telegram/SourceFiles/history/view/history_view_top_bar_widget.cpp b/Telegram/SourceFiles/history/view/history_view_top_bar_widget.cpp
-index bb75eeb44..eaf2ea1f5 100644
+index bb75eeb..eaf2ea1 100644
 --- a/Telegram/SourceFiles/history/view/history_view_top_bar_widget.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_top_bar_widget.cpp
 @@ -74,6 +74,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -22097,7 +22109,7 @@ index bb75eeb44..eaf2ea1f5 100644
  						Data::CustomEmojiSizeTag::Isolated),
  					[=] { update(); });
 diff --git a/Telegram/SourceFiles/history/view/reactions/history_view_reactions_selector.cpp b/Telegram/SourceFiles/history/view/reactions/history_view_reactions_selector.cpp
-index f24149e9c..26cad0c89 100644
+index f24149e..26cad0c 100644
 --- a/Telegram/SourceFiles/history/view/reactions/history_view_reactions_selector.cpp
 +++ b/Telegram/SourceFiles/history/view/reactions/history_view_reactions_selector.cpp
 @@ -42,6 +42,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -22131,7 +22143,7 @@ index f24149e9c..26cad0c89 100644
  	}
  
 diff --git a/Telegram/SourceFiles/info/bot/earn/info_bot_earn_list.cpp b/Telegram/SourceFiles/info/bot/earn/info_bot_earn_list.cpp
-index 7e81adc13..d1a1e4bf7 100644
+index 7e81adc..d1a1e4b 100644
 --- a/Telegram/SourceFiles/info/bot/earn/info_bot_earn_list.cpp
 +++ b/Telegram/SourceFiles/info/bot/earn/info_bot_earn_list.cpp
 @@ -9,6 +9,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -22294,7 +22306,7 @@ index 7e81adc13..d1a1e4bf7 100644
  	}
  	if (BotStarRef::Join::Allowed(peer()) && !peer()->isSelf()) {
 diff --git a/Telegram/SourceFiles/info/channel_statistics/boosts/create_giveaway_box.cpp b/Telegram/SourceFiles/info/channel_statistics/boosts/create_giveaway_box.cpp
-index ddbb90591..401eca317 100644
+index ddbb905..401eca3 100644
 --- a/Telegram/SourceFiles/info/channel_statistics/boosts/create_giveaway_box.cpp
 +++ b/Telegram/SourceFiles/info/channel_statistics/boosts/create_giveaway_box.cpp
 @@ -9,10 +9,14 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -22464,7 +22476,7 @@ index ddbb90591..401eca317 100644
  		});
  		box->addButton(std::move(button));
 diff --git a/Telegram/SourceFiles/info/channel_statistics/boosts/info_boosts_inner_widget.cpp b/Telegram/SourceFiles/info/channel_statistics/boosts/info_boosts_inner_widget.cpp
-index 45206c745..ed024ba3d 100644
+index 45206c7..ed024ba 100644
 --- a/Telegram/SourceFiles/info/channel_statistics/boosts/info_boosts_inner_widget.cpp
 +++ b/Telegram/SourceFiles/info/channel_statistics/boosts/info_boosts_inner_widget.cpp
 @@ -9,6 +9,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -22613,7 +22625,7 @@ index 45206c745..ed024ba3d 100644
  	const auto hasGifts = (status.firstSliceGifts.multipliedTotal > 0);
  	if (hasBoosts || hasGifts) {
 diff --git a/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_collections.cpp b/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_collections.cpp
-index bc377f5e0..4117ddee4 100644
+index bc377f5..4117dde 100644
 --- a/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_collections.cpp
 +++ b/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_collections.cpp
 @@ -9,6 +9,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -22676,7 +22688,7 @@ index bc377f5e0..4117ddee4 100644
  	};
  	title->submits() | rpl::on_next(submit, title->lifetime());
 diff --git a/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.cpp b/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.cpp
-index a038859a4..1ab61c8eb 100644
+index a038859..1ab61c8 100644
 --- a/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.cpp
 +++ b/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.cpp
 @@ -43,8 +43,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -22847,7 +22859,7 @@ index a038859a4..1ab61c8eb 100644
  				strong->closeBox();
  			}
 diff --git a/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.h b/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.h
-index 0b31fd321..6c2fdef2a 100644
+index 0b31fd3..6c2fdef 100644
 --- a/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.h
 +++ b/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.h
 @@ -97,6 +97,10 @@ struct GiftTypeStars {
@@ -22871,7 +22883,7 @@ index 0b31fd321..6c2fdef2a 100644
  [[nodiscard]] QColor BurnedBadgeBg();
  
 diff --git a/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_widget.cpp b/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_widget.cpp
-index fa2a473e2..0b0a7356a 100644
+index fa2a473..0b0a735 100644
 --- a/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_widget.cpp
 +++ b/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_widget.cpp
 @@ -11,6 +11,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -23505,7 +23517,7 @@ index fa2a473e2..0b0a7356a 100644
  
  	_api.request(MTPpayments_ReorderStarGiftCollections(
 diff --git a/Telegram/SourceFiles/info/profile/info_profile_actions.cpp b/Telegram/SourceFiles/info/profile/info_profile_actions.cpp
-index d3aa858d9..6f7c9575a 100644
+index d3aa858..6f7c957 100644
 --- a/Telegram/SourceFiles/info/profile/info_profile_actions.cpp
 +++ b/Telegram/SourceFiles/info/profile/info_profile_actions.cpp
 @@ -7,6 +7,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -23841,7 +23853,7 @@ index d3aa858d9..6f7c9575a 100644
  	}
  }
 diff --git a/Telegram/SourceFiles/info/profile/info_profile_badge.cpp b/Telegram/SourceFiles/info/profile/info_profile_badge.cpp
-index 362a58104..98de107ba 100644
+index 362a581..98de107 100644
 --- a/Telegram/SourceFiles/info/profile/info_profile_badge.cpp
 +++ b/Telegram/SourceFiles/info/profile/info_profile_badge.cpp
 @@ -7,6 +7,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -23908,7 +23920,7 @@ index 362a58104..98de107ba 100644
  
  } // namespace Info::Profile
 diff --git a/Telegram/SourceFiles/info/profile/info_profile_inner_widget.cpp b/Telegram/SourceFiles/info/profile/info_profile_inner_widget.cpp
-index 76e9ae9eb..89b9ef155 100644
+index 76e9ae9..89b9ef1 100644
 --- a/Telegram/SourceFiles/info/profile/info_profile_inner_widget.cpp
 +++ b/Telegram/SourceFiles/info/profile/info_profile_inner_widget.cpp
 @@ -7,6 +7,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -23920,7 +23932,7 @@ index 76e9ae9eb..89b9ef155 100644
  #include "info/info_memento.h"
  #include "info/info_wrap_widget.h"
 diff --git a/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp b/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp
-index e9183a3e1..61b304fd0 100644
+index e9183a3..61b304f 100644
 --- a/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp
 +++ b/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp
 @@ -11,6 +11,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -25000,7 +25012,7 @@ index e9183a3e1..61b304fd0 100644
  
  		_pinnedToTopGifts.push_back(std::move(entry));
 diff --git a/Telegram/SourceFiles/info/profile/info_profile_top_bar.h b/Telegram/SourceFiles/info/profile/info_profile_top_bar.h
-index a37e99498..95258e01f 100644
+index a37e994..95258e0 100644
 --- a/Telegram/SourceFiles/info/profile/info_profile_top_bar.h
 +++ b/Telegram/SourceFiles/info/profile/info_profile_top_bar.h
 @@ -86,6 +86,7 @@ struct MenuCallback;
@@ -25052,7 +25064,7 @@ index a37e99498..95258e01f 100644
  	std::unique_ptr<Ui::Animations::Simple> _giftsHiding;
  	rpl::lifetime _giftsLoadingLifetime;
 diff --git a/Telegram/SourceFiles/info/profile/info_profile_top_bar.style b/Telegram/SourceFiles/info/profile/info_profile_top_bar.style
-index 6abcdb4f3..9ad82a6cd 100644
+index 6abcdb4..9ad82a6 100644
 --- a/Telegram/SourceFiles/info/profile/info_profile_top_bar.style
 +++ b/Telegram/SourceFiles/info/profile/info_profile_top_bar.style
 @@ -86,6 +86,38 @@ infoProfileTopBarActionMore: icon{{ "profile/profile_more", windowBoldFg }};
@@ -25095,7 +25107,7 @@ index 6abcdb4f3..9ad82a6cd 100644
  	radius: 4px;
  }
 diff --git a/Telegram/SourceFiles/info/profile/info_profile_values.cpp b/Telegram/SourceFiles/info/profile/info_profile_values.cpp
-index 40cc5e20a..8b1ce77a8 100644
+index 40cc5e2..8b1ce77 100644
 --- a/Telegram/SourceFiles/info/profile/info_profile_values.cpp
 +++ b/Telegram/SourceFiles/info/profile/info_profile_values.cpp
 @@ -7,10 +7,13 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -25347,7 +25359,7 @@ index 40cc5e20a..8b1ce77a8 100644
  
  rpl::producer<QString> BirthdayLabelText(
 diff --git a/Telegram/SourceFiles/intro/intro_widget.cpp b/Telegram/SourceFiles/intro/intro_widget.cpp
-index 767978450..98874991b 100644
+index 7679784..9887499 100644
 --- a/Telegram/SourceFiles/intro/intro_widget.cpp
 +++ b/Telegram/SourceFiles/intro/intro_widget.cpp
 @@ -49,6 +49,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -25371,7 +25383,7 @@ index 767978450..98874991b 100644
  
  rpl::producer<> Widget::showSettingsRequested() const {
 diff --git a/Telegram/SourceFiles/main/main_session.cpp b/Telegram/SourceFiles/main/main_session.cpp
-index 052d7aba2..1babdac0a 100644
+index 052d7ab..1babdac 100644
 --- a/Telegram/SourceFiles/main/main_session.cpp
 +++ b/Telegram/SourceFiles/main/main_session.cpp
 @@ -395,8 +395,7 @@ rpl::producer<> Session::downloaderTaskFinished() const {
@@ -25410,7 +25422,7 @@ index 052d7aba2..1babdac0a 100644
  	return rpl::combine(
  		std::move(premium),
 diff --git a/Telegram/SourceFiles/media/view/media_view_overlay_widget.cpp b/Telegram/SourceFiles/media/view/media_view_overlay_widget.cpp
-index ed1ae4868..ea853fab8 100644
+index ed1ae48..ea853fa 100644
 --- a/Telegram/SourceFiles/media/view/media_view_overlay_widget.cpp
 +++ b/Telegram/SourceFiles/media/view/media_view_overlay_widget.cpp
 @@ -1451,12 +1451,12 @@ QSize OverlayWidget::flipSizeByRotation(QSize size) const {
@@ -25430,7 +25442,7 @@ index ed1ae4868..ea853fab8 100644
  
  bool OverlayWidget::showCopyMediaRestriction(bool skipPRemiumCheck) {
 diff --git a/Telegram/SourceFiles/payments/payments_checkout_process.cpp b/Telegram/SourceFiles/payments/payments_checkout_process.cpp
-index cfa02cf75..7372d641c 100644
+index cfa02cf..7372d64 100644
 --- a/Telegram/SourceFiles/payments/payments_checkout_process.cpp
 +++ b/Telegram/SourceFiles/payments/payments_checkout_process.cpp
 @@ -9,6 +9,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -25474,7 +25486,7 @@ index cfa02cf75..7372d641c 100644
  		if (!_initialSilentValidation) {
  			showForm();
 diff --git a/Telegram/SourceFiles/payments/payments_non_panel_process.cpp b/Telegram/SourceFiles/payments/payments_non_panel_process.cpp
-index e9c8cf625..7e2ca5a70 100644
+index e9c8cf6..7e2ca5a 100644
 --- a/Telegram/SourceFiles/payments/payments_non_panel_process.cpp
 +++ b/Telegram/SourceFiles/payments/payments_non_panel_process.cpp
 @@ -8,15 +8,20 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -25656,7 +25668,7 @@ index e9c8cf625..7e2ca5a70 100644
  		const auto unsuccessful = std::make_shared<bool>(true);
  		const auto box = show->show(Box(
 diff --git a/Telegram/SourceFiles/payments/payments_reaction_process.cpp b/Telegram/SourceFiles/payments/payments_reaction_process.cpp
-index 475480115..b8667fa1e 100644
+index 4754801..b8667fa 100644
 --- a/Telegram/SourceFiles/payments/payments_reaction_process.cpp
 +++ b/Telegram/SourceFiles/payments/payments_reaction_process.cpp
 @@ -10,6 +10,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -25698,7 +25710,7 @@ index 475480115..b8667fa1e 100644
  			send(count, PeerId(barePeerId), send);
  		},
 diff --git a/Telegram/SourceFiles/platform/linux/main_window_linux.cpp b/Telegram/SourceFiles/platform/linux/main_window_linux.cpp
-index 97c71b02d..8920b2df6 100644
+index 97c71b0..8920b2d 100644
 --- a/Telegram/SourceFiles/platform/linux/main_window_linux.cpp
 +++ b/Telegram/SourceFiles/platform/linux/main_window_linux.cpp
 @@ -19,6 +19,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -25731,7 +25743,7 @@ index 97c71b02d..8920b2df6 100644
  			ensureWindowShown();
  			controller().show(Box(AboutBox, sessionController()));
 diff --git a/Telegram/SourceFiles/platform/linux/specific_linux.cpp b/Telegram/SourceFiles/platform/linux/specific_linux.cpp
-index 13db85600..e27f0f81a 100644
+index 13db856..e27f0f8 100644
 --- a/Telegram/SourceFiles/platform/linux/specific_linux.cpp
 +++ b/Telegram/SourceFiles/platform/linux/specific_linux.cpp
 @@ -725,6 +725,12 @@ int psFixPrevious() {
@@ -25748,7 +25760,7 @@ index 13db85600..e27f0f81a 100644
  	QGuiApplication::setDesktopFileName([&] {
  		if (KSandbox::isFlatpak()) {
 diff --git a/Telegram/SourceFiles/platform/mac/global_menu_mac.mm b/Telegram/SourceFiles/platform/mac/global_menu_mac.mm
-index 7802c5bf7..4050cb90e 100644
+index 7802c5b..4050cb9 100644
 --- a/Telegram/SourceFiles/platform/mac/global_menu_mac.mm
 +++ b/Telegram/SourceFiles/platform/mac/global_menu_mac.mm
 @@ -35,6 +35,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -25785,7 +25797,7 @@ index 7802c5bf7..4050cb90e 100644
  	buildWindowMenu(_menuBar->addMenu(u"Window"_q));
  }
 diff --git a/Telegram/SourceFiles/platform/mac/specific_mac.mm b/Telegram/SourceFiles/platform/mac/specific_mac.mm
-index 6bf731139..b7460e6b1 100644
+index 6bf7311..b7460e6 100644
 --- a/Telegram/SourceFiles/platform/mac/specific_mac.mm
 +++ b/Telegram/SourceFiles/platform/mac/specific_mac.mm
 @@ -40,6 +40,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -25863,7 +25875,7 @@ index 6bf731139..b7460e6b1 100644
  #ifndef OS_MAC_STORE
  	return u"/tmp/"_q + hash + '-' + cGUIDStr();
 diff --git a/Telegram/SourceFiles/platform/mac/specific_mac_p.mm b/Telegram/SourceFiles/platform/mac/specific_mac_p.mm
-index 40b32e37f..ebbc73cee 100644
+index 40b32e3..ebbc73c 100644
 --- a/Telegram/SourceFiles/platform/mac/specific_mac_p.mm
 +++ b/Telegram/SourceFiles/platform/mac/specific_mac_p.mm
 @@ -25,6 +25,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -26001,7 +26013,7 @@ index 40b32e37f..ebbc73cee 100644
  
  } // namespace Platform
 diff --git a/Telegram/SourceFiles/platform/mac/window_title_mac.mm b/Telegram/SourceFiles/platform/mac/window_title_mac.mm
-index 8d3d2b7c5..6f4a1e6c7 100644
+index 8d3d2b7..6f4a1e6 100644
 --- a/Telegram/SourceFiles/platform/mac/window_title_mac.mm
 +++ b/Telegram/SourceFiles/platform/mac/window_title_mac.mm
 @@ -13,6 +13,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -26022,7 +26034,7 @@ index 8d3d2b7c5..6f4a1e6c7 100644
  	auto isGraphite = ([NSColor currentControlTint] == NSGraphiteControlTint);
  	auto buttonSkip = 8;
 diff --git a/Telegram/SourceFiles/platform/platform_specific.h b/Telegram/SourceFiles/platform/platform_specific.h
-index 50272555f..ca25f47e2 100644
+index 5027255..ca25f47 100644
 --- a/Telegram/SourceFiles/platform/platform_specific.h
 +++ b/Telegram/SourceFiles/platform/platform_specific.h
 @@ -7,6 +7,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -26056,7 +26068,7 @@ index 50272555f..ca25f47e2 100644
  #if QT_VERSION < QT_VERSION_CHECK(6, 5, 0)
  [[nodiscard]] std::optional<bool> IsDarkMode();
 diff --git a/Telegram/SourceFiles/platform/win/specific_win.cpp b/Telegram/SourceFiles/platform/win/specific_win.cpp
-index 50808c45b..5797db7d5 100644
+index 50808c4..5797db7 100644
 --- a/Telegram/SourceFiles/platform/win/specific_win.cpp
 +++ b/Telegram/SourceFiles/platform/win/specific_win.cpp
 @@ -61,6 +61,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -26095,7 +26107,7 @@ index 50808c45b..5797db7d5 100644
  	if (type == PermissionType::Microphone) {
  		PermissionStatus result = PermissionStatus::Granted;
 diff --git a/Telegram/SourceFiles/settings/business/settings_away_message.cpp b/Telegram/SourceFiles/settings/business/settings_away_message.cpp
-index ea51876ac..88649fc30 100644
+index ea51876..88649fc 100644
 --- a/Telegram/SourceFiles/settings/business/settings_away_message.cpp
 +++ b/Telegram/SourceFiles/settings/business/settings_away_message.cpp
 @@ -353,6 +353,8 @@ void AwayMessage::save() {
@@ -26108,7 +26120,7 @@ index ea51876ac..88649fc30 100644
  			show->showToast(error);
  		}
 diff --git a/Telegram/SourceFiles/settings/business/settings_chat_intro.cpp b/Telegram/SourceFiles/settings/business/settings_chat_intro.cpp
-index 43b45c2be..12419d8ff 100644
+index 43b45c2..12419d8 100644
 --- a/Telegram/SourceFiles/settings/business/settings_chat_intro.cpp
 +++ b/Telegram/SourceFiles/settings/business/settings_chat_intro.cpp
 @@ -630,11 +630,10 @@ void ChatIntro::setupContent(
@@ -26126,7 +26138,7 @@ index 43b45c2be..12419d8ff 100644
  
  } // namespace
 diff --git a/Telegram/SourceFiles/settings/business/settings_chatbots.cpp b/Telegram/SourceFiles/settings/business/settings_chatbots.cpp
-index 557372a7c..7a00d89bd 100644
+index 557372a..7a00d89 100644
 --- a/Telegram/SourceFiles/settings/business/settings_chatbots.cpp
 +++ b/Telegram/SourceFiles/settings/business/settings_chatbots.cpp
 @@ -874,6 +874,8 @@ void Chatbots::save() {
@@ -26139,7 +26151,7 @@ index 557372a7c..7a00d89bd 100644
  	};
  	const auto bot = _committedBot.current();
 diff --git a/Telegram/SourceFiles/settings/business/settings_greeting.cpp b/Telegram/SourceFiles/settings/business/settings_greeting.cpp
-index 1f96ca1a1..13fab7814 100644
+index 1f96ca1..13fab78 100644
 --- a/Telegram/SourceFiles/settings/business/settings_greeting.cpp
 +++ b/Telegram/SourceFiles/settings/business/settings_greeting.cpp
 @@ -271,6 +271,8 @@ void Greeting::save() {
@@ -26152,7 +26164,7 @@ index 1f96ca1a1..13fab7814 100644
  			show->showToast(error);
  		}
 diff --git a/Telegram/SourceFiles/settings/business/settings_location.cpp b/Telegram/SourceFiles/settings/business/settings_location.cpp
-index 57098491a..d8fa95d24 100644
+index 5709849..d8fa95d 100644
 --- a/Telegram/SourceFiles/settings/business/settings_location.cpp
 +++ b/Telegram/SourceFiles/settings/business/settings_location.cpp
 @@ -280,11 +280,12 @@ void Location::setupUnsupported(not_null<Ui::VerticalLayout*> content) {
@@ -26172,7 +26184,7 @@ index 57098491a..d8fa95d24 100644
  
  bool Location::mapSupported() const {
 diff --git a/Telegram/SourceFiles/settings/sections/settings_credits.cpp b/Telegram/SourceFiles/settings/sections/settings_credits.cpp
-index c12649275..e1022937b 100644
+index c126492..e102293 100644
 --- a/Telegram/SourceFiles/settings/sections/settings_credits.cpp
 +++ b/Telegram/SourceFiles/settings/sections/settings_credits.cpp
 @@ -10,8 +10,11 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -26459,7 +26471,7 @@ index c12649275..e1022937b 100644
  }
  
 diff --git a/Telegram/SourceFiles/settings/sections/settings_information.cpp b/Telegram/SourceFiles/settings/sections/settings_information.cpp
-index d4f58c136..512cb139c 100644
+index d4f58c1..512cb13 100644
 --- a/Telegram/SourceFiles/settings/sections/settings_information.cpp
 +++ b/Telegram/SourceFiles/settings/sections/settings_information.cpp
 @@ -7,6 +7,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -26506,7 +26518,7 @@ index d4f58c136..512cb139c 100644
  		parent,
  		rpl::duplicate(text),
 diff --git a/Telegram/SourceFiles/settings/sections/settings_main.cpp b/Telegram/SourceFiles/settings/sections/settings_main.cpp
-index 8b962d55c..d292c7e02 100644
+index 8b962d5..d292c7e 100644
 --- a/Telegram/SourceFiles/settings/sections/settings_main.cpp
 +++ b/Telegram/SourceFiles/settings/sections/settings_main.cpp
 @@ -9,6 +9,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -26685,7 +26697,7 @@ index 8b962d55c..d292c7e02 100644
  	builder.addButton({
  		.id = u"main/features"_q,
 diff --git a/Telegram/SourceFiles/settings/sections/settings_notifications.cpp b/Telegram/SourceFiles/settings/sections/settings_notifications.cpp
-index f31a51542..5a4c5ff66 100644
+index f31a515..5a4c5ff 100644
 --- a/Telegram/SourceFiles/settings/sections/settings_notifications.cpp
 +++ b/Telegram/SourceFiles/settings/sections/settings_notifications.cpp
 @@ -66,6 +66,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -26708,7 +26720,7 @@ index f31a51542..5a4c5ff66 100644
  
  		st::notifyClose.icon.paint(p, w - st::notifyClosePos.x() - st::notifyClose.width + st::notifyClose.iconPosition.x(), st::notifyClosePos.y() + st::notifyClose.iconPosition.y(), w);
 diff --git a/Telegram/SourceFiles/settings/sections/settings_premium.cpp b/Telegram/SourceFiles/settings/sections/settings_premium.cpp
-index 34915a5f7..37aeb3447 100644
+index 34915a5..37aeb34 100644
 --- a/Telegram/SourceFiles/settings/sections/settings_premium.cpp
 +++ b/Telegram/SourceFiles/settings/sections/settings_premium.cpp
 @@ -32,6 +32,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -26843,7 +26855,7 @@ index 34915a5f7..37aeb3447 100644
  	});
  
 diff --git a/Telegram/SourceFiles/settings/sections/settings_premium.h b/Telegram/SourceFiles/settings/sections/settings_premium.h
-index 894e07c35..a46e4f9d8 100644
+index 894e07c..a46e4f9 100644
 --- a/Telegram/SourceFiles/settings/sections/settings_premium.h
 +++ b/Telegram/SourceFiles/settings/sections/settings_premium.h
 @@ -23,6 +23,7 @@ class Show;
@@ -26874,7 +26886,7 @@ index 894e07c35..a46e4f9d8 100644
  	bool showPromo = false;
  };
 diff --git a/Telegram/SourceFiles/settings/settings.style b/Telegram/SourceFiles/settings/settings.style
-index 904ac840f..78bca8323 100644
+index 904ac84..78bca83 100644
 --- a/Telegram/SourceFiles/settings/settings.style
 +++ b/Telegram/SourceFiles/settings/settings.style
 @@ -73,6 +73,20 @@ settingsButtonDisabledWithIcon: SettingsButton(settingsButton) {
@@ -26899,7 +26911,7 @@ index 904ac840f..78bca8323 100644
  settingsBigScalePadding: margins(21px, 7px, 21px, 4px);
  settingsSlider: SettingsSlider(defaultSettingsSlider) {
 diff --git a/Telegram/SourceFiles/settings/settings_common.cpp b/Telegram/SourceFiles/settings/settings_common.cpp
-index 5691c34a0..a778618f2 100644
+index 5691c34..a778618 100644
 --- a/Telegram/SourceFiles/settings/settings_common.cpp
 +++ b/Telegram/SourceFiles/settings/settings_common.cpp
 @@ -795,8 +795,7 @@ void AddPremiumStar(
@@ -26913,7 +26925,7 @@ index 5691c34a0..a778618f2 100644
  
  	const auto badge = Ui::CreateChild<Ui::RpWidget>(button.get());
 diff --git a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
-index bffdc9f50..82e1cb4c5 100644
+index bffdc9f..82e1cb4 100644
 --- a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 +++ b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 @@ -12,6 +12,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -29767,7 +29779,7 @@ index bffdc9f50..82e1cb4c5 100644
  		not_null<Ui::GenericBox*> box,
  		Settings::CreditsEntryBoxStyleOverrides st,
 diff --git a/Telegram/SourceFiles/settings/settings_credits_graphics.h b/Telegram/SourceFiles/settings/settings_credits_graphics.h
-index f517eb4c8..6ccd63139 100644
+index f517eb4..6ccd631 100644
 --- a/Telegram/SourceFiles/settings/settings_credits_graphics.h
 +++ b/Telegram/SourceFiles/settings/settings_credits_graphics.h
 @@ -11,8 +11,17 @@ template <typename Object>
@@ -29885,7 +29897,7 @@ index f517eb4c8..6ccd63139 100644
  	not_null<Ui::VerticalLayout*> content,
  	not_null<Ui::RpWidget*> widget,
 diff --git a/Telegram/SourceFiles/tray.cpp b/Telegram/SourceFiles/tray.cpp
-index 3ea2e08f6..b5d41b38e 100644
+index 3ea2e08..b5d41b3 100644
 --- a/Telegram/SourceFiles/tray.cpp
 +++ b/Telegram/SourceFiles/tray.cpp
 @@ -18,6 +18,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -29951,7 +29963,7 @@ index 3ea2e08f6..b5d41b38e 100644
  	_tray.addAction(std::move(quitText), [] { Core::Quit(); });
  
 diff --git a/Telegram/SourceFiles/ui/controls/silent_toggle.cpp b/Telegram/SourceFiles/ui/controls/silent_toggle.cpp
-index 914085500..1780dfc9a 100644
+index 9140855..1780dfc 100644
 --- a/Telegram/SourceFiles/ui/controls/silent_toggle.cpp
 +++ b/Telegram/SourceFiles/ui/controls/silent_toggle.cpp
 @@ -17,12 +17,19 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -29992,7 +30004,7 @@ index 914085500..1780dfc9a 100644
  }
  
 diff --git a/Telegram/SourceFiles/ui/controls/silent_toggle.h b/Telegram/SourceFiles/ui/controls/silent_toggle.h
-index 22995beda..587d87be8 100644
+index 22995be..587d87b 100644
 --- a/Telegram/SourceFiles/ui/controls/silent_toggle.h
 +++ b/Telegram/SourceFiles/ui/controls/silent_toggle.h
 @@ -16,12 +16,18 @@ class SilentToggle final
@@ -30024,7 +30036,7 @@ index 22995beda..587d87be8 100644
  	// Animations::Simple _crossLineAnimation;
  
 diff --git a/Telegram/SourceFiles/ui/controls/table_rows.cpp b/Telegram/SourceFiles/ui/controls/table_rows.cpp
-index c82ae3a09..4ce3cf2ff 100644
+index c82ae3a..4ce3cf2 100644
 --- a/Telegram/SourceFiles/ui/controls/table_rows.cpp
 +++ b/Telegram/SourceFiles/ui/controls/table_rows.cpp
 @@ -7,6 +7,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -30047,7 +30059,7 @@ index c82ae3a09..4ce3cf2ff 100644
  
  	raw->widthValue() | rpl::on_next([=](int width) {
 diff --git a/Telegram/SourceFiles/ui/unread_badge.cpp b/Telegram/SourceFiles/ui/unread_badge.cpp
-index 2f0bde618..4a7af8d0f 100644
+index 2f0bde6..4a7af8d 100644
 --- a/Telegram/SourceFiles/ui/unread_badge.cpp
 +++ b/Telegram/SourceFiles/ui/unread_badge.cpp
 @@ -23,6 +23,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -30155,7 +30167,7 @@ index 2f0bde618..4a7af8d0f 100644
  	const auto iconw = descriptor.premium->width() + st::infoVerifiedCheckPosition.x();
  	const auto iconx = rectForName.x()
 diff --git a/Telegram/SourceFiles/window/main_window.cpp b/Telegram/SourceFiles/window/main_window.cpp
-index 999c2b79b..b5f1cdd85 100644
+index 999c2b7..b5f1cdd 100644
 --- a/Telegram/SourceFiles/window/main_window.cpp
 +++ b/Telegram/SourceFiles/window/main_window.cpp
 @@ -61,8 +61,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -30361,7 +30373,7 @@ index 999c2b79b..b5f1cdd85 100644
  	}
  	const auto history = thread->owningHistory();
 diff --git a/Telegram/SourceFiles/window/main_window.h b/Telegram/SourceFiles/window/main_window.h
-index 75a2e850b..8706bac00 100644
+index 75a2e85..8706bac 100644
 --- a/Telegram/SourceFiles/window/main_window.h
 +++ b/Telegram/SourceFiles/window/main_window.h
 @@ -11,6 +11,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -30408,7 +30420,7 @@ index 75a2e850b..8706bac00 100644
  	QPoint _lastMyChildCreatePosition;
  	int _lastChildIndex = 0;
 diff --git a/Telegram/SourceFiles/window/notifications_manager.cpp b/Telegram/SourceFiles/window/notifications_manager.cpp
-index f4434c836..891d25722 100644
+index f4434c8..891d257 100644
 --- a/Telegram/SourceFiles/window/notifications_manager.cpp
 +++ b/Telegram/SourceFiles/window/notifications_manager.cpp
 @@ -56,6 +56,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -30441,7 +30453,7 @@ index f4434c836..891d25722 100644
  	const auto type = fields.reactionFrom
  		? (pollVote
 diff --git a/Telegram/SourceFiles/window/notifications_manager_default.cpp b/Telegram/SourceFiles/window/notifications_manager_default.cpp
-index b1e68877b..965681244 100644
+index b1e6887..9656812 100644
 --- a/Telegram/SourceFiles/window/notifications_manager_default.cpp
 +++ b/Telegram/SourceFiles/window/notifications_manager_default.cpp
 @@ -48,7 +48,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -30474,7 +30486,7 @@ index b1e68877b..965681244 100644
  			? tr::lng_notification_reminder(tr::now, tr::marked)
  			: topicWithChat();
 diff --git a/Telegram/SourceFiles/window/window_main_menu.cpp b/Telegram/SourceFiles/window/window_main_menu.cpp
-index 642947ac4..70b22c71e 100644
+index 642947a..70b22c7 100644
 --- a/Telegram/SourceFiles/window/window_main_menu.cpp
 +++ b/Telegram/SourceFiles/window/window_main_menu.cpp
 @@ -19,6 +19,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -30721,7 +30733,7 @@ index 642947ac4..70b22c71e 100644
  		moveBadge();
  	}
 diff --git a/Telegram/SourceFiles/window/window_main_menu.h b/Telegram/SourceFiles/window/window_main_menu.h
-index 22a65a8fb..31e4173bd 100644
+index 22a65a8..31e4173 100644
 --- a/Telegram/SourceFiles/window/window_main_menu.h
 +++ b/Telegram/SourceFiles/window/window_main_menu.h
 @@ -81,6 +81,8 @@ private:
@@ -30743,7 +30755,7 @@ index 22a65a8fb..31e4173bd 100644
  
  	Ui::Controls::SwipeBackResult _swipeBackData;
 diff --git a/Telegram/SourceFiles/window/window_peer_menu.cpp b/Telegram/SourceFiles/window/window_peer_menu.cpp
-index 32b4fa146..339671f63 100644
+index 32b4fa1..339671f 100644
 --- a/Telegram/SourceFiles/window/window_peer_menu.cpp
 +++ b/Telegram/SourceFiles/window/window_peer_menu.cpp
 @@ -140,10 +140,12 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -30787,7 +30799,7 @@ index 32b4fa146..339671f63 100644
  }
  
 diff --git a/Telegram/SourceFiles/window/window_session_controller.cpp b/Telegram/SourceFiles/window/window_session_controller.cpp
-index 6b6b7f860..f1780f0e9 100644
+index 6b6b7f8..f1780f0 100644
 --- a/Telegram/SourceFiles/window/window_session_controller.cpp
 +++ b/Telegram/SourceFiles/window/window_session_controller.cpp
 @@ -132,6 +132,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -31044,7 +31056,7 @@ index 6b6b7f860..f1780f0e9 100644
  		slots
  	) | ranges::views::transform([](int slot) {
 diff --git a/Telegram/SourceFiles/window/window_session_controller.h b/Telegram/SourceFiles/window/window_session_controller.h
-index 80b19a17e..73afca4c3 100644
+index 80b19a1..73afca4 100644
 --- a/Telegram/SourceFiles/window/window_session_controller.h
 +++ b/Telegram/SourceFiles/window/window_session_controller.h
 @@ -377,6 +377,9 @@ private:
@@ -31583,7 +31595,7 @@ HcmV?d00001
 
 diff --git a/Telegram/Telegram/AppIcon-Telegram.icon/icon.json b/Telegram/Telegram/AppIcon-Telegram.icon/icon.json
 new file mode 100644
-index 000000000..bf0cc1912
+index 0000000..bf0cc19
 --- /dev/null
 +++ b/Telegram/Telegram/AppIcon-Telegram.icon/icon.json
 @@ -0,0 +1,47 @@
@@ -31635,7 +31647,7 @@ index 000000000..bf0cc1912
 +  }
 +}
 diff --git a/Telegram/lib_ui b/Telegram/lib_ui
-index e3d058223..5b377b7d2 160000
+index e3d0582..5b377b7 160000
 --- a/Telegram/lib_ui
 +++ b/Telegram/lib_ui
 @@ -1 +1 @@
