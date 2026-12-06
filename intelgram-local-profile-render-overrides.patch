@@ -30167,7 +30167,7 @@ index 2f0bde6..4a7af8d 100644
  	const auto iconw = descriptor.premium->width() + st::infoVerifiedCheckPosition.x();
  	const auto iconx = rectForName.x()
 diff --git a/Telegram/SourceFiles/window/main_window.cpp b/Telegram/SourceFiles/window/main_window.cpp
-index 999c2b7..b5f1cdd 100644
+index 999c2b7..0a6f2ed 100644
 --- a/Telegram/SourceFiles/window/main_window.cpp
 +++ b/Telegram/SourceFiles/window/main_window.cpp
 @@ -61,8 +61,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -30190,7 +30190,7 @@ index 999c2b7..b5f1cdd 100644
  , _outdated(Ui::CreateOutdatedBar(body(), cWorkingDir()))
  , _screenReaderBar(Ui::CreateScreenReaderBar(body(), [=] {
  	controller->show(Ui::MakeConfirmBox({
-@@ -419,11 +422,48 @@ MainWindow::MainWindow(not_null<Controller*> controller)
+@@ -419,8 +422,11 @@ MainWindow::MainWindow(not_null<Controller*> controller)
  	}));
  }))
  , _body(body()) {
@@ -30201,6 +30201,29 @@ index 999c2b7..b5f1cdd 100644
 +		Ayu::VisualEffects::HandlePaletteChanged(this);
  		updatePalette();
  	}, lifetime());
+ 
+@@ -444,6 +450,7 @@ MainWindow::MainWindow(not_null<Controller*> controller)
+ 	) | rpl::skip(1) | rpl::on_next([=](bool active) {
+ 		InvokeQueued(this, [=] {
+ 			handleActiveChanged(active);
++			refreshGlassAnimationTimer();
+ 		});
+ 	}, lifetime());
+ 
+@@ -451,6 +458,7 @@ MainWindow::MainWindow(not_null<Controller*> controller)
+ 	) | rpl::skip(1) | rpl::on_next([=](bool visible) {
+ 		InvokeQueued(this, [=] {
+ 			handleVisibleChanged(visible);
++			refreshGlassAnimationTimer();
+ 		});
+ 	}, lifetime());
+ 
+@@ -567,8 +575,43 @@ QRect MainWindow::desktopRect() const {
+ void MainWindow::init() {
+ 	initHook();
+ 
++	Ayu::VisualEffects::RefreshWindow(this);
+ 	updatePalette();
  
 +	auto &ayu = AyuSettings::getInstance();
 +	rpl::merge(
@@ -30236,33 +30259,9 @@ index 999c2b7..b5f1cdd 100644
 +		refreshTitleWidget();
 +	}, lifetime());
 +
- 	Core::App().unreadBadgeChanges(
- 	) | rpl::on_next([=] {
- 		updateTitle();
-@@ -444,6 +484,7 @@ MainWindow::MainWindow(not_null<Controller*> controller)
- 	) | rpl::skip(1) | rpl::on_next([=](bool active) {
- 		InvokeQueued(this, [=] {
- 			handleActiveChanged(active);
-+			refreshGlassAnimationTimer();
- 		});
- 	}, lifetime());
- 
-@@ -451,6 +492,7 @@ MainWindow::MainWindow(not_null<Controller*> controller)
- 	) | rpl::skip(1) | rpl::on_next([=](bool visible) {
- 		InvokeQueued(this, [=] {
- 			handleVisibleChanged(visible);
-+			refreshGlassAnimationTimer();
- 		});
- 	}, lifetime());
- 
-@@ -567,6 +609,7 @@ QRect MainWindow::desktopRect() const {
- void MainWindow::init() {
- 	initHook();
- 
-+	Ayu::VisualEffects::RefreshWindow(this);
- 	updatePalette();
- 
  	if (Ui::Platform::NativeWindowFrameSupported()) {
+ 		Core::App().settings().nativeWindowFrameChanges(
+ 		) | rpl::on_next([=](bool native) {
 @@ -641,7 +684,13 @@ void MainWindow::quitFromTray() {
  void MainWindow::activate() {
  	bool wasHidden = !isVisible();
