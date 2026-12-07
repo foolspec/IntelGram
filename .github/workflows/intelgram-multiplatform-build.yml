@@ -918,7 +918,7 @@ jobs:
 
   release:
     name: Publish IntelGram release
-    if: ${{ github.event_name != 'workflow_dispatch' || inputs.platform == 'all' }}
+if: ${{ !cancelled() && (github.event_name != 'workflow_dispatch' || inputs.platform == 'all') && needs.macos.result == 'success' && needs.windows.result == 'success' && needs.linux.result == 'success' }}
     runs-on: ubuntu-24.04
     needs: [macos, windows, linux]
     steps:
