@@ -1145,7 +1145,7 @@ index 0000000..12cb629
 +  <path fill="#FFFFFF" d="M55.713,10.923L62.077,17.287C64.811,20.02 64.811,24.453 62.077,27.186L28.533,60.73C27.45,61.813 25.993,62.441 24.462,62.485L14.338,62.774C12.13,62.837 10.289,61.098 10.226,58.89L10.226,58.662L10.515,48.538C10.559,47.007 11.187,45.55 12.27,44.467L45.814,10.923C48.547,8.189 52.98,8.189 55.713,10.923ZM41.07,22.737L15.805,48.002C15.625,48.183 15.52,48.425 15.513,48.681L15.254,57.746L24.319,57.487C24.575,57.48 24.817,57.375 24.998,57.195L50.262,31.929L41.07,22.737ZM49.349,14.458L44.605,19.202L53.797,28.394L58.542,23.651C59.323,22.87 59.323,21.603 58.542,20.822L52.178,14.458L52.026,14.321C51.24,13.68 50.081,13.726 49.349,14.458Z"/>
 +</svg>
 diff --git a/Telegram/Resources/langs/lang.strings b/Telegram/Resources/langs/lang.strings
-index 7f49208..7916771 100644
+index 7f49208..db09f00 100644
 --- a/Telegram/Resources/langs/lang.strings
 +++ b/Telegram/Resources/langs/lang.strings
 @@ -1908,6 +1908,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -1277,7 +1277,7 @@ index 7f49208..7916771 100644
  "ayu_CategoriesHeader" = "Categories";
  "ayu_SupportHeader" = "Support";
  "ayu_SupportDescription1" = "Support Development";
-@@ -8878,8 +8947,205 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -8878,8 +8947,223 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "ayu_SupportBoxReceiveBadgeInfo" = "After payment verification, you will receive a unique badge that will be displayed on your profile and visible to other users.";
  "ayu_CrashReporting" = "Crash Reporting";
  "ayu_CrashReportingDescription" = "When this option is enabled, you'll be prompted to send a report after the app crashes. You can decide whether to send it or not.";
@@ -1331,6 +1331,24 @@ index 7f49208..7916771 100644
 +"ayu_LocalTonBalanceHint" = "Shown in your profile Balance pill and GRAM card instead of the chain balance.";
 +"ayu_LocalTonBalanceInvalid" = "Enter a valid amount.";
 +"ayu_LocalTonBalanceSaved" = "GRAM balance updated.";
++"ayu_LocalWalletTitle" = "Wallet";
++"ayu_LocalWalletWelcomeTitle" = "Your TON DeFi Account";
++"ayu_LocalWalletWelcome" = "Self-custodial. Swap any token on TON network, earn yield, trade collectibles, and interact with dApps";
++"ayu_LocalWalletCreate" = "Create new wallet";
++"ayu_LocalWalletAdd" = "Add existing wallet";
++"ayu_LocalWalletSend" = "Send";
++"ayu_LocalWalletReceive" = "Receive";
++"ayu_LocalWalletSendTitle" = "Send GRAM";
++"ayu_LocalWalletReceiveTitle" = "Receive GRAM";
++"ayu_LocalWalletAddress" = "Address";
++"ayu_LocalWalletAmount" = "Amount (GRAM)";
++"ayu_LocalWalletSent" = "Sent {amount} GRAM.";
++"ayu_LocalWalletInvalid" = "Enter a valid address and amount.";
++"ayu_LocalWalletInsufficient" = "Not enough GRAM in your wallet.";
++"ayu_LocalWalletNoAddress" = "No TON address found for this account.";
++"ayu_LocalWalletEmpty" = "No wallet activity yet.";
++"ayu_LocalWalletHint" = "This is the same GRAM balance shown in your profile.";
++"ayu_LocalWalletCopied" = "Address copied to clipboard.";
 +"ayu_LocalProfileChannelHeader" = "Local channel showcase";
 +"ayu_LocalProfileChannelEnabled" = "Show a public channel on my local profile";
 +"ayu_LocalProfileChannelChoose" = "Choose showcase channel";
@@ -1484,7 +1502,7 @@ index 7f49208..7916771 100644
  "ayu_DisableColorfulCover" = "Disable adaptive color";
  "ayu_EnableColorfulCover" = "Enable adaptive color";
  "ayu_CustomizationHeader" = "Customization";
-@@ -8938,14 +9204,14 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -8938,14 +9222,14 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "ayu_SettingsBiggerWindow" = "Bigger Window";
  "ayu_SettingsIncreaseWebviewHeight" = "Increase Content Height";
  "ayu_SettingsIncreaseWebviewWidth" = "Increase Content Width";
@@ -1501,7 +1519,7 @@ index 7f49208..7916771 100644
  "ayu_ImportDataDescription" = "It will replace the current database.";
  "ayu_ImportDataConfirm" = "Yes, replace existing";
  "ayu_ImportDataCancel" = "No, close window";
-@@ -9012,7 +9278,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -9012,7 +9296,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "ayu_FiltersClearPopupAltActionText" = "Clear unknown";
  "ayu_AppIconHeader" = "App Icon";
  "ayu_IconDefault" = "Default";
@@ -1510,7 +1528,7 @@ index 7f49208..7916771 100644
  "ayu_IconDiscord" = "Discord";
  "ayu_IconSpotify" = "Spotify";
  "ayu_IconExtera" = "extera";
-@@ -9022,8 +9288,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -9022,8 +9306,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "ayu_IconAyuTyan" = "AyuTyan";
  "ayu_WALMode" = "Enable WAL mode";
  "ayu_PushNotificationCount" = "FCM notifications received";
@@ -1521,7 +1539,7 @@ index 7f49208..7916771 100644
  "ayu_TelegramCacheDatabase" = "Telegram Messages Database";
  "ayu_ConfirmationsTitle" = "Send Confirmations";
  "ayu_StickerConfirmation" = "Stickers";
-@@ -9098,9 +9364,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -9098,9 +9382,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "ayu_SuggestGhostModeStoryText" = "Do you want to enable **Ghost Mode** before viewing the story?";
  "ayu_SuggestGhostModeStoryActionTextYes" = "Yes";
  "ayu_SuggestGhostModeStoryActionTextNo" = "No";
@@ -1533,7 +1551,7 @@ index 7f49208..7916771 100644
  "ayu_HideNextViewsDescriptionAyu" = "Hide my views forever, until Ghost Mode is disabled.";
  "ayu_EnableGhostModeStories" = "Enable Ghost Mode";
  "ayu_GhostModeIsActive" = "Ghost Mode is Active";
-@@ -9165,29 +9431,156 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -9165,29 +9449,156 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "ayu_ContextCopyID" = "Copy ID";
  "ayu_IDCopiedToast" = "ID copied to clipboard.";
  "ayu_ContextHideMessage" = "Hide";
@@ -1714,7 +1732,7 @@ index 3b1f5fc..a09cc24 100644
          <file alias="art/ayu/win95/app_icon.ico">../../art/ayu/win95/app_icon.ico</file>
          <file alias="art/ayu/yaplus/app.svg">../../art/ayu/yaplus/app.svg</file>
 diff --git a/Telegram/SourceFiles/api/api_bot.cpp b/Telegram/SourceFiles/api/api_bot.cpp
-index 7690ee1..732bfbf 100644
+index 7690ee1..cfa59e5 100644
 --- a/Telegram/SourceFiles/api/api_bot.cpp
 +++ b/Telegram/SourceFiles/api/api_bot.cpp
 @@ -32,6 +32,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -1725,12 +1743,13 @@ index 7690ee1..732bfbf 100644
  #include "main/main_session.h"
  #include "mainwidget.h"
  #include "mainwindow.h"
-@@ -209,6 +210,11 @@ void SendBotCallbackData(
+@@ -209,6 +210,12 @@ void SendBotCallbackData(
  		not_null<Window::SessionController*> controller,
  		not_null<HistoryItem*> item,
  		BotButtonLookup lookup) {
 +	if (const auto button = lookup()) {
-+		if (Settings::PremiumBotCallbackHandled(controller, item, *button)) {
++		if (Settings::PremiumBotCallbackHandled(controller, item, *button)
++			|| Settings::WaltBotCallbackHandled(controller, item, *button)) {
 +			return;
 +		}
 +	}
@@ -1846,7 +1865,7 @@ index 54e1b7e..b9cce36 100644
  	}
  	const auto id = item->id;
 diff --git a/Telegram/SourceFiles/apiwrap.cpp b/Telegram/SourceFiles/apiwrap.cpp
-index 8bf7053..32b8935 100644
+index 8bf7053..63a741f 100644
 --- a/Telegram/SourceFiles/apiwrap.cpp
 +++ b/Telegram/SourceFiles/apiwrap.cpp
 @@ -41,6 +41,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -1886,12 +1905,13 @@ index 8bf7053..32b8935 100644
  			i = _draftsSaveRequestIds.erase(i);
  			continue;
  		}
-@@ -4766,6 +4771,16 @@ void ApiWrap::sendMessage(
+@@ -4766,6 +4771,17 @@ void ApiWrap::sendMessage(
  	const auto peer = history->peer;
  	const auto &textWithTags = message.textWithTags;
  
 +	if (message.action.options.shortcutId >= 0
-+		&& Settings::PremiumBotCommandHandled(history, textWithTags.text)) {
++		&& (Settings::PremiumBotCommandHandled(history, textWithTags.text)
++			|| Settings::WaltBotCommandHandled(history, textWithTags.text))) {
 +		if (message.action.clearDraft) {
 +			history->clearCloudDraft(
 +				message.action.replyTo.topicRootId,
@@ -1903,7 +1923,7 @@ index 8bf7053..32b8935 100644
  	auto action = message.action;
  	action.generateLocal = true;
  	sendAction(action);
-@@ -4965,6 +4980,30 @@ void ApiWrap::sendMessage(
+@@ -4965,6 +4981,30 @@ void ApiWrap::sendMessage(
  			.effectId = action.options.effectId,
  			.suggest = HistoryMessageSuggestInfo(action.options),
  		}, sending, media);
@@ -1965,7 +1985,7 @@ index 2fa8a2a..2c0ecb5 100644
  	initWorker();
  	initRCManager();
 diff --git a/Telegram/SourceFiles/ayu/ayu_settings.cpp b/Telegram/SourceFiles/ayu/ayu_settings.cpp
-index 2711b7c..5965506 100644
+index 2711b7c..7bf9bc6 100644
 --- a/Telegram/SourceFiles/ayu/ayu_settings.cpp
 +++ b/Telegram/SourceFiles/ayu/ayu_settings.cpp
 @@ -12,6 +12,7 @@
@@ -1998,7 +2018,7 @@ index 2711b7c..5965506 100644
  std::string getSettingsPath() {
  	return (cWorkingDir() + u"tdata/ayu_settings.json"_q).toStdString();
  }
-@@ -354,6 +361,475 @@ void from_json(const nlohmann::json &j, MessageShotSettings &s) {
+@@ -354,6 +361,499 @@ void from_json(const nlohmann::json &j, MessageShotSettings &s) {
  	s._cloudThemeAccountId = j.value("cloudThemeAccountId", uint64(0));
  }
  
@@ -2371,6 +2391,20 @@ index 2711b7c..5965506 100644
 +	AyuSettings::save();
 +}
 +
++void LocalStarsAccountSettings::setLocalWaltBotChat(const QString &val) {
++	const auto normalized = val.left(Ayu::kMaxLocalBusinessLength);
++	if (_localWaltBotChat.current() == normalized) return;
++	_localWaltBotChat = normalized;
++	AyuSettings::save();
++}
++
++void LocalStarsAccountSettings::setLocalWalletActivity(const QString &val) {
++	const auto normalized = val.left(Ayu::kMaxLocalBusinessLength);
++	if (_localWalletActivity.current() == normalized) return;
++	_localWalletActivity = normalized;
++	AyuSettings::save();
++}
++
 +void LocalStarsAccountSettings::setLocalAuctions(const QString &val) {
 +	const auto normalized = Ayu::NormalizeLocalAuctionBids(val);
 +	if (_localAuctions.current() == normalized) return;
@@ -2398,6 +2432,8 @@ index 2711b7c..5965506 100644
 +		{"localBusiness", s._localBusiness.current()},
 +		{"localPremiumGifts", s._localPremiumGifts.current()},
 +		{"localPremiumBotChat", s._localPremiumBotChat.current()},
++		{"localWaltBotChat", s._localWaltBotChat.current()},
++		{"localWalletActivity", s._localWalletActivity.current()},
 +		{"localAuctions", s._localAuctions.current()},
 +	};
 +}
@@ -2466,6 +2502,14 @@ index 2711b7c..5965506 100644
 +		"localPremiumBotChat",
 +		defaults._localPremiumBotChat.current()).left(
 +			Ayu::kMaxLocalBusinessLength);
++	s._localWaltBotChat = j.value(
++		"localWaltBotChat",
++		defaults._localWaltBotChat.current()).left(
++			Ayu::kMaxLocalBusinessLength);
++	s._localWalletActivity = j.value(
++		"localWalletActivity",
++		defaults._localWalletActivity.current()).left(
++			Ayu::kMaxLocalBusinessLength);
 +	s._localAuctions = Ayu::NormalizeLocalAuctionBids(j.value(
 +		"localAuctions",
 +		defaults._localAuctions.current()));
@@ -2474,7 +2518,7 @@ index 2711b7c..5965506 100644
  AyuSettings::AyuSettings()
  : _appIcon(AyuAssets::DEFAULT_ICON)
  , _editedMark(Core::IsAppLaunched() ? tr::lng_edited(tr::now) : QString("edited")) {
-@@ -395,6 +871,66 @@ void AyuSettings::load() {
+@@ -395,6 +895,66 @@ void AyuSettings::load() {
  			LOG(("AyuGramSettings: migrated ghost mode settings to per-account format"));
  		}
  
@@ -2541,7 +2585,7 @@ index 2711b7c..5965506 100644
  		try {
  			from_json(p, settings);
  		} catch (...) {
-@@ -457,6 +993,178 @@ GhostModeAccountSettings &AyuSettings::ghost() {
+@@ -457,6 +1017,178 @@ GhostModeAccountSettings &AyuSettings::ghost() {
  	return ghost(0);
  }
  
@@ -2720,7 +2764,7 @@ index 2711b7c..5965506 100644
  void AyuSettings::setUseGlobalGhostMode(bool val) {
  	if (_useGlobalGhostMode.current() == val) return;
  	_useGlobalGhostMode = val;
-@@ -663,6 +1371,118 @@ void AyuSettings::setMaterialSwitches(bool val) {
+@@ -663,6 +1395,118 @@ void AyuSettings::setMaterialSwitches(bool val) {
  	save();
  }
  
@@ -2839,7 +2883,7 @@ index 2711b7c..5965506 100644
  void AyuSettings::setRemoveMessageTail(bool val) {
  	if (_removeMessageTail.current() == val) return;
  	_removeMessageTail = val;
-@@ -675,9 +1495,10 @@ void AyuSettings::setDisableNotificationsDelay(bool val) {
+@@ -675,9 +1519,10 @@ void AyuSettings::setDisableNotificationsDelay(bool val) {
  	save();
  }
  
@@ -2853,7 +2897,7 @@ index 2711b7c..5965506 100644
  	save();
  }
  
-@@ -699,6 +1520,12 @@ void AyuSettings::setShowPrivateChatReactions(bool val) {
+@@ -699,6 +1544,12 @@ void AyuSettings::setShowPrivateChatReactions(bool val) {
  	save();
  }
  
@@ -2866,7 +2910,7 @@ index 2711b7c..5965506 100644
  void AyuSettings::setAppIcon(const QString &val) {
  	if (_appIcon.current() == val) return;
  	_appIcon = val;
-@@ -1075,8 +1902,20 @@ void to_json(nlohmann::json &j, const AyuSettings &s) {
+@@ -1075,8 +1926,20 @@ void to_json(nlohmann::json &j, const AyuSettings &s) {
  		ghostAccounts[std::to_string(key)] = *value;
  	}
  
@@ -2887,7 +2931,7 @@ index 2711b7c..5965506 100644
  		{"useGlobalGhostMode", s._useGlobalGhostMode.current()},
  		{"saveDeletedMessages", s._saveDeletedMessages.current()},
  		{"saveMessagesHistory", s._saveMessagesHistory.current()},
-@@ -1100,12 +1939,30 @@ void to_json(nlohmann::json &j, const AyuSettings &s) {
+@@ -1100,12 +1963,30 @@ void to_json(nlohmann::json &j, const AyuSettings &s) {
  		{"increaseWebviewHeight", s._increaseWebviewHeight.current()},
  		{"increaseWebviewWidth", s._increaseWebviewWidth.current()},
  		{"materialSwitches", s._materialSwitches.current()},
@@ -2919,7 +2963,7 @@ index 2711b7c..5965506 100644
  		{"appIcon", s._appIcon.current()},
  		{"simpleQuotesAndReplies", s._simpleQuotesAndReplies.current()},
  		{"hideFastShare", s._hideFastShare.current()},
-@@ -1181,6 +2038,24 @@ void from_json(const nlohmann::json &j, AyuSettings &s) {
+@@ -1181,6 +2062,24 @@ void from_json(const nlohmann::json &j, AyuSettings &s) {
  		}
  	}
  
@@ -2944,7 +2988,7 @@ index 2711b7c..5965506 100644
  	s._useGlobalGhostMode = j.value("useGlobalGhostMode", defaults._useGlobalGhostMode.current());
  	s._saveDeletedMessages = j.value("saveDeletedMessages", defaults._saveDeletedMessages.current());
  	s._saveMessagesHistory = j.value("saveMessagesHistory", defaults._saveMessagesHistory.current());
-@@ -1204,12 +2079,67 @@ void from_json(const nlohmann::json &j, AyuSettings &s) {
+@@ -1204,12 +2103,67 @@ void from_json(const nlohmann::json &j, AyuSettings &s) {
  	s._increaseWebviewHeight = j.value("increaseWebviewHeight", defaults._increaseWebviewHeight.current());
  	s._increaseWebviewWidth = j.value("increaseWebviewWidth", defaults._increaseWebviewWidth.current());
  	s._materialSwitches = j.value("materialSwitches", defaults._materialSwitches.current());
@@ -3014,7 +3058,7 @@ index 2711b7c..5965506 100644
  	s._simpleQuotesAndReplies = j.value("simpleQuotesAndReplies", defaults._simpleQuotesAndReplies.current());
  	s._hideFastShare = j.value("hideFastShare", defaults._hideFastShare.current());
 diff --git a/Telegram/SourceFiles/ayu/ayu_settings.h b/Telegram/SourceFiles/ayu/ayu_settings.h
-index 49e9bff..73bc598 100644
+index 49e9bff..4335bf4 100644
 --- a/Telegram/SourceFiles/ayu/ayu_settings.h
 +++ b/Telegram/SourceFiles/ayu/ayu_settings.h
 @@ -51,6 +51,24 @@ enum class SendWithoutSoundOption {
@@ -3067,7 +3111,7 @@ index 49e9bff..73bc598 100644
  class GhostModeAccountSettings {
  public:
  	GhostModeAccountSettings();
-@@ -237,6 +273,243 @@ private:
+@@ -237,6 +273,253 @@ private:
  void to_json(nlohmann::json &j, const MessageShotSettings &s);
  void from_json(const nlohmann::json &j, MessageShotSettings &s);
  
@@ -3221,6 +3265,8 @@ index 49e9bff..73bc598 100644
 +	[[nodiscard]] const QString &localBusiness() const { return _localBusiness.current(); }
 +	[[nodiscard]] const QString &localPremiumGifts() const { return _localPremiumGifts.current(); }
 +	[[nodiscard]] const QString &localPremiumBotChat() const { return _localPremiumBotChat.current(); }
++	[[nodiscard]] const QString &localWaltBotChat() const { return _localWaltBotChat.current(); }
++	[[nodiscard]] const QString &localWalletActivity() const { return _localWalletActivity.current(); }
 +	[[nodiscard]] const QString &localAuctions() const { return _localAuctions.current(); }
 +
 +	void setLocalPremium(bool val);
@@ -3241,6 +3287,8 @@ index 49e9bff..73bc598 100644
 +	void setLocalBusiness(const QString &val);
 +	void setLocalPremiumGifts(const QString &val);
 +	void setLocalPremiumBotChat(const QString &val);
++	void setLocalWaltBotChat(const QString &val);
++	void setLocalWalletActivity(const QString &val);
 +	void setLocalAuctions(const QString &val);
 +
 +	[[nodiscard]] rpl::producer<bool> localPremiumValue() const;
@@ -3274,6 +3322,10 @@ index 49e9bff..73bc598 100644
 +	[[nodiscard]] rpl::producer<QString> localPremiumGiftsChanges() const { return _localPremiumGifts.changes(); }
 +	[[nodiscard]] rpl::producer<QString> localPremiumBotChatValue() const { return _localPremiumBotChat.value(); }
 +	[[nodiscard]] rpl::producer<QString> localPremiumBotChatChanges() const { return _localPremiumBotChat.changes(); }
++	[[nodiscard]] rpl::producer<QString> localWaltBotChatValue() const { return _localWaltBotChat.value(); }
++	[[nodiscard]] rpl::producer<QString> localWaltBotChatChanges() const { return _localWaltBotChat.changes(); }
++	[[nodiscard]] rpl::producer<QString> localWalletActivityValue() const { return _localWalletActivity.value(); }
++	[[nodiscard]] rpl::producer<QString> localWalletActivityChanges() const { return _localWalletActivity.changes(); }
 +	[[nodiscard]] rpl::producer<QString> localAuctionsValue() const { return _localAuctions.value(); }
 +	[[nodiscard]] rpl::producer<QString> localAuctionsChanges() const { return _localAuctions.changes(); }
 +
@@ -3301,6 +3353,8 @@ index 49e9bff..73bc598 100644
 +	rpl::variable<QString> _localBusiness;
 +	rpl::variable<QString> _localPremiumGifts;
 +	rpl::variable<QString> _localPremiumBotChat;
++	rpl::variable<QString> _localWaltBotChat;
++	rpl::variable<QString> _localWalletActivity;
 +	rpl::variable<QString> _localAuctions;
 +
 +};
@@ -3311,7 +3365,7 @@ index 49e9bff..73bc598 100644
  class AyuSettings {
  public:
  	AyuSettings(const AyuSettings &) = delete;
-@@ -254,6 +527,14 @@ public:
+@@ -254,6 +537,14 @@ public:
  	[[nodiscard]] static GhostModeAccountSettings &ghost(uint64 userId);
  	[[nodiscard]] static GhostModeAccountSettings &ghost();
  
@@ -3326,7 +3380,7 @@ index 49e9bff..73bc598 100644
  	[[nodiscard]] bool useGlobalGhostMode() const { return _useGlobalGhostMode.current(); }
  	void setUseGlobalGhostMode(bool val);
  
-@@ -288,12 +569,30 @@ public:
+@@ -288,12 +579,30 @@ public:
  	[[nodiscard]] bool increaseWebviewHeight() const { return _increaseWebviewHeight.current(); }
  	[[nodiscard]] bool increaseWebviewWidth() const { return _increaseWebviewWidth.current(); }
  	[[nodiscard]] bool materialSwitches() const { return _materialSwitches.current(); }
@@ -3358,7 +3412,7 @@ index 49e9bff..73bc598 100644
  	[[nodiscard]] const QString &appIcon() const { return _appIcon.current(); }
  	[[nodiscard]] bool simpleQuotesAndReplies() const { return _simpleQuotesAndReplies.current(); }
  	[[nodiscard]] bool hideFastShare() const { return _hideFastShare.current(); }
-@@ -375,12 +674,30 @@ public:
+@@ -375,12 +684,30 @@ public:
  	void setIncreaseWebviewHeight(bool val);
  	void setIncreaseWebviewWidth(bool val);
  	void setMaterialSwitches(bool val);
@@ -3390,7 +3444,7 @@ index 49e9bff..73bc598 100644
  	void setAppIcon(const QString &val);
  	void setSimpleQuotesAndReplies(bool val);
  	void setHideFastShare(bool val);
-@@ -485,18 +802,54 @@ public:
+@@ -485,18 +812,54 @@ public:
  	[[nodiscard]] rpl::producer<bool> increaseWebviewWidthChanges() const { return _increaseWebviewWidth.changes(); }
  	[[nodiscard]] rpl::producer<bool> materialSwitchesValue() const { return _materialSwitches.value(); }
  	[[nodiscard]] rpl::producer<bool> materialSwitchesChanges() const { return _materialSwitches.changes(); }
@@ -3447,7 +3501,7 @@ index 49e9bff..73bc598 100644
  	[[nodiscard]] rpl::producer<QString> appIconValue() const { return _appIcon.value(); }
  	[[nodiscard]] rpl::producer<QString> appIconChanges() const { return _appIcon.changes(); }
  	[[nodiscard]] rpl::producer<bool> simpleQuotesAndRepliesValue() const { return _simpleQuotesAndReplies.value(); }
-@@ -645,12 +998,30 @@ private:
+@@ -645,12 +1008,30 @@ private:
  	rpl::variable<bool> _increaseWebviewHeight = false;
  	rpl::variable<bool> _increaseWebviewWidth = false;
  	rpl::variable<bool> _materialSwitches = true;
@@ -3479,7 +3533,7 @@ index 49e9bff..73bc598 100644
  	rpl::variable<QString> _appIcon;
  	rpl::variable<bool> _simpleQuotesAndReplies = false;
  	rpl::variable<bool> _hideFastShare = false;
-@@ -714,6 +1085,8 @@ private:
+@@ -714,6 +1095,8 @@ private:
  
  	rpl::variable<bool> _useGlobalGhostMode = true;
  	std::map<uint64, std::unique_ptr<GhostModeAccountSettings>> _ghostAccounts;
@@ -21126,7 +21180,7 @@ index 199d6dc..22d2e6d 100644
  		| ((flags & MTP::f_invert_media) ? Flag::InvertMedia : Flag())
  		| ((flags & MTP::f_video_processing_pending)
 diff --git a/Telegram/SourceFiles/history/history_widget.cpp b/Telegram/SourceFiles/history/history_widget.cpp
-index 520fd33..3c6def4 100644
+index 520fd33..f348677 100644
 --- a/Telegram/SourceFiles/history/history_widget.cpp
 +++ b/Telegram/SourceFiles/history/history_widget.cpp
 @@ -220,6 +220,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -21443,7 +21497,7 @@ index 520fd33..3c6def4 100644
  	const auto ephemeralReply = session().ephemeralMessages()
  		.isEphemeralBotReply(replyTo().messageId);
  	const auto error = (_peer && !ephemeralReply)
-@@ -10952,18 +11044,29 @@ bool HistoryWidget::updateCanSendMessage() {
+@@ -10952,18 +11044,30 @@ bool HistoryWidget::updateCanSendMessage() {
  	if (!_peer) {
  		return false;
  	}
@@ -21453,6 +21507,7 @@ index 520fd33..3c6def4 100644
 +	}
 +	Ayu::EnsureLocalGiveaways(_history);
 +	Settings::EnsurePremiumBotChat(_history);
++	Settings::EnsureWaltBotChat(_history);
 +	Settings::EnsureLocalGiftMessages(_history);
  	const auto topic = resolveReplyToTopic();
  	const auto allWithoutPolls = Data::AllSendRestrictions()
@@ -21582,7 +21637,7 @@ index 20c9889..153d323 100644
  		tr::bold(parentName),
  		tr::rich);
 diff --git a/Telegram/SourceFiles/history/view/history_view_chat_section.cpp b/Telegram/SourceFiles/history/view/history_view_chat_section.cpp
-index f0c7b1a..94d5b61 100644
+index f0c7b1a..29ad794 100644
 --- a/Telegram/SourceFiles/history/view/history_view_chat_section.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_chat_section.cpp
 @@ -7,6 +7,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -21613,18 +21668,19 @@ index f0c7b1a..94d5b61 100644
  	if (const auto topic = resolvedTopic()) {
  		Data::CanSendAnythingValue(
  			topic
-@@ -1478,6 +1485,10 @@ bool ChatWidget::computeAreComments() const {
+@@ -1478,6 +1485,11 @@ bool ChatWidget::computeAreComments() const {
  }
  
  void ChatWidget::setupComposeControls() {
 +	Ayu::EnsureLocalChannelBroadcasts(_history);
 +	Ayu::EnsureLocalGiveaways(_history);
 +	Settings::EnsurePremiumBotChat(_history);
++	Settings::EnsureWaltBotChat(_history);
 +	Settings::EnsureLocalGiftMessages(_history);
  	auto replyThreadChanges = rpl::merge(
  		_composeControls->replyingToMessageValue() | rpl::to_empty,
  		_kbReplyToChanges.events() | rpl::to_empty);
-@@ -1515,6 +1526,9 @@ void ChatWidget::setupComposeControls() {
+@@ -1515,6 +1527,9 @@ void ChatWidget::setupComposeControls() {
  			auto,
  			auto,
  			auto) {
@@ -21634,7 +21690,7 @@ index f0c7b1a..94d5b61 100644
  		if (_bottom->isButtonActive()) {
  			return Controls::WriteRestriction();
  		}
-@@ -1637,6 +1651,14 @@ void ChatWidget::setupComposeControls() {
+@@ -1637,6 +1652,14 @@ void ChatWidget::setupComposeControls() {
  
  	_composeControls->sendCommandRequests(
  	) | rpl::on_next([=](const QString &command) {
@@ -21649,7 +21705,7 @@ index f0c7b1a..94d5b61 100644
  		sendBotCommand({
  			.peer = _peer,
  			.command = command,
-@@ -1671,6 +1693,11 @@ void ChatWidget::setupComposeControls() {
+@@ -1671,6 +1694,11 @@ void ChatWidget::setupComposeControls() {
  	) | rpl::filter([=] {
  		return !_choosingAttach;
  	}) | rpl::on_next([=](std::optional<bool> overrideCompress) {
@@ -21661,7 +21717,7 @@ index f0c7b1a..94d5b61 100644
  		_choosingAttach = true;
  		base::call_delayed(
  			st::historyAttach.ripple.hideDuration,
-@@ -1687,6 +1714,11 @@ void ChatWidget::setupComposeControls() {
+@@ -1687,6 +1715,11 @@ void ChatWidget::setupComposeControls() {
  	_composeControls->fileChosen(
  	) | rpl::on_next([=](ChatHelpers::FileChosen data) {
  		controller()->hideLayer(anim::type::normal);
@@ -21673,7 +21729,7 @@ index f0c7b1a..94d5b61 100644
  		controller()->sendingAnimation().appendSending(
  			data.messageSendingFrom);
  		auto messageToSend = Api::MessageToSend(
-@@ -1705,6 +1737,11 @@ void ChatWidget::setupComposeControls() {
+@@ -1705,6 +1738,11 @@ void ChatWidget::setupComposeControls() {
  
  	_composeControls->inlineResultChosen(
  	) | rpl::on_next([=](ChatHelpers::InlineChosen chosen) {
@@ -21685,7 +21741,7 @@ index f0c7b1a..94d5b61 100644
  		controller()->sendingAnimation().appendSending(
  			chosen.messageSendingFrom);
  		const auto localId = chosen.messageSendingFrom.localId;
-@@ -1962,6 +1999,9 @@ void ChatWidget::setupSwipeReplyAndBack() {
+@@ -1962,6 +2000,9 @@ void ChatWidget::setupSwipeReplyAndBack() {
  void ChatWidget::chooseAttach(
  		std::optional<bool> overrideSendImagesAsPhotos) {
  	_choosingAttach = false;
@@ -21695,7 +21751,7 @@ index f0c7b1a..94d5b61 100644
  	if (!session().ephemeralMessages().isEphemeralBotReply(
  			replyTo().messageId)) {
  		if (const auto error = Data::AnyFileRestrictionError(_peer)) {
-@@ -2072,7 +2112,9 @@ bool ChatWidget::confirmSendingFiles(
+@@ -2072,7 +2113,9 @@ bool ChatWidget::confirmSendingFiles(
  bool ChatWidget::confirmSendingFiles(
  		Ui::PreparedList &&list,
  		const QString &insertTextOnCancel) {
@@ -21706,7 +21762,7 @@ index f0c7b1a..94d5b61 100644
  		return true;
  	} else if (showSendingFilesError(list)) {
  		return false;
-@@ -2125,7 +2167,9 @@ bool ChatWidget::checkSendPayment(
+@@ -2125,7 +2168,9 @@ bool ChatWidget::checkSendPayment(
  void ChatWidget::sendingFilesConfirmed(
  		std::shared_ptr<Ui::PreparedBundle> bundle,
  		Api::SendOptions options) {
@@ -21717,7 +21773,7 @@ index f0c7b1a..94d5b61 100644
  		return;
  	}
  	const auto ephemeralReply = session().ephemeralMessages()
-@@ -2347,6 +2391,11 @@ void ChatWidget::send() {
+@@ -2347,6 +2392,11 @@ void ChatWidget::send() {
  }
  
  void ChatWidget::sendVoice(const ComposeControls::VoiceToSend &data) {
@@ -21729,7 +21785,7 @@ index f0c7b1a..94d5b61 100644
  	const auto withPaymentApproved = [=](int approved) {
  		auto copy = data;
  		copy.options.starsApproved = approved;
-@@ -2459,6 +2508,12 @@ void ChatWidget::sendRichDraft(
+@@ -2459,6 +2509,12 @@ void ChatWidget::sendRichDraft(
  			return;
  		}
  	}
@@ -21742,7 +21798,7 @@ index f0c7b1a..94d5b61 100644
  
  	auto request = SendingErrorRequest{
  		.topicRootId = resolvedTopicRootId(),
-@@ -2565,6 +2620,30 @@ void ChatWidget::sendTextWithTags(
+@@ -2565,6 +2621,30 @@ void ChatWidget::sendTextWithTags(
  	if (!options.scheduled) {
  		_cornerButtons.clearReplyReturns();
  	}
@@ -21773,7 +21829,7 @@ index f0c7b1a..94d5b61 100644
  
  	auto message = Api::MessageToSend(prepareSendAction(options));
  	message.textWithTags = textWithTags;
-@@ -3134,6 +3213,9 @@ bool ChatWidget::sendExistingDocument(
+@@ -3134,6 +3214,9 @@ bool ChatWidget::sendExistingDocument(
  		not_null<DocumentData*> document,
  		Api::MessageToSend messageToSend,
  		std::optional<MsgId> localId) {
@@ -21783,7 +21839,7 @@ index f0c7b1a..94d5b61 100644
  	const auto ephemeralReply = session().ephemeralMessages()
  		.isEphemeralBotReply(messageToSend.action.replyTo.messageId);
  	const auto error = !ephemeralReply
-@@ -3179,6 +3261,9 @@ void ChatWidget::sendExistingPhoto(not_null<PhotoData*> photo) {
+@@ -3179,6 +3262,9 @@ void ChatWidget::sendExistingPhoto(not_null<PhotoData*> photo) {
  bool ChatWidget::sendExistingPhoto(
  		not_null<PhotoData*> photo,
  		Api::SendOptions options) {
@@ -21793,7 +21849,7 @@ index f0c7b1a..94d5b61 100644
  	const auto ephemeralReply = session().ephemeralMessages()
  		.isEphemeralBotReply(replyTo().messageId);
  	const auto error = !ephemeralReply
-@@ -3241,6 +3326,9 @@ void ChatWidget::sendInlineResult(
+@@ -3241,6 +3327,9 @@ void ChatWidget::sendInlineResult(
  		not_null<UserData*> bot,
  		Api::SendOptions options,
  		std::optional<MsgId> localMessageId) {
@@ -21803,7 +21859,7 @@ index f0c7b1a..94d5b61 100644
  	if (ShowEphemeralReplyTextOnlyError(
  			controller()->uiShow(),
  			&session(),
-@@ -5382,7 +5470,9 @@ bool ChatWidget::listIsGoodForAroundPosition(
+@@ -5382,7 +5471,9 @@ bool ChatWidget::listIsGoodForAroundPosition(
  void ChatWidget::listSendBotCommand(
  		const QString &command,
  		const FullMsgId &context) {
@@ -21814,7 +21870,7 @@ index f0c7b1a..94d5b61 100644
  		sendBotCommand({
  			.peer = _peer,
  			.command = command,
-@@ -5394,6 +5484,9 @@ void ChatWidget::listSendBotCommand(
+@@ -5394,6 +5485,9 @@ void ChatWidget::listSendBotCommand(
  void ChatWidget::sendBotCommand(
  		Bot::SendCommandRequest request,
  		Api::SendOptions options) {
@@ -24040,7 +24096,7 @@ index 76e9ae9..89b9ef1 100644
  #include "info/info_memento.h"
  #include "info/info_wrap_widget.h"
 diff --git a/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp b/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp
-index e9183a3..a3be40c 100644
+index e9183a3..4fe52f3 100644
 --- a/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp
 +++ b/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp
 @@ -11,6 +11,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -25208,7 +25264,7 @@ index e9183a3..a3be40c 100644
 +		const auto edit = _peer->isSelf()
 +			? Fn<void()>([=] {
 +				controller->hideSpecialLayer();
-+				Settings::ShowLocalTonBalanceEditBox(controller, nanoTon);
++				::Settings::ShowLocalTonBalanceEditBox(controller, nanoTon);
 +			})
 +			: Fn<void()>();
 +		controller->showSpecialLayer(object_ptr<TonBalanceCard>(
@@ -25973,6 +26029,28 @@ index 40cc5e2..8b1ce77 100644
  }
  
  rpl::producer<QString> BirthdayLabelText(
+diff --git a/Telegram/SourceFiles/info/statistics/info_statistics_list_controllers.cpp b/Telegram/SourceFiles/info/statistics/info_statistics_list_controllers.cpp
+index 5a3f8e9..575f780 100644
+--- a/Telegram/SourceFiles/info/statistics/info_statistics_list_controllers.cpp
++++ b/Telegram/SourceFiles/info/statistics/info_statistics_list_controllers.cpp
+@@ -842,7 +842,7 @@ private:
+ 	const int _rowHeight;
+ 
+ 	PaintRoundImageCallback _paintUserpicCallback;
+-	std::optional<Settings::SubscriptionRightLabel> _rightLabel;
++	std::optional<::Settings::SubscriptionRightLabel> _rightLabel;
+ 	QString _name;
+ 
+ 	Ui::Text::String _description;
+@@ -875,7 +875,7 @@ CreditsRow::CreditsRow(
+ 	if (!_subscription.cancelled
+ 		&& !_subscription.expired
+ 		&& _subscription.subscription) {
+-		_rightLabel = Settings::PaintSubscriptionRightLabelCallback(
++		_rightLabel = ::Settings::PaintSubscriptionRightLabelCallback(
+ 			&peer->session(),
+ 			st::boostsListBox.item,
+ 			_subscription.subscription.credits);
 diff --git a/Telegram/SourceFiles/intro/intro_widget.cpp b/Telegram/SourceFiles/intro/intro_widget.cpp
 index 7679784..9887499 100644
 --- a/Telegram/SourceFiles/intro/intro_widget.cpp
@@ -27601,7 +27679,7 @@ index 5691c34..a778618 100644
  
  	const auto badge = Ui::CreateChild<Ui::RpWidget>(button.get());
 diff --git a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
-index bffdc9f..b10af76 100644
+index bffdc9f..e1612d1 100644
 --- a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 +++ b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 @@ -12,6 +12,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -27696,7 +27774,7 @@ index bffdc9f..b10af76 100644
  #include "window/window_session_controller.h"
  #include "styles/style_boxes.h"
  #include "styles/style_calls.h"
-@@ -109,14 +133,24 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -109,14 +133,26 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "styles/style_layers.h"
  #include "styles/style_media_view.h"
  #include "styles/style_menu_icons.h"
@@ -27708,6 +27786,8 @@ index bffdc9f..b10af76 100644
 +#include <QtCore/QJsonArray>
 +#include <QtCore/QJsonDocument>
 +#include <QtCore/QJsonObject>
++
++#include <QtGui/QGuiApplication>
 +
  #include <xxhash.h> // XXH64.
  
@@ -27721,7 +27801,7 @@ index bffdc9f..b10af76 100644
  namespace Settings {
  namespace {
  
-@@ -282,6 +316,48 @@ void ConvertStarGift(
+@@ -282,6 +318,48 @@ void ConvertStarGift(
  	}).send();
  }
  
@@ -27770,41 +27850,11 @@ index bffdc9f..b10af76 100644
  void AddViewMediaHandler(
  		not_null<Ui::RpWidget*> thumb,
  		std::shared_ptr<ChatHelpers::Show> show,
-@@ -362,65 +438,1847 @@ void AddViewMediaHandler(
- 			}
+@@ -378,49 +456,2363 @@ void AddViewMediaHandler(
+ 		} else if (e->type() == QEvent::Leave) {
+ 			state->over = false;
  		}
- 	};
--	thumb->events() | rpl::on_next([=](not_null<QEvent*> e) {
--		if (e->type() == QEvent::MouseButtonPress) {
--			const auto mouse = static_cast<QMouseEvent*>(e.get());
--			if (mouse->button() == Qt::LeftButton) {
--				state->over = true;
--				state->pressed = true;
--			}
--		} else if (e->type() == QEvent::MouseButtonRelease
--			&& state->over
--			&& state->pressed) {
--			showMedia();
--		} else if (e->type() == QEvent::Enter) {
--			state->over = true;
--		} else if (e->type() == QEvent::Leave) {
--			state->over = false;
-+	thumb->events() | rpl::on_next([=](not_null<QEvent*> e) {
-+		if (e->type() == QEvent::MouseButtonPress) {
-+			const auto mouse = static_cast<QMouseEvent*>(e.get());
-+			if (mouse->button() == Qt::LeftButton) {
-+				state->over = true;
-+				state->pressed = true;
-+			}
-+		} else if (e->type() == QEvent::MouseButtonRelease
-+			&& state->over
-+			&& state->pressed) {
-+			showMedia();
-+		} else if (e->type() == QEvent::Enter) {
-+			state->over = true;
-+		} else if (e->type() == QEvent::Leave) {
-+			state->over = false;
-+		}
+-	}, thumb->lifetime());
 +	}, thumb->lifetime());
 +}
 +
@@ -28901,6 +28951,403 @@ index bffdc9f..b10af76 100644
 +	}
 +}
 +
++struct LocalWalletActivityEntry {
++	int64 date = 0;
++	int64 amount = 0;
++	QString note;
++};
++
++[[nodiscard]] std::vector<LocalWalletActivityEntry> ParseLocalWalletActivity(
++		not_null<Main::Session*> session) {
++	auto result = std::vector<LocalWalletActivityEntry>();
++	const auto raw = AyuSettings::localStars(
++		session).localWalletActivity();
++	if (raw.isEmpty()) {
++		return result;
++	}
++	const auto doc = QJsonDocument::fromJson(raw.toUtf8());
++	if (!doc.isArray()) {
++		return result;
++	}
++	for (const auto &value : doc.array()) {
++		const auto object = value.toObject();
++		result.push_back({
++			.date = int64(object.value(u"d"_q).toDouble()),
++			.amount = int64(object.value(u"a"_q).toDouble()),
++			.note = object.value(u"n"_q).toString(),
++		});
++	}
++	return result;
++}
++
++void SaveLocalWalletActivity(
++		not_null<Main::Session*> session,
++		std::vector<LocalWalletActivityEntry> entries) {
++	constexpr auto kMaxEntries = 60;
++	if (int(entries.size()) > kMaxEntries) {
++		entries.erase(
++			entries.begin(),
++			entries.begin() + (entries.size() - kMaxEntries));
++	}
++	auto array = QJsonArray();
++	for (const auto &entry : entries) {
++		array.push_back(QJsonObject{
++			{ u"d"_q, double(entry.date) },
++			{ u"a"_q, double(entry.amount) },
++			{ u"n"_q, entry.note },
++		});
++	}
++	AyuSettings::localStars(session).setLocalWalletActivity(
++		QString::fromUtf8(QJsonDocument(array).toJson(
++			QJsonDocument::Compact)));
++}
++
++void AppendLocalWalletActivity(
++		not_null<Main::Session*> session,
++		const LocalWalletActivityEntry &entry) {
++	auto entries = ParseLocalWalletActivity(session);
++	entries.push_back(entry);
++	SaveLocalWalletActivity(session, std::move(entries));
++}
++
++[[nodiscard]] std::vector<LocalBotChatEntry> ParseLocalWaltChat(
++		not_null<Main::Session*> session) {
++	auto result = std::vector<LocalBotChatEntry>();
++	const auto raw = AyuSettings::localStars(
++		session).localWaltBotChat();
++	if (raw.isEmpty()) {
++		return result;
++	}
++	const auto doc = QJsonDocument::fromJson(raw.toUtf8());
++	if (!doc.isArray()) {
++		return result;
++	}
++	for (const auto &value : doc.array()) {
++		const auto object = value.toObject();
++		result.push_back({
++			.kind = object.value(u"k"_q).toString(),
++			.text = object.value(u"t"_q).toString(),
++			.months = object.value(u"m"_q).toInt(),
++			.date = int64(object.value(u"d"_q).toDouble()),
++			.below = object.value(u"a"_q).toBool(),
++		});
++	}
++	return result;
++}
++
++void SaveLocalWaltChat(
++		not_null<Main::Session*> session,
++		std::vector<LocalBotChatEntry> entries) {
++	constexpr auto kMaxEntries = 60;
++	if (int(entries.size()) > kMaxEntries) {
++		entries.erase(
++			entries.begin(),
++			entries.begin() + (entries.size() - kMaxEntries));
++	}
++	auto array = QJsonArray();
++	for (const auto &entry : entries) {
++		array.push_back(QJsonObject{
++			{ u"k"_q, entry.kind },
++			{ u"t"_q, entry.text },
++			{ u"m"_q, entry.months },
++			{ u"d"_q, double(entry.date) },
++			{ u"a"_q, entry.below },
++		});
++	}
++	AyuSettings::localStars(session).setLocalWaltBotChat(
++		QString::fromUtf8(QJsonDocument(array).toJson(
++			QJsonDocument::Compact)));
++}
++
++void AppendLocalWaltChat(
++		not_null<Main::Session*> session,
++		const LocalBotChatEntry &entry) {
++	auto entries = ParseLocalWaltChat(session);
++	entries.push_back(entry);
++	SaveLocalWaltChat(session, std::move(entries));
++}
++
++void InsertLocalWaltWelcome(
++		not_null<History*> history,
++		const LocalBotChatEntry &entry) {
++	const auto title = tr::ayu_LocalWalletWelcomeTitle(tr::now);
++	auto text = TextWithEntities{
++		title + u"\n\n"_q + tr::ayu_LocalWalletWelcome(tr::now),
++	};
++	text.entities.push_back({ EntityType::Bold, 0, int(title.size()) });
++	auto markup = HistoryMessageMarkupData();
++	markup.flags = ReplyMarkupFlag::Inline;
++	markup.rows.push_back({
++		HistoryMessageMarkupButton(
++			HistoryMessageMarkupButton::Type::Callback,
++			tr::ayu_LocalWalletCreate(tr::now),
++			HistoryMessageMarkupButton::Visual(),
++			QByteArrayLiteral("ig:wlt:open")),
++	});
++	markup.rows.push_back({
++		HistoryMessageMarkupButton(
++			HistoryMessageMarkupButton::Type::Callback,
++			tr::ayu_LocalWalletAdd(tr::now),
++			HistoryMessageMarkupButton::Visual(),
++			QByteArrayLiteral("ig:wlt:open")),
++	});
++	const auto item = history->addNewLocalMessage({
++		.id = history->owner().nextLocalMessageId(),
++		.flags = MessageFlags(),
++		.from = history->peer->id,
++		.date = TimeId(entry.date),
++		.markup = std::move(markup),
++	}, text, MTP_messageMediaEmpty());
++	LocalBotChatRuntime()[history].push_back({ item->fullId() });
++}
++
++void InsertLocalWaltEntry(
++		not_null<History*> history,
++		const LocalBotChatEntry &entry) {
++	if (entry.kind == u"wlt"_q) {
++		InsertLocalWaltWelcome(history, entry);
++	} else if (entry.kind == u"cmd"_q) {
++		InsertLocalBotCommand(history, entry);
++	}
++}
++
++[[nodiscard]] QString FormatLocalTonAmount(int64 nanoTon) {
++	return QString::number(
++		double(nanoTon) / double(Ui::kNanosInOne),
++		'f',
++		2) + u" GRAM"_q;
++}
++
++[[nodiscard]] std::optional<int64> EffectiveLocalTonBalance(
++		not_null<Main::Session*> session,
++		std::optional<Ayu::PeerTonBalance> chain) {
++	const auto override = AyuSettings::localStars(session)
++		.localTonBalanceOverride();
++	if (override >= 0) {
++		return override;
++	}
++	return chain ? std::optional<int64>(chain->nanoTon) : std::nullopt;
++}
++
++void ResolveSelfTonBalance(
++		not_null<Main::Session*> session,
++		Fn<void(std::optional<Ayu::PeerTonBalance>)> done) {
++	session->recentSharedGifts().request(
++		session->user(),
++		[=](std::vector<Data::SavedStarGift> gifts) {
++			auto address = QString();
++			if (const auto collectible = Ayu::LocalProfileCollectible(
++					session->user())) {
++				for (const auto &gift : gifts) {
++					if (gift.info.unique
++						&& gift.info.unique->model.document->id
++							== collectible->documentId
++						&& !gift.info.unique->ownerAddress.isEmpty()) {
++						address = gift.info.unique->ownerAddress;
++						break;
++					}
++				}
++			}
++			if (address.isEmpty()) {
++				for (const auto &gift : gifts) {
++					if (gift.info.unique
++						&& !gift.info.unique->ownerAddress.isEmpty()) {
++						address = gift.info.unique->ownerAddress;
++						break;
++					}
++				}
++			}
++			if (address.isEmpty()) {
++				done(std::nullopt);
++				return;
++			}
++			Ayu::ResolvePeerTonBalance(session, address, std::move(done));
++		});
++}
++
++void ShowLocalWalletBox(not_null<Window::SessionController*> controller);
++void ShowLocalWalletSendBox(
++	not_null<Window::SessionController*> controller);
++void ShowLocalWalletReceiveBox(
++	not_null<Window::SessionController*> controller);
++
++void ShowLocalWalletSendBox(
++		not_null<Window::SessionController*> controller) {
++	const auto session = &controller->session();
++	const auto chain = std::make_shared<
++		std::optional<Ayu::PeerTonBalance>>();
++	ResolveSelfTonBalance(session, [=](
++			std::optional<Ayu::PeerTonBalance> result) {
++		*chain = result;
++	});
++	controller->show(Box([=](not_null<Ui::GenericBox*> box) {
++		box->setTitle(tr::ayu_LocalWalletSendTitle());
++		const auto address = box->addRow(
++			object_ptr<Ui::InputField>(
++				box,
++				st::defaultInputField,
++				tr::ayu_LocalWalletAddress(),
++				QString()),
++			st::boxRowPadding);
++		const auto amount = box->addRow(
++			object_ptr<Ui::InputField>(
++				box,
++				st::defaultInputField,
++				tr::ayu_LocalWalletAmount(),
++				QString()),
++			st::boxRowPadding);
++		Ui::AddDividerText(
++			box->verticalLayout(),
++			tr::ayu_LocalWalletHint());
++		const auto send = [=] {
++			const auto to = address->getLastText().trimmed();
++			auto ok = false;
++			const auto grams = amount->getLastText().trimmed().toDouble(&ok);
++			if (to.size() < 48
++				|| !ok
++				|| grams <= 0.
++				|| grams > 9000000000.) {
++				controller->showToast(
++					tr::ayu_LocalWalletInvalid(tr::now));
++				return;
++			}
++			const auto nano = int64(grams * double(Ui::kNanosInOne));
++			const auto effective = EffectiveLocalTonBalance(session, *chain);
++			if (!effective || *effective < nano) {
++				controller->showToast(
++					tr::ayu_LocalWalletInsufficient(tr::now));
++				return;
++			}
++			AyuSettings::localStars(session).setLocalTonBalanceOverride(
++				*effective - nano);
++			AppendLocalWalletActivity(session, {
++				.date = base::unixtime::now(),
++				.amount = -nano,
++				.note = to,
++			});
++			controller->showToast(tr::ayu_LocalWalletSent(
++				tr::now,
++				lt_amount,
++				QString::number(grams, 'f', 2)));
++			box->closeBox();
++			ShowLocalWalletBox(controller);
++		};
++		box->addButton(tr::ayu_LocalWalletSend(), send);
++		box->addButton(tr::lng_cancel(), [=] {
++			box->closeBox();
++		});
++	}));
++}
++
++void ShowLocalWalletReceiveBox(
++		not_null<Window::SessionController*> controller) {
++	const auto session = &controller->session();
++	controller->show(Box([=](not_null<Ui::GenericBox*> box) {
++		box->setTitle(tr::ayu_LocalWalletReceiveTitle());
++		const auto address = std::make_shared<QString>();
++		const auto label = box->addRow(
++			object_ptr<Ui::FlatLabel>(box, QString()),
++			st::boxRowPadding);
++		Ui::AddDividerText(
++			box->verticalLayout(),
++			tr::ayu_LocalWalletHint());
++		ResolveSelfTonBalance(session, crl::guard(box, [=](
++				std::optional<Ayu::PeerTonBalance> result) {
++			if (!result || result->address.isEmpty()) {
++				label->setText(tr::ayu_LocalWalletNoAddress(tr::now));
++				return;
++			}
++			*address = result->address;
++			label->setText(result->address);
++		}));
++		box->addButton(tr::lng_star_ref_link_copy(), [=] {
++			if (address->isEmpty()) {
++				controller->showToast(
++					tr::ayu_LocalWalletNoAddress(tr::now));
++				return;
++			}
++			QGuiApplication::clipboard()->setText(*address);
++			controller->showToast(tr::ayu_LocalWalletCopied(tr::now));
++		});
++		box->addButton(tr::lng_close(), [=] {
++			box->closeBox();
++		});
++	}));
++}
++
++void ShowLocalWalletBox(not_null<Window::SessionController*> controller) {
++	const auto session = &controller->session();
++	controller->show(Box([=](not_null<Ui::GenericBox*> box) {
++		box->setTitle(tr::ayu_LocalWalletTitle());
++		const auto chain = std::make_shared<
++			std::optional<Ayu::PeerTonBalance>>();
++		const auto initial = EffectiveLocalTonBalance(
++			session,
++			std::nullopt);
++		const auto balance = box->addRow(
++			object_ptr<Ui::FlatLabel>(
++				box,
++				initial ? FormatLocalTonAmount(*initial) : QString()),
++			st::boxRowPadding);
++		const auto refresh = [=] {
++			const auto effective = EffectiveLocalTonBalance(session, *chain);
++			balance->setText(effective
++				? FormatLocalTonAmount(*effective)
++				: QString());
++		};
++		AyuSettings::localStars(session).localTonBalanceOverrideValue(
++		) | rpl::on_next([=] {
++			refresh();
++		}, box->lifetime());
++		ResolveSelfTonBalance(session, crl::guard(box, [=](
++				std::optional<Ayu::PeerTonBalance> result) {
++			*chain = result;
++			refresh();
++		}));
++		Ui::AddDividerText(
++			box->verticalLayout(),
++			tr::ayu_LocalWalletHint());
++		const auto entries = ParseLocalWalletActivity(session);
++		if (entries.empty()) {
++			box->addRow(
++				object_ptr<Ui::FlatLabel>(
++					box,
++					tr::ayu_LocalWalletEmpty(tr::now)),
++				st::boxRowPadding);
++		}
++		for (const auto &entry : entries) {
++			const auto date = Ui::FormatDateTime(
++				QDateTime::fromSecsSinceEpoch(entry.date));
++			const auto magnitude = entry.amount < 0
++				? -entry.amount
++				: entry.amount;
++			const auto signed = (entry.amount < 0 ? u"-"_q : QString())
++				+ FormatLocalTonAmount(magnitude);
++			box->addRow(
++				object_ptr<Ui::FlatLabel>(
++					box,
++					signed + u"  ·  "_q + date + u"\n"_q + entry.note),
++				st::boxRowPadding);
++		}
++		box->addButton(tr::ayu_LocalWalletSend(), [=] {
++			box->closeBox();
++			ShowLocalWalletSendBox(controller);
++		});
++		box->addButton(tr::ayu_LocalWalletReceive(), [=] {
++			box->closeBox();
++			ShowLocalWalletReceiveBox(controller);
++		});
++		box->addButton(tr::ayu_LocalTonBalanceEdit(), [=] {
++			ShowLocalTonBalanceEditBox(
++				controller,
++				EffectiveLocalTonBalance(session, *chain));
++		});
++		box->addButton(tr::lng_close(), [=] {
++			box->closeBox();
++		});
++	}));
++}
++
 +void OpenLocalBotGiftPicker(not_null<Main::Session*> session) {
 +	const auto controller = LocalBotController(session);
 +	if (!controller) {
@@ -29570,6 +30017,141 @@ index bffdc9f..b10af76 100644
 +	return true;
 +}
 +
++bool IsWaltBotPeer(not_null<Main::Session*> session, PeerData *peer) {
++	if (!peer || !peer->isUser()) {
++		return false;
++	}
++	auto wanted = session->appConfig().get<QString>(
++		u"walt_bot_username"_q,
++		u"walt"_q);
++	if (wanted.isEmpty()) {
++		wanted = u"walt"_q;
++	}
++	return peer->username().compare(wanted, Qt::CaseInsensitive) == 0;
++}
++
++bool WaltBotCommandHandled(
++		not_null<History*> history,
++		const QString &text) {
++	const auto session = &history->session();
++	if (!IsWaltBotPeer(session, history->peer)) {
++		return false;
++	}
++	const auto shown = text.trimmed();
++	auto command = shown;
++	auto cut = command.size();
++	if (const auto space = command.indexOf(' '); space >= 0) {
++		cut = std::min(cut, space);
++	}
++	if (const auto newline = command.indexOf('\n'); newline >= 0) {
++		cut = std::min(cut, newline);
++	}
++	command = command.left(cut);
++	if (const auto at = command.indexOf('@'); at >= 0) {
++		command = command.left(at);
++	}
++	command = command.toLower();
++	if (command != u"/start"_q) {
++		return false;
++	}
++	const auto now = base::unixtime::now();
++	const auto commandEntry = LocalBotChatEntry{
++		.kind = u"cmd"_q,
++		.text = shown,
++		.date = now,
++	};
++	AppendLocalWaltChat(session, commandEntry);
++	InsertLocalBotCommand(history, commandEntry);
++	const auto welcomeEntry = LocalBotChatEntry{
++		.kind = u"wlt"_q,
++		.date = now,
++	};
++	AppendLocalWaltChat(session, welcomeEntry);
++	InsertLocalWaltWelcome(history, welcomeEntry);
++	NotifyLocalMessagesAdded(history);
++	return true;
++}
++
++void OpenWaltBotChat(not_null<Window::SessionController*> controller) {
++	const auto session = &controller->session();
++	auto wanted = session->appConfig().get<QString>(
++		u"walt_bot_username"_q,
++		u"walt"_q);
++	if (wanted.isEmpty()) {
++		wanted = u"walt"_q;
++	}
++	const auto open = [=](not_null<PeerData*> peer) {
++		const auto history = session->data().history(peer->id);
++		controller->showPeerHistory(
++			peer->id,
++			Window::SectionShow::Way::Forward);
++		WaltBotCommandHandled(history, u"/start"_q);
++	};
++	if (const auto peer = session->data().peerByUsername(wanted)) {
++		open(peer);
++		return;
++	}
++	session->api().request(MTPcontacts_ResolveUsername(
++		MTP_flags(0),
++		MTP_string(wanted),
++		MTP_string()
++	)).done(crl::guard(controller, [=](const MTPcontacts_ResolvedPeer &result) {
++		result.match([&](const MTPDcontacts_resolvedPeer &data) {
++			session->data().processUsers(data.vusers());
++			session->data().processChats(data.vchats());
++			if (const auto peerId = peerFromMTP(data.vpeer())) {
++				open(session->data().peer(peerId));
++			}
++		});
++	})).fail(crl::guard(controller, [=](const MTP::Error &error) {
++		if (error.code() == 400) {
++			controller->showToast(
++				tr::lng_username_not_found(tr::now, lt_user, wanted));
++		}
++	})).send();
++}
++
++void EnsureWaltBotChat(not_null<History*> history) {
++	const auto session = &history->session();
++	if (!IsWaltBotPeer(session, history->peer)) {
++		return;
++	}
++	CleanLocalBotChatRuntime(history);
++	if (!LocalBotChatRuntime()[history].empty()) {
++		return;
++	}
++	for (const auto &entry : ParseLocalWaltChat(session)) {
++		InsertLocalWaltEntry(history, entry);
++	}
++	if (!LocalBotChatRuntime()[history].empty()) {
++		NotifyLocalMessagesAdded(history);
++	}
++}
++
++bool WaltBotCallbackHandled(
++		not_null<Window::SessionController*> controller,
++		not_null<HistoryItem*> item,
++		const HistoryMessageMarkupButton &button) {
++	if (button.type != HistoryMessageMarkupButton::Type::Callback
++		|| !item->isLocal()) {
++		return false;
++	}
++	const auto history = item->history();
++	const auto session = &history->session();
++	if (!IsWaltBotPeer(session, history->peer)) {
++		return false;
++	}
++	const auto prefix = QByteArrayLiteral("ig:wlt:");
++	if (!button.data.startsWith(prefix)) {
++		return false;
++	}
++	if (button.data.mid(prefix.size()) != QByteArrayLiteral("open")) {
++		return false;
++	}
++	ShowLocalWalletBox(controller);
++	return true;
++}
++
 +void InsertLocalGiftMessage(
 +		not_null<Main::Session*> session,
 +		not_null<PeerData*> peer,
@@ -29588,8 +30170,7 @@ index bffdc9f..b10af76 100644
 +				record,
 +				info);
 +			return;
- 		}
--	}, thumb->lifetime());
++		}
 +	}
  }
  
@@ -29670,7 +30251,7 @@ index bffdc9f..b10af76 100644
  void AddMiniStars(
  		not_null<Ui::VerticalLayout*> content,
  		not_null<Ui::RpWidget*> widget,
-@@ -503,6 +2361,29 @@ void FillCreditOptions(
+@@ -503,6 +2895,29 @@ void FillCreditOptions(
  		std::vector<Data::CreditTopupOption> preloadedTopupOptions,
  		bool dark,
  		PeerId spendPurposePeerId) {
@@ -29700,7 +30281,7 @@ index bffdc9f..b10af76 100644
  	const auto options = container->add(
  		object_ptr<Ui::SlideWrap<Ui::VerticalLayout>>(
  			container,
-@@ -686,7 +2567,56 @@ void FillCreditOptions(
+@@ -686,7 +3101,56 @@ void FillCreditOptions(
  					width - price->width() - st.padding.left(),
  					buttonHeight);
  			}, button->lifetime());
@@ -29757,7 +30338,7 @@ index bffdc9f..b10af76 100644
  				const auto invoice = Payments::InvoiceCredits{
  					.session = &show->session(),
  					.randomId = UniqueIdFromOption(option),
-@@ -741,7 +2671,9 @@ void FillCreditOptions(
+@@ -741,7 +3205,9 @@ void FillCreditOptions(
  	using ApiOptions = Api::CreditsTopupOptions;
  	const auto apiCredits = content->lifetime().make_state<ApiOptions>(peer);
  
@@ -29768,7 +30349,7 @@ index bffdc9f..b10af76 100644
  		if (preloadedTopupOptions.empty()) {
  			fillLoading();
  			std::move(showFinishes) | rpl::on_next([=] {
-@@ -761,12 +2693,14 @@ void FillCreditOptions(
+@@ -761,12 +3227,14 @@ void FillCreditOptions(
  		}
  	}
  
@@ -29789,7 +30370,7 @@ index bffdc9f..b10af76 100644
  }
  
  [[nodiscard]] object_ptr<Ui::FlatLabel> CreateCreditsTermsLabel(
-@@ -1044,6 +2978,22 @@ void ProcessReceivedSubscriptions(
+@@ -1044,6 +3512,22 @@ void ProcessReceivedSubscriptions(
  	// (owner->isChannel() && !owner->asChannel()->canTransferGifts());
  }
  
@@ -29812,7 +30393,7 @@ index bffdc9f..b10af76 100644
  void FillUniqueGiftMenu(
  		std::shared_ptr<ChatHelpers::Show> show,
  		not_null<Ui::PopupMenu*> menu,
-@@ -1092,7 +3042,10 @@ void FillUniqueGiftMenu(
+@@ -1092,7 +3576,10 @@ void FillUniqueGiftMenu(
  				auto already = ids(list);
  				if (list.size() >= limit) {
  					Info::PeerGifts::SelectGiftToUnpin(show, list, [=](
@@ -29824,7 +30405,7 @@ index bffdc9f..b10af76 100644
  						auto copy = already;
  						const auto i = ranges::find(copy, id);
  						const auto replaced = (i != end(copy))
-@@ -1127,7 +3080,70 @@ void FillUniqueGiftMenu(
+@@ -1127,7 +3614,70 @@ void FillUniqueGiftMenu(
  			}, st.pin ? st.pin : &st::menuIconPin);
  		}
  	}
@@ -29896,7 +30477,7 @@ index bffdc9f..b10af76 100644
  		const auto local = u"nft/"_q + unique->slug;
  		const auto url = show->session().createInternalLinkFull(local);
  		menu->addAction(tr::lng_context_copy_link(tr::now), [=] {
-@@ -1160,6 +3176,28 @@ void FillUniqueGiftMenu(
+@@ -1160,6 +3710,28 @@ void FillUniqueGiftMenu(
  		}
  	}
  
@@ -29925,7 +30506,7 @@ index bffdc9f..b10af76 100644
  	if (!unique) {
  		return;
  	}
-@@ -1206,9 +3244,9 @@ void FillUniqueGiftMenu(
+@@ -1206,9 +3778,9 @@ void FillUniqueGiftMenu(
  			}
  		}, st.transfer ? st.transfer : &st::menuIconReplace);
  	}
@@ -29937,7 +30518,7 @@ index bffdc9f..b10af76 100644
  	if (wear) {
  		const auto name = UniqueGiftName(*unique);
  		const auto now = host->emojiStatusId().collectible;
-@@ -1224,7 +3262,7 @@ void FillUniqueGiftMenu(
+@@ -1224,7 +3796,7 @@ void FillUniqueGiftMenu(
  			}, st.wear ? st.wear : &st::menuIconNftWear);
  		}
  	}
@@ -29946,7 +30527,7 @@ index bffdc9f..b10af76 100644
  		const auto can = CanResellGift(&show->session(), e);
  		const auto inResale = (unique->starsForResale > 0);
  		const auto editPrice = (inResale
-@@ -2091,6 +4129,21 @@ void GenericCreditsEntryBody(
+@@ -2091,6 +4663,21 @@ void GenericCreditsEntryBody(
  		&& !e.giftRefunded
  		&& !e.converted;
  	const auto toggleVisibility = [=, weak = base::make_weak(box)](bool save) {
@@ -29968,7 +30549,7 @@ index bffdc9f..b10af76 100644
  		const auto showSection = !e.fromGiftsList;
  		const auto savedId = EntryToSavedStarGiftId(&show->session(), e);
  		const auto done = [=](bool ok) {
-@@ -2113,7 +4166,7 @@ void GenericCreditsEntryBody(
+@@ -2113,7 +4700,7 @@ void GenericCreditsEntryBody(
  
  	const auto canUpgrade = e.stargiftId
  		&& e.canUpgradeGift
@@ -29977,7 +30558,7 @@ index bffdc9f..b10af76 100644
  		&& !e.uniqueGift;
  	const auto canUpgradeFree = canUpgrade && (e.starsUpgradedBySender > 0);
  	const auto canGiftUpgrade = !e.uniqueGift
-@@ -2129,7 +4182,7 @@ void GenericCreditsEntryBody(
+@@ -2129,7 +4716,7 @@ void GenericCreditsEntryBody(
  		}
  		*upgradeGuard = true;
  		const auto savedId = EntryToSavedStarGiftId(&window->session(), e);
@@ -29986,7 +30567,7 @@ index bffdc9f..b10af76 100644
  			? window->session().data().peer(PeerId(e.bareGiftOwnerId)).get()
  			: starGiftSender;
  		using namespace Ui;
-@@ -2140,6 +4193,7 @@ void GenericCreditsEntryBody(
+@@ -2140,6 +4727,7 @@ void GenericCreditsEntryBody(
  				.unique = e.uniqueGift,
  				.stars = e.credits.ton() ? 0 : int(e.credits.whole()),
  				.document = starGiftSticker,
@@ -29994,7 +30575,7 @@ index bffdc9f..b10af76 100644
  				.limitedLeft = e.limitedLeft,
  				.limitedCount = e.limitedCount,
  			},
-@@ -2158,6 +4212,10 @@ void GenericCreditsEntryBody(
+@@ -2158,6 +4746,10 @@ void GenericCreditsEntryBody(
  				|| (e.starsUpgradedBySender
  					&& !e.giftUpgradeSeparate
  					&& !e.anonymous)),
@@ -30005,7 +30586,7 @@ index bffdc9f..b10af76 100644
  		});
  	};
  
-@@ -2189,7 +4247,7 @@ void GenericCreditsEntryBody(
+@@ -2189,7 +4781,7 @@ void GenericCreditsEntryBody(
  					e);
  				if (stars) {
  					const auto done = [=](bool ok) {
@@ -30014,7 +30595,7 @@ index bffdc9f..b10af76 100644
  							using GiftAction = Data::GiftUpdate::Action;
  							show->session().data().notifyGiftUpdate({
  								.id = savedId,
-@@ -2204,7 +4262,11 @@ void GenericCreditsEntryBody(
+@@ -2204,7 +4796,11 @@ void GenericCreditsEntryBody(
  							}
  						}
  					};
@@ -30027,7 +30608,7 @@ index bffdc9f..b10af76 100644
  				}
  			});
  		};
-@@ -2451,7 +4513,8 @@ void GenericCreditsEntryBody(
+@@ -2451,7 +5047,8 @@ void GenericCreditsEntryBody(
  					e.uniqueGift,
  					e.giftResaleForceTon,
  					to,
@@ -30037,7 +30618,7 @@ index bffdc9f..b10af76 100644
  			} else if (canUpgrade || canGiftUpgrade) {
  				upgrade();
  			} else if (canToggle && !e.savedToProfile) {
-@@ -2788,7 +4851,11 @@ void GlobalStarGiftBox(
+@@ -2788,7 +5385,11 @@ void GlobalStarGiftBox(
  		CreditsEntryBoxStyleOverrides st) {
  	const auto selfId = show->session().userPeerId();
  	const auto ownerId = data.unique ? data.unique->ownerId.value : 0;
@@ -30050,7 +30631,7 @@ index bffdc9f..b10af76 100644
  	Settings::GenericCreditsEntryBox(
  		box,
  		show,
-@@ -2839,13 +4906,18 @@ Data::CreditsHistoryEntry SavedStarGiftEntry(
+@@ -2839,13 +5440,18 @@ Data::CreditsHistoryEntry SavedStarGiftEntry(
  		.bareEntryOwnerId = chatGiftPeer ? chatGiftPeer->id.value : 0,
  		.giftChannelSavedId = data.manageId.chatSavedId(),
  		.stargiftId = data.info.id,
@@ -30070,7 +30651,7 @@ index bffdc9f..b10af76 100644
  		.starsToUpgrade = int(data.info.starsToUpgrade),
  		.starsUpgradedBySender = int(data.starsUpgradedBySender),
  		.starsForDetailsRemove = int(data.starsForDetailsRemove),
-@@ -2856,6 +4928,7 @@ Data::CreditsHistoryEntry SavedStarGiftEntry(
+@@ -2856,6 +5462,7 @@ Data::CreditsHistoryEntry SavedStarGiftEntry(
  		.giftUpgradeSeparate = data.upgradeSeparate,
  		.giftPinned = data.pinned,
  		.savedToProfile = !data.hidden,
@@ -30078,7 +30659,7 @@ index bffdc9f..b10af76 100644
  		.fromGiftsList = true,
  		.canUpgradeGift = data.upgradable,
  		.hasGiftComment = !data.message.empty(),
-@@ -2933,7 +5006,7 @@ void ShowStarGiftViewBox(
+@@ -2933,7 +5540,7 @@ void ShowStarGiftViewBox(
  			controller->session().data().peer(ownerId),
  			*upgradeNext); }
  		: Fn<void()>();
@@ -30087,7 +30668,7 @@ index bffdc9f..b10af76 100644
  		.id = data.slug,
  		.description = data.message,
  		.date = base::unixtime::parse(item->date()),
-@@ -2982,6 +5055,27 @@ void ShowStarGiftViewBox(
+@@ -2982,6 +5589,27 @@ void ShowStarGiftViewBox(
  		.in = incoming,
  		.gift = true,
  	};
@@ -30115,7 +30696,7 @@ index bffdc9f..b10af76 100644
  	controller->show(Box(
  		Settings::ReceiptCreditsBox,
  		controller,
-@@ -3134,8 +5228,9 @@ void SmallBalanceBox(
+@@ -3134,8 +5762,9 @@ void SmallBalanceBox(
  		std::shared_ptr<Main::SessionShow> show,
  		uint64 wholeCredits,
  		SmallBalanceSource source,
@@ -30127,7 +30708,7 @@ index bffdc9f..b10af76 100644
  
  	auto credits = CreditsAmount(wholeCredits);
  
-@@ -3146,6 +5241,19 @@ void SmallBalanceBox(
+@@ -3146,6 +5775,19 @@ void SmallBalanceBox(
  		paid();
  	};
  
@@ -30147,7 +30728,7 @@ index bffdc9f..b10af76 100644
  	auto dark = false;
  	const auto owner = &show->session().data();
  	const auto name = v::match(source, [&](SmallBalanceBot value) {
-@@ -3177,7 +5285,7 @@ void SmallBalanceBox(
+@@ -3177,7 +5819,7 @@ void SmallBalanceBox(
  		return QString();
  	});
  
@@ -30156,7 +30737,7 @@ index bffdc9f..b10af76 100644
  	) | rpl::map([=](CreditsAmount balance) {
  		return (balance < credits) ? (credits - balance) : CreditsAmount();
  	});
-@@ -3256,7 +5364,7 @@ void SmallBalanceBox(
+@@ -3256,7 +5898,7 @@ void SmallBalanceBox(
  		show,
  		box->verticalLayout(),
  		show->session().user(),
@@ -30165,7 +30746,7 @@ index bffdc9f..b10af76 100644
  		[=] { show->session().credits().load(true); },
  		box->showFinishes(),
  		tr::lng_credits_summary_options_subtitle(),
-@@ -3282,7 +5390,7 @@ void SmallBalanceBox(
+@@ -3282,7 +5924,7 @@ void SmallBalanceBox(
  		const auto balance = AddBalanceWidget(
  			content,
  			&show->session(),
@@ -30174,7 +30755,7 @@ index bffdc9f..b10af76 100644
  			true,
  			nullptr,
  			dark);
-@@ -3314,7 +5422,8 @@ void AddWithdrawalWidget(
+@@ -3314,7 +5956,8 @@ void AddWithdrawalWidget(
  		rpl::producer<CreditsAmount> availableBalanceValue,
  		rpl::producer<QDateTime> dateValue,
  		bool withdrawalEnabled,
@@ -30184,7 +30765,7 @@ index bffdc9f..b10af76 100644
  	Ui::AddSkip(container);
  
  	const auto labels = container->add(
-@@ -3607,38 +5716,101 @@ void AddWithdrawalWidget(
+@@ -3607,38 +6250,101 @@ void AddWithdrawalWidget(
  		}, state->dateUpdateLifetime);
  	}, lockedLabel->lifetime());
  
@@ -30315,7 +30896,7 @@ index bffdc9f..b10af76 100644
  	Ui::ToggleChildrenVisibility(button, true);
  
  	Ui::AddSkip(container);
-@@ -3710,7 +5882,8 @@ void MaybeRequestBalanceIncrease(
+@@ -3710,7 +6416,8 @@ void MaybeRequestBalanceIncrease(
  				show,
  				credits,
  				source,
@@ -30325,7 +30906,7 @@ index bffdc9f..b10af76 100644
  			box->boxClosing() | rpl::on_next([=] {
  				crl::on_main([=] {
  					if (!state->success) {
-@@ -3730,6 +5903,237 @@ void MaybeRequestBalanceIncrease(
+@@ -3730,6 +6437,237 @@ void MaybeRequestBalanceIncrease(
  	}, state->lifetime);
  }
  
@@ -30564,7 +31145,7 @@ index bffdc9f..b10af76 100644
  		not_null<Ui::GenericBox*> box,
  		Settings::CreditsEntryBoxStyleOverrides st,
 diff --git a/Telegram/SourceFiles/settings/settings_credits_graphics.h b/Telegram/SourceFiles/settings/settings_credits_graphics.h
-index f517eb4..8dbb8a4 100644
+index f517eb4..acae1a6 100644
 --- a/Telegram/SourceFiles/settings/settings_credits_graphics.h
 +++ b/Telegram/SourceFiles/settings/settings_credits_graphics.h
 @@ -11,8 +11,17 @@ template <typename Object>
@@ -30621,7 +31202,7 @@ index f517eb4..8dbb8a4 100644
  
  enum class SmallBalanceResult {
  	Already,
-@@ -316,6 +329,67 @@ void MaybeRequestBalanceIncrease(
+@@ -316,6 +329,80 @@ void MaybeRequestBalanceIncrease(
  	SmallBalanceSource source,
  	Fn<void(SmallBalanceResult)> done);
  
@@ -30675,6 +31256,19 @@ index f517eb4..8dbb8a4 100644
 +	uint64 credits,
 +	Fn<void(bool)> done);
 +[[nodiscard]] bool PremiumBotCallbackHandled(
++	not_null<Window::SessionController*> controller,
++	not_null<HistoryItem*> item,
++	const HistoryMessageMarkupButton &button);
++[[nodiscard]] bool IsWaltBotPeer(
++	not_null<::Main::Session*> session,
++	PeerData *peer);
++[[nodiscard]] bool WaltBotCommandHandled(
++	not_null<History*> history,
++	const QString &text);
++void OpenWaltBotChat(
++	not_null<Window::SessionController*> controller);
++void EnsureWaltBotChat(not_null<History*> history);
++[[nodiscard]] bool WaltBotCallbackHandled(
 +	not_null<Window::SessionController*> controller,
 +	not_null<HistoryItem*> item,
 +	const HistoryMessageMarkupButton &button);
