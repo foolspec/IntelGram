@@ -27679,7 +27679,7 @@ index 5691c34..a778618 100644
  
  	const auto badge = Ui::CreateChild<Ui::RpWidget>(button.get());
 diff --git a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
-index bffdc9f..e1612d1 100644
+index bffdc9f..02b4daf 100644
 --- a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 +++ b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 @@ -12,6 +12,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -27850,7 +27850,7 @@ index bffdc9f..e1612d1 100644
  void AddViewMediaHandler(
  		not_null<Ui::RpWidget*> thumb,
  		std::shared_ptr<ChatHelpers::Show> show,
-@@ -378,49 +456,2363 @@ void AddViewMediaHandler(
+@@ -378,49 +456,2367 @@ void AddViewMediaHandler(
  		} else if (e->type() == QEvent::Leave) {
  			state->over = false;
  		}
@@ -29321,12 +29321,12 @@ index bffdc9f..e1612d1 100644
 +			const auto magnitude = entry.amount < 0
 +				? -entry.amount
 +				: entry.amount;
-+			const auto signed = (entry.amount < 0 ? u"-"_q : QString())
++			const auto sign = (entry.amount < 0 ? u"-"_q : QString())
 +				+ FormatLocalTonAmount(magnitude);
 +			box->addRow(
 +				object_ptr<Ui::FlatLabel>(
 +					box,
-+					signed + u"  ·  "_q + date + u"\n"_q + entry.note),
++					sign + u"  ·  "_q + date + u"\n"_q + entry.note),
 +				st::boxRowPadding);
 +		}
 +		box->addButton(tr::ayu_LocalWalletSend(), [=] {
@@ -29784,7 +29784,9 @@ index bffdc9f..e1612d1 100644
 +		controller->showPeerHistory(
 +			peer->id,
 +			Window::SectionShow::Way::Forward);
-+		PremiumBotCommandHandled(history, u"/start"_q, months);
++		// No fallback when the peer is not the bot; the chat stays open.
++		if (!PremiumBotCommandHandled(history, u"/start"_q, months)) {
++		}
 +	};
 +	if (const auto peer = session->data().peerByUsername(wanted)) {
 +		open(peer);
@@ -30085,7 +30087,9 @@ index bffdc9f..e1612d1 100644
 +		controller->showPeerHistory(
 +			peer->id,
 +			Window::SectionShow::Way::Forward);
-+		WaltBotCommandHandled(history, u"/start"_q);
++		// No fallback when the peer is not the bot; the chat stays open.
++		if (!WaltBotCommandHandled(history, u"/start"_q)) {
++		}
 +	};
 +	if (const auto peer = session->data().peerByUsername(wanted)) {
 +		open(peer);
@@ -30251,7 +30255,7 @@ index bffdc9f..e1612d1 100644
  void AddMiniStars(
  		not_null<Ui::VerticalLayout*> content,
  		not_null<Ui::RpWidget*> widget,
-@@ -503,6 +2895,29 @@ void FillCreditOptions(
+@@ -503,6 +2899,29 @@ void FillCreditOptions(
  		std::vector<Data::CreditTopupOption> preloadedTopupOptions,
  		bool dark,
  		PeerId spendPurposePeerId) {
@@ -30281,7 +30285,7 @@ index bffdc9f..e1612d1 100644
  	const auto options = container->add(
  		object_ptr<Ui::SlideWrap<Ui::VerticalLayout>>(
  			container,
-@@ -686,7 +3101,56 @@ void FillCreditOptions(
+@@ -686,7 +3105,56 @@ void FillCreditOptions(
  					width - price->width() - st.padding.left(),
  					buttonHeight);
  			}, button->lifetime());
@@ -30338,7 +30342,7 @@ index bffdc9f..e1612d1 100644
  				const auto invoice = Payments::InvoiceCredits{
  					.session = &show->session(),
  					.randomId = UniqueIdFromOption(option),
-@@ -741,7 +3205,9 @@ void FillCreditOptions(
+@@ -741,7 +3209,9 @@ void FillCreditOptions(
  	using ApiOptions = Api::CreditsTopupOptions;
  	const auto apiCredits = content->lifetime().make_state<ApiOptions>(peer);
  
@@ -30349,7 +30353,7 @@ index bffdc9f..e1612d1 100644
  		if (preloadedTopupOptions.empty()) {
  			fillLoading();
  			std::move(showFinishes) | rpl::on_next([=] {
-@@ -761,12 +3227,14 @@ void FillCreditOptions(
+@@ -761,12 +3231,14 @@ void FillCreditOptions(
  		}
  	}
  
@@ -30370,7 +30374,7 @@ index bffdc9f..e1612d1 100644
  }
  
  [[nodiscard]] object_ptr<Ui::FlatLabel> CreateCreditsTermsLabel(
-@@ -1044,6 +3512,22 @@ void ProcessReceivedSubscriptions(
+@@ -1044,6 +3516,22 @@ void ProcessReceivedSubscriptions(
  	// (owner->isChannel() && !owner->asChannel()->canTransferGifts());
  }
  
@@ -30393,7 +30397,7 @@ index bffdc9f..e1612d1 100644
  void FillUniqueGiftMenu(
  		std::shared_ptr<ChatHelpers::Show> show,
  		not_null<Ui::PopupMenu*> menu,
-@@ -1092,7 +3576,10 @@ void FillUniqueGiftMenu(
+@@ -1092,7 +3580,10 @@ void FillUniqueGiftMenu(
  				auto already = ids(list);
  				if (list.size() >= limit) {
  					Info::PeerGifts::SelectGiftToUnpin(show, list, [=](
@@ -30405,7 +30409,7 @@ index bffdc9f..e1612d1 100644
  						auto copy = already;
  						const auto i = ranges::find(copy, id);
  						const auto replaced = (i != end(copy))
-@@ -1127,7 +3614,70 @@ void FillUniqueGiftMenu(
+@@ -1127,7 +3618,70 @@ void FillUniqueGiftMenu(
  			}, st.pin ? st.pin : &st::menuIconPin);
  		}
  	}
@@ -30477,7 +30481,7 @@ index bffdc9f..e1612d1 100644
  		const auto local = u"nft/"_q + unique->slug;
  		const auto url = show->session().createInternalLinkFull(local);
  		menu->addAction(tr::lng_context_copy_link(tr::now), [=] {
-@@ -1160,6 +3710,28 @@ void FillUniqueGiftMenu(
+@@ -1160,6 +3714,28 @@ void FillUniqueGiftMenu(
  		}
  	}
  
@@ -30506,7 +30510,7 @@ index bffdc9f..e1612d1 100644
  	if (!unique) {
  		return;
  	}
-@@ -1206,9 +3778,9 @@ void FillUniqueGiftMenu(
+@@ -1206,9 +3782,9 @@ void FillUniqueGiftMenu(
  			}
  		}, st.transfer ? st.transfer : &st::menuIconReplace);
  	}
@@ -30518,7 +30522,7 @@ index bffdc9f..e1612d1 100644
  	if (wear) {
  		const auto name = UniqueGiftName(*unique);
  		const auto now = host->emojiStatusId().collectible;
-@@ -1224,7 +3796,7 @@ void FillUniqueGiftMenu(
+@@ -1224,7 +3800,7 @@ void FillUniqueGiftMenu(
  			}, st.wear ? st.wear : &st::menuIconNftWear);
  		}
  	}
@@ -30527,7 +30531,7 @@ index bffdc9f..e1612d1 100644
  		const auto can = CanResellGift(&show->session(), e);
  		const auto inResale = (unique->starsForResale > 0);
  		const auto editPrice = (inResale
-@@ -2091,6 +4663,21 @@ void GenericCreditsEntryBody(
+@@ -2091,6 +4667,21 @@ void GenericCreditsEntryBody(
  		&& !e.giftRefunded
  		&& !e.converted;
  	const auto toggleVisibility = [=, weak = base::make_weak(box)](bool save) {
@@ -30549,7 +30553,7 @@ index bffdc9f..e1612d1 100644
  		const auto showSection = !e.fromGiftsList;
  		const auto savedId = EntryToSavedStarGiftId(&show->session(), e);
  		const auto done = [=](bool ok) {
-@@ -2113,7 +4700,7 @@ void GenericCreditsEntryBody(
+@@ -2113,7 +4704,7 @@ void GenericCreditsEntryBody(
  
  	const auto canUpgrade = e.stargiftId
  		&& e.canUpgradeGift
@@ -30558,7 +30562,7 @@ index bffdc9f..e1612d1 100644
  		&& !e.uniqueGift;
  	const auto canUpgradeFree = canUpgrade && (e.starsUpgradedBySender > 0);
  	const auto canGiftUpgrade = !e.uniqueGift
-@@ -2129,7 +4716,7 @@ void GenericCreditsEntryBody(
+@@ -2129,7 +4720,7 @@ void GenericCreditsEntryBody(
  		}
  		*upgradeGuard = true;
  		const auto savedId = EntryToSavedStarGiftId(&window->session(), e);
@@ -30567,7 +30571,7 @@ index bffdc9f..e1612d1 100644
  			? window->session().data().peer(PeerId(e.bareGiftOwnerId)).get()
  			: starGiftSender;
  		using namespace Ui;
-@@ -2140,6 +4727,7 @@ void GenericCreditsEntryBody(
+@@ -2140,6 +4731,7 @@ void GenericCreditsEntryBody(
  				.unique = e.uniqueGift,
  				.stars = e.credits.ton() ? 0 : int(e.credits.whole()),
  				.document = starGiftSticker,
@@ -30575,7 +30579,7 @@ index bffdc9f..e1612d1 100644
  				.limitedLeft = e.limitedLeft,
  				.limitedCount = e.limitedCount,
  			},
-@@ -2158,6 +4746,10 @@ void GenericCreditsEntryBody(
+@@ -2158,6 +4750,10 @@ void GenericCreditsEntryBody(
  				|| (e.starsUpgradedBySender
  					&& !e.giftUpgradeSeparate
  					&& !e.anonymous)),
@@ -30586,7 +30590,7 @@ index bffdc9f..e1612d1 100644
  		});
  	};
  
-@@ -2189,7 +4781,7 @@ void GenericCreditsEntryBody(
+@@ -2189,7 +4785,7 @@ void GenericCreditsEntryBody(
  					e);
  				if (stars) {
  					const auto done = [=](bool ok) {
@@ -30595,7 +30599,7 @@ index bffdc9f..e1612d1 100644
  							using GiftAction = Data::GiftUpdate::Action;
  							show->session().data().notifyGiftUpdate({
  								.id = savedId,
-@@ -2204,7 +4796,11 @@ void GenericCreditsEntryBody(
+@@ -2204,7 +4800,11 @@ void GenericCreditsEntryBody(
  							}
  						}
  					};
@@ -30608,7 +30612,7 @@ index bffdc9f..e1612d1 100644
  				}
  			});
  		};
-@@ -2451,7 +5047,8 @@ void GenericCreditsEntryBody(
+@@ -2451,7 +5051,8 @@ void GenericCreditsEntryBody(
  					e.uniqueGift,
  					e.giftResaleForceTon,
  					to,
@@ -30618,7 +30622,7 @@ index bffdc9f..e1612d1 100644
  			} else if (canUpgrade || canGiftUpgrade) {
  				upgrade();
  			} else if (canToggle && !e.savedToProfile) {
-@@ -2788,7 +5385,11 @@ void GlobalStarGiftBox(
+@@ -2788,7 +5389,11 @@ void GlobalStarGiftBox(
  		CreditsEntryBoxStyleOverrides st) {
  	const auto selfId = show->session().userPeerId();
  	const auto ownerId = data.unique ? data.unique->ownerId.value : 0;
@@ -30631,7 +30635,7 @@ index bffdc9f..e1612d1 100644
  	Settings::GenericCreditsEntryBox(
  		box,
  		show,
-@@ -2839,13 +5440,18 @@ Data::CreditsHistoryEntry SavedStarGiftEntry(
+@@ -2839,13 +5444,18 @@ Data::CreditsHistoryEntry SavedStarGiftEntry(
  		.bareEntryOwnerId = chatGiftPeer ? chatGiftPeer->id.value : 0,
  		.giftChannelSavedId = data.manageId.chatSavedId(),
  		.stargiftId = data.info.id,
@@ -30651,7 +30655,7 @@ index bffdc9f..e1612d1 100644
  		.starsToUpgrade = int(data.info.starsToUpgrade),
  		.starsUpgradedBySender = int(data.starsUpgradedBySender),
  		.starsForDetailsRemove = int(data.starsForDetailsRemove),
-@@ -2856,6 +5462,7 @@ Data::CreditsHistoryEntry SavedStarGiftEntry(
+@@ -2856,6 +5466,7 @@ Data::CreditsHistoryEntry SavedStarGiftEntry(
  		.giftUpgradeSeparate = data.upgradeSeparate,
  		.giftPinned = data.pinned,
  		.savedToProfile = !data.hidden,
@@ -30659,7 +30663,7 @@ index bffdc9f..e1612d1 100644
  		.fromGiftsList = true,
  		.canUpgradeGift = data.upgradable,
  		.hasGiftComment = !data.message.empty(),
-@@ -2933,7 +5540,7 @@ void ShowStarGiftViewBox(
+@@ -2933,7 +5544,7 @@ void ShowStarGiftViewBox(
  			controller->session().data().peer(ownerId),
  			*upgradeNext); }
  		: Fn<void()>();
@@ -30668,7 +30672,7 @@ index bffdc9f..e1612d1 100644
  		.id = data.slug,
  		.description = data.message,
  		.date = base::unixtime::parse(item->date()),
-@@ -2982,6 +5589,27 @@ void ShowStarGiftViewBox(
+@@ -2982,6 +5593,27 @@ void ShowStarGiftViewBox(
  		.in = incoming,
  		.gift = true,
  	};
@@ -30696,7 +30700,7 @@ index bffdc9f..e1612d1 100644
  	controller->show(Box(
  		Settings::ReceiptCreditsBox,
  		controller,
-@@ -3134,8 +5762,9 @@ void SmallBalanceBox(
+@@ -3134,8 +5766,9 @@ void SmallBalanceBox(
  		std::shared_ptr<Main::SessionShow> show,
  		uint64 wholeCredits,
  		SmallBalanceSource source,
@@ -30708,7 +30712,7 @@ index bffdc9f..e1612d1 100644
  
  	auto credits = CreditsAmount(wholeCredits);
  
-@@ -3146,6 +5775,19 @@ void SmallBalanceBox(
+@@ -3146,6 +5779,19 @@ void SmallBalanceBox(
  		paid();
  	};
  
@@ -30728,7 +30732,7 @@ index bffdc9f..e1612d1 100644
  	auto dark = false;
  	const auto owner = &show->session().data();
  	const auto name = v::match(source, [&](SmallBalanceBot value) {
-@@ -3177,7 +5819,7 @@ void SmallBalanceBox(
+@@ -3177,7 +5823,7 @@ void SmallBalanceBox(
  		return QString();
  	});
  
@@ -30737,7 +30741,7 @@ index bffdc9f..e1612d1 100644
  	) | rpl::map([=](CreditsAmount balance) {
  		return (balance < credits) ? (credits - balance) : CreditsAmount();
  	});
-@@ -3256,7 +5898,7 @@ void SmallBalanceBox(
+@@ -3256,7 +5902,7 @@ void SmallBalanceBox(
  		show,
  		box->verticalLayout(),
  		show->session().user(),
@@ -30746,7 +30750,7 @@ index bffdc9f..e1612d1 100644
  		[=] { show->session().credits().load(true); },
  		box->showFinishes(),
  		tr::lng_credits_summary_options_subtitle(),
-@@ -3282,7 +5924,7 @@ void SmallBalanceBox(
+@@ -3282,7 +5928,7 @@ void SmallBalanceBox(
  		const auto balance = AddBalanceWidget(
  			content,
  			&show->session(),
@@ -30755,7 +30759,7 @@ index bffdc9f..e1612d1 100644
  			true,
  			nullptr,
  			dark);
-@@ -3314,7 +5956,8 @@ void AddWithdrawalWidget(
+@@ -3314,7 +5960,8 @@ void AddWithdrawalWidget(
  		rpl::producer<CreditsAmount> availableBalanceValue,
  		rpl::producer<QDateTime> dateValue,
  		bool withdrawalEnabled,
@@ -30765,7 +30769,7 @@ index bffdc9f..e1612d1 100644
  	Ui::AddSkip(container);
  
  	const auto labels = container->add(
-@@ -3607,38 +6250,101 @@ void AddWithdrawalWidget(
+@@ -3607,38 +6254,101 @@ void AddWithdrawalWidget(
  		}, state->dateUpdateLifetime);
  	}, lockedLabel->lifetime());
  
@@ -30896,7 +30900,7 @@ index bffdc9f..e1612d1 100644
  	Ui::ToggleChildrenVisibility(button, true);
  
  	Ui::AddSkip(container);
-@@ -3710,7 +6416,8 @@ void MaybeRequestBalanceIncrease(
+@@ -3710,7 +6420,8 @@ void MaybeRequestBalanceIncrease(
  				show,
  				credits,
  				source,
@@ -30906,7 +30910,7 @@ index bffdc9f..e1612d1 100644
  			box->boxClosing() | rpl::on_next([=] {
  				crl::on_main([=] {
  					if (!state->success) {
-@@ -3730,6 +6437,237 @@ void MaybeRequestBalanceIncrease(
+@@ -3730,6 +6441,237 @@ void MaybeRequestBalanceIncrease(
  	}, state->lifetime);
  }
  
