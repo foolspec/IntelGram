@@ -23213,6 +23213,107 @@ index 7441048..2d3974c 100644
  	bool autocompleteHashtags : 1 = true;
  	bool autocompleteMentions : 1 = true;
  	bool autocompleteCommands : 1 = true;
+diff --git a/Telegram/SourceFiles/chat_helpers/emoji_list_widget.cpp b/Telegram/SourceFiles/chat_helpers/emoji_list_widget.cpp
+index 42224ca..ac05f8c 100644
+--- a/Telegram/SourceFiles/chat_helpers/emoji_list_widget.cpp
++++ b/Telegram/SourceFiles/chat_helpers/emoji_list_widget.cpp
+@@ -496,7 +496,9 @@ EmojiListWidget::EmojiListWidget(
+ 	std::move(descriptor.paused))
+ , _show(std::move(descriptor.show))
+ , _features(descriptor.features)
+-, _onlyUnicodeEmoji(descriptor.mode == Mode::PeerTitle)
++, _onlyUnicodeEmoji(descriptor.mode == Mode::PeerTitle
++	|| descriptor.mode == Mode::UnicodeOnly)
++, _focusUnicodeSearch(descriptor.mode == Mode::UnicodeOnly)
+ , _mode(_onlyUnicodeEmoji ? Mode::Full : descriptor.mode)
+ , _mediaPreviewParent(descriptor.mediaPreviewParent)
+ , _mediaPreviewMargins(descriptor.mediaPreviewMargins)
+@@ -1698,7 +1700,7 @@ void EmojiListWidget::afterShown() {
+ 	const auto steal = (_mode == Mode::EmojiStatus)
+ 		|| (_mode == Mode::FullReactions)
+ 		|| (_mode == Mode::UserpicBuilder);
+-	if (_search && steal) {
++	if (_search && (steal || _focusUnicodeSearch)) {
+ 		_search->stealFocus();
+ 	}
+ }
+diff --git a/Telegram/SourceFiles/chat_helpers/emoji_list_widget.h b/Telegram/SourceFiles/chat_helpers/emoji_list_widget.h
+index fafbee9..6b1efb1 100644
+--- a/Telegram/SourceFiles/chat_helpers/emoji_list_widget.h
++++ b/Telegram/SourceFiles/chat_helpers/emoji_list_widget.h
+@@ -84,6 +84,7 @@ enum class EmojiListMode {
+ 	UserpicBuilder,
+ 	BackgroundEmoji,
+ 	PeerTitle,
++	UnicodeOnly,
+ 	MessageEffects,
+ 	CustomOnly,
+ };
+@@ -498,6 +499,7 @@ private:
+ 	const std::shared_ptr<Show> _show;
+ 	const ComposeFeatures _features;
+ 	const bool _onlyUnicodeEmoji;
++	const bool _focusUnicodeSearch;
+ 	Mode _mode = Mode::Full;
+ 	QWidget *_mediaPreviewParent = nullptr;
+ 	QMargins _mediaPreviewMargins;
+diff --git a/Telegram/SourceFiles/chat_helpers/gifs_list_widget.cpp b/Telegram/SourceFiles/chat_helpers/gifs_list_widget.cpp
+index c01d141..3bbebbb 100644
+--- a/Telegram/SourceFiles/chat_helpers/gifs_list_widget.cpp
++++ b/Telegram/SourceFiles/chat_helpers/gifs_list_widget.cpp
+@@ -114,11 +114,13 @@ GifsListWidget::GifsListWidget(
+ 	descriptor.paused)
+ , _show(std::move(descriptor.show))
+ , _requireConfirmation(descriptor.requireConfirmation)
++, _chooseBeforeLoad(descriptor.chooseBeforeLoad)
+ , _api(&session().mtp())
+ , _section(Section::Gifs)
+ , _updateInlineItems([=] { updateInlineItems(); })
+ , _mosaic(st::emojiPanWidth - st::inlineResultsLeft)
+ , _previewTimer([=] { showPreview(); }) {
++	setInlineQueryPeer(descriptor.inlineQueryPeer);
+ 	setMouseTracking(true);
+ 	setAttribute(Qt::WA_OpaquePaintEvent);
+ 
+@@ -510,7 +512,7 @@ void GifsListWidget::selectInlineResult(
+ 		};
+ 	};
+ 
+-	forceSend |= base::IsCtrlPressed();
++	forceSend |= _chooseBeforeLoad || base::IsCtrlPressed();
+ 	if (const auto photo = item->getPhoto()) {
+ 		using Data::PhotoSize;
+ 		const auto media = photo->activeMediaView();
+@@ -560,7 +562,7 @@ void GifsListWidget::selectInlineResult(
+ 			}
+ 		}
+ 	} else if (const auto inlineResult = item->getResult()) {
+-		if (inlineResult->onChoose(item)) {
++		if (_chooseBeforeLoad || inlineResult->onChoose(item)) {
+ 			options.hideViaBot = true;
+ 			_inlineResultChosen.fire({
+ 				.result = inlineResult,
+diff --git a/Telegram/SourceFiles/chat_helpers/gifs_list_widget.h b/Telegram/SourceFiles/chat_helpers/gifs_list_widget.h
+index c53ff7e..702dc3f 100644
+--- a/Telegram/SourceFiles/chat_helpers/gifs_list_widget.h
++++ b/Telegram/SourceFiles/chat_helpers/gifs_list_widget.h
+@@ -64,6 +64,8 @@ struct GifsListDescriptor {
+ 	bool requireConfirmation = false;
+ 	Fn<bool()> paused;
+ 	const style::EmojiPan *st = nullptr;
++	PeerData *inlineQueryPeer = nullptr;
++	bool chooseBeforeLoad = false;
+ };
+ 
+ class GifsListWidget final
+@@ -179,6 +181,7 @@ private:
+ 
+ 	const std::shared_ptr<Show> _show;
+ 	const bool _requireConfirmation = false;
++	const bool _chooseBeforeLoad = false;
+ 	std::unique_ptr<Ui::TabbedSearch> _search;
+ 
+ 	MTP::Sender _api;
 diff --git a/Telegram/SourceFiles/chat_helpers/stickers_list_widget.cpp b/Telegram/SourceFiles/chat_helpers/stickers_list_widget.cpp
 index 3fce4c3..c6dfd81 100644
 --- a/Telegram/SourceFiles/chat_helpers/stickers_list_widget.cpp
@@ -23283,10 +23384,83 @@ index 1fbf32b..dc04194 100644
  	rpl::event_stream<TabbedSelector::Action> _choosingUpdated;
  
 diff --git a/Telegram/SourceFiles/chat_helpers/tabbed_selector.cpp b/Telegram/SourceFiles/chat_helpers/tabbed_selector.cpp
-index e929067..ea5fd34 100644
+index e929067..0e04afd 100644
 --- a/Telegram/SourceFiles/chat_helpers/tabbed_selector.cpp
 +++ b/Telegram/SourceFiles/chat_helpers/tabbed_selector.cpp
-@@ -762,6 +762,29 @@ rpl::producer<> TabbedSelector::photoRequests() const {
+@@ -395,6 +395,11 @@ TabbedSelector::TabbedSelector(
+ 		tabs.push_back(createTab(SelectorTab::Emoji, 0));
+ 		tabs.push_back(createTab(SelectorTab::Stickers, 1));
+ 		tabs.push_back(createTab(SelectorTab::Gifs, 2));
++	} else if (_mode == Mode::StoriesEditor) {
++		tabs.reserve(3);
++		tabs.push_back(createTab(SelectorTab::Stickers, 0));
++		tabs.push_back(createTab(SelectorTab::Emoji, 1));
++		tabs.push_back(createTab(SelectorTab::Gifs, 2));
+ 	} else if (mediaEditor()) {
+ 		tabs.reserve(2);
+ 		tabs.push_back(createTab(SelectorTab::Stickers, 0));
+@@ -419,6 +424,7 @@ TabbedSelector::TabbedSelector(
+ , _currentTabType(full()
+ 	? session().settings().selectorTab()
+ 	: (mediaEditor()
++		|| _mode == Mode::StoriesEditor
+ 		|| _mode == Mode::StickersOnly
+ 		|| _mode == Mode::StickersAndGifs
+ 		|| _mode == Mode::ChatIntro)
+@@ -496,7 +502,9 @@ TabbedSelector::TabbedSelector(
+ 	if (hasStickersTab()) {
+ 		session().data().stickers().stickerSetInstalled(
+ 		) | rpl::on_next([=](uint64 setId) {
+-			_tabsSlider->setActiveSection(indexByType(SelectorTab::Stickers));
++			if (_tabsSlider) {
++				_tabsSlider->setActiveSection(indexByType(SelectorTab::Stickers));
++			}
+ 			stickers()->showStickerSet(setId);
+ 			if (_currentPeer
+ 				&& Data::CanSend(
+@@ -508,9 +516,12 @@ TabbedSelector::TabbedSelector(
+ 
+ 		rpl::merge(
+ 			session().premiumPossibleValue() | rpl::to_empty,
+-			session().data().stickers().updated(hasMasksTab()
+-				? Data::StickersType::Masks
+-				: Data::StickersType::Stickers)
++			session().data().stickers().updated(
++				Data::StickersType::Stickers),
++			(hasMasksTab()
++				? session().data().stickers().updated(
++					Data::StickersType::Masks)
++				: rpl::never<>())
+ 		) | rpl::on_next([=] {
+ 			refreshStickers();
+ 		}, lifetime());
+@@ -656,6 +667,8 @@ TabbedSelector::Tab TabbedSelector::createTab(SelectorTab type, int index) {
+ 					? EmojiMode::CustomOnly
+ 					: _mode == Mode::PeerTitle
+ 					? EmojiMode::PeerTitle
++					: (_mode == Mode::UnicodeEmojiOnly)
++					? EmojiMode::UnicodeOnly
+ 					: EmojiMode::Full),
+ 				.customTextColor = _customTextColor,
+ 				.paused = paused,
+@@ -680,11 +693,16 @@ TabbedSelector::Tab TabbedSelector::createTab(SelectorTab type, int index) {
+ 		}
+ 		case SelectorTab::Gifs: {
+ 			using Descriptor = GifsListDescriptor;
++			const auto story = (_mode == Mode::StoriesEditor);
+ 			return object_ptr<GifsListWidget>(this, Descriptor{
+ 				.show = _show,
+ 				.requireConfirmation = (_mode == Mode::Full),
+ 				.paused = paused,
+ 				.st = &_st,
++				.inlineQueryPeer = story
++					? session().user().get()
++					: nullptr,
++				.chooseBeforeLoad = story,
+ 			});
+ 		}
+ 		case SelectorTab::Masks: {
+@@ -762,6 +780,29 @@ rpl::producer<> TabbedSelector::photoRequests() const {
  	return hasStickersTab() ? stickers()->photoRequests() : rpl::never<>();
  }
  
@@ -23316,8 +23490,21 @@ index e929067..ea5fd34 100644
  auto TabbedSelector::choosingStickerUpdated() const
  -> rpl::producer<TabbedSelector::Action>{
  	return hasStickersTab()
+@@ -770,7 +811,11 @@ auto TabbedSelector::choosingStickerUpdated() const
+ }
+ 
+ rpl::producer<> TabbedSelector::cancelled() const {
+-	return hasGifsTab() ? gifs()->cancelRequests() : nullptr;
++	return (_mode == Mode::UnicodeEmojiOnly)
++		? emoji()->escapes()
++		: hasGifsTab()
++		? gifs()->cancelRequests()
++		: nullptr;
+ }
+ 
+ rpl::producer<> TabbedSelector::checkForHide() const {
 diff --git a/Telegram/SourceFiles/chat_helpers/tabbed_selector.h b/Telegram/SourceFiles/chat_helpers/tabbed_selector.h
-index 91d286c..ca82d6f 100644
+index 91d286c..55afe74 100644
 --- a/Telegram/SourceFiles/chat_helpers/tabbed_selector.h
 +++ b/Telegram/SourceFiles/chat_helpers/tabbed_selector.h
 @@ -9,6 +9,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -23328,7 +23515,29 @@ index 91d286c..ca82d6f 100644
  #include "ui/rp_widget.h"
  #include "ui/controls/swipe_handler_data.h"
  #include "ui/effects/animations.h"
-@@ -151,6 +152,12 @@ public:
+@@ -83,11 +84,13 @@ using InlineChosen = InlineBots::ResultSelected;
+ enum class TabbedSelectorMode {
+ 	Full,
+ 	EmojiOnly,
++	UnicodeEmojiOnly,
+ 	CustomEmojiOnly,
+ 	CustomEmojiAndGifs,
+ 	StickersOnly,
+ 	StickersAndGifs,
+ 	MediaEditor,
++	StoriesEditor,
+ 	EmojiStatus,
+ 	ChannelStatus,
+ 	BackgroundEmoji,
+@@ -145,12 +148,20 @@ public:
+ 	[[nodiscard]] Main::Session &session() const;
+ 	[[nodiscard]] PauseReason level() const;
+ 
++	[[nodiscard]] bool hasEmojiTab() const;
++	[[nodiscard]] bool hasGifsTab() const;
+ 	[[nodiscard]] rpl::producer<EmojiChosen> emojiChosen() const;
+ 	[[nodiscard]] rpl::producer<FileChosen> customEmojiChosen() const;
+ 	[[nodiscard]] rpl::producer<FileChosen> fileChosen() const;
  	[[nodiscard]] rpl::producer<PhotoChosen> photoChosen() const;
  	[[nodiscard]] rpl::producer<InlineChosen> inlineResultChosen() const;
  	[[nodiscard]] rpl::producer<> photoRequests() const;
@@ -23341,6 +23550,16 @@ index 91d286c..ca82d6f 100644
  
  	[[nodiscard]] rpl::producer<> cancelled() const;
  	[[nodiscard]] rpl::producer<> checkForHide() const;
+@@ -254,9 +265,7 @@ private:
+ 	bool full() const;
+ 	bool mediaEditor() const;
+ 	bool tabbed() const;
+-	bool hasEmojiTab() const;
+ 	bool hasStickersTab() const;
+-	bool hasGifsTab() const;
+ 	bool hasMasksTab() const;
+ 	Tab createTab(SelectorTab type, int index);
+ 
 diff --git a/Telegram/SourceFiles/core/core_settings.cpp b/Telegram/SourceFiles/core/core_settings.cpp
 index 7ed0c8f..92afd68 100644
 --- a/Telegram/SourceFiles/core/core_settings.cpp
@@ -56103,6 +56322,38 @@ index 5a3f8e9..575f780 100644
  			&peer->session(),
  			st::boostsListBox.item,
  			_subscription.subscription.credits);
+diff --git a/Telegram/SourceFiles/inline_bots/bot_attach_web_view.cpp b/Telegram/SourceFiles/inline_bots/bot_attach_web_view.cpp
+index a7499ea..9c1dd49 100644
+--- a/Telegram/SourceFiles/inline_bots/bot_attach_web_view.cpp
++++ b/Telegram/SourceFiles/inline_bots/bot_attach_web_view.cpp
+@@ -243,18 +243,6 @@ constexpr auto kPopularAppBotsLimit = 100;
+ 	});
+ }
+ 
+-[[nodiscard]] Ui::LocationPickerConfig ResolveMapsConfig(
+-		not_null<Main::Session*> session) {
+-	const auto &appConfig = session->appConfig();
+-	auto map = appConfig.get<base::flat_map<QString, QString>>(
+-		u"tdesktop_config_map"_q,
+-		base::flat_map<QString, QString>());
+-	return {
+-		.mapsToken = map[u"maps"_q],
+-		.geoToken = map[u"geo"_q],
+-	};
+-}
+-
+ [[nodiscard]] Window::SessionController *WindowForThread(
+ 		base::weak_ptr<Window::SessionController> weak,
+ 		not_null<Data::Thread*> thread) {
+@@ -3068,7 +3056,7 @@ std::unique_ptr<Ui::DropdownMenu> MakeAttachBotsMenu(
+ 	}
+ 	const auto session = &controller->session();
+ 	const auto locationType = ChatRestriction::SendOther;
+-	const auto config = ResolveMapsConfig(session);
++	const auto config = Ui::ResolveMapsConfig(session);
+ 	if (Data::CanSendAnyOf(peer, locationType, false)
+ 		&& Ui::LocationPicker::Available(config)) {
+ 		raw->addAction(tr::lng_maps_point(tr::now), [=] {
 diff --git a/Telegram/SourceFiles/intro/intro_widget.cpp b/Telegram/SourceFiles/intro/intro_widget.cpp
 index 7679784..9887499 100644
 --- a/Telegram/SourceFiles/intro/intro_widget.cpp
@@ -56127,6 +56378,38 @@ index 7679784..9887499 100644
  }
  
  rpl::producer<> Widget::showSettingsRequested() const {
+diff --git a/Telegram/SourceFiles/iv/editor/iv_editor_session.cpp b/Telegram/SourceFiles/iv/editor/iv_editor_session.cpp
+index 17c5716..29bece8 100644
+--- a/Telegram/SourceFiles/iv/editor/iv_editor_session.cpp
++++ b/Telegram/SourceFiles/iv/editor/iv_editor_session.cpp
+@@ -232,18 +232,6 @@ private:
+ 
+ };
+ 
+-[[nodiscard]] Ui::LocationPickerConfig ResolveMapsConfig(
+-		not_null<Main::Session*> session) {
+-	const auto &appConfig = session->appConfig();
+-	auto map = appConfig.get<base::flat_map<QString, QString>>(
+-		u"tdesktop_config_map"_q,
+-		base::flat_map<QString, QString>());
+-	return {
+-		.mapsToken = map[u"maps"_q],
+-		.geoToken = map[u"geo"_q],
+-	};
+-}
+-
+ [[nodiscard]] QString PreparedFileName(const PreparedFile &file) {
+ 	return file.displayName.isEmpty()
+ 		? QFileInfo(file.path).fileName()
+@@ -1780,7 +1768,7 @@ private:
+ 			return;
+ 		}
+ 		_editor = editor;
+-		const auto config = ResolveMapsConfig(_session);
++		const auto config = Ui::ResolveMapsConfig(_session);
+ 		if (!Ui::LocationPicker::Available(config)) {
+ 			return;
+ 		}
 diff --git a/Telegram/SourceFiles/main/main_app_config.cpp b/Telegram/SourceFiles/main/main_app_config.cpp
 index 56b47a5..28a7f50 100644
 --- a/Telegram/SourceFiles/main/main_app_config.cpp
@@ -66184,6 +66467,42 @@ index 0000000..520f1a9
 +	std::vector<Section> sections);
 +
 +} // namespace Ui::KeysLegend
+diff --git a/Telegram/SourceFiles/ui/controls/location_picker.cpp b/Telegram/SourceFiles/ui/controls/location_picker.cpp
+index 628671a..1cbdc9d 100644
+--- a/Telegram/SourceFiles/ui/controls/location_picker.cpp
++++ b/Telegram/SourceFiles/ui/controls/location_picker.cpp
+@@ -788,6 +788,17 @@ bool LocationPicker::Available(const LocationPickerConfig &config) {
+ 		&& !config.mapsToken.isEmpty();
+ }
+ 
++LocationPickerConfig ResolveMapsConfig(not_null<Main::Session*> session) {
++	const auto &appConfig = session->appConfig();
++	auto map = appConfig.get<base::flat_map<QString, QString>>(
++		u"tdesktop_config_map"_q,
++		base::flat_map<QString, QString>());
++	return {
++		.mapsToken = map[u"maps"_q],
++		.geoToken = map[u"geo"_q],
++	};
++}
++
+ void LocationPicker::setup(const Descriptor &descriptor) {
+ 	setupWindow(descriptor);
+ 
+diff --git a/Telegram/SourceFiles/ui/controls/location_picker.h b/Telegram/SourceFiles/ui/controls/location_picker.h
+index f9d79b9..eda6b97 100644
+--- a/Telegram/SourceFiles/ui/controls/location_picker.h
++++ b/Telegram/SourceFiles/ui/controls/location_picker.h
+@@ -76,6 +76,9 @@ struct LocationPickerConfig {
+ 	QString geoToken;
+ };
+ 
++[[nodiscard]] LocationPickerConfig ResolveMapsConfig(
++	not_null<Main::Session*> session);
++
+ class LocationPicker final : public base::has_weak_ptr {
+ public:
+ 	struct Descriptor {
 diff --git a/Telegram/SourceFiles/ui/controls/menu_volume_item.cpp b/Telegram/SourceFiles/ui/controls/menu_volume_item.cpp
 new file mode 100644
 index 0000000..26b85ed
