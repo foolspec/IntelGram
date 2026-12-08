@@ -23197,6 +23197,22 @@ index e192926..57f702e 100644
  
  bool ShowResaleGiftLater(
  	std::shared_ptr<ChatHelpers::Show> show,
+diff --git a/Telegram/SourceFiles/chat_helpers/compose/compose_features.h b/Telegram/SourceFiles/chat_helpers/compose/compose_features.h
+index 7441048..2d3974c 100644
+--- a/Telegram/SourceFiles/chat_helpers/compose/compose_features.h
++++ b/Telegram/SourceFiles/chat_helpers/compose/compose_features.h
+@@ -23,6 +23,11 @@ struct ComposeFeatures {
+ 	bool stickersSettings : 1 = true;
+ 	bool openStickerSets : 1 = true;
+ 	bool photoButton : 1 = false;
++	bool reactionButton : 1 = false;
++	bool audioButton : 1 = false;
++	bool linkButton : 1 = false;
++	bool locationButton : 1 = false;
++	bool weatherButton : 1 = false;
+ 	bool autocompleteHashtags : 1 = true;
+ 	bool autocompleteMentions : 1 = true;
+ 	bool autocompleteCommands : 1 = true;
 diff --git a/Telegram/SourceFiles/core/core_settings.cpp b/Telegram/SourceFiles/core/core_settings.cpp
 index 7ed0c8f..92afd68 100644
 --- a/Telegram/SourceFiles/core/core_settings.cpp
@@ -48442,6 +48458,56 @@ index 0000000..20f11b2
 +};
 +
 +} // namespace Editor
+diff --git a/Telegram/SourceFiles/editor/video/video_editor.cpp b/Telegram/SourceFiles/editor/video/video_editor.cpp
+index 878bd31..38235ae 100644
+--- a/Telegram/SourceFiles/editor/video/video_editor.cpp
++++ b/Telegram/SourceFiles/editor/video/video_editor.cpp
+@@ -189,6 +189,7 @@ VideoEditor::VideoEditor(
+ : RpWidget(parent)
+ , _path(descriptor.path)
+ , _content(descriptor.content)
++, _preview(std::move(descriptor.preview))
+ , _dimensions(descriptor.dimensions)
+ , _duration(std::max(descriptor.duration, crl::time(1)))
+ , _data(descriptor.data)
+@@ -252,6 +253,7 @@ void VideoEditor::setupTimeline() {
+ 		VideoTimelineDescriptor{
+ 			.path = _path,
+ 			.content = _content,
++			.preview = _preview,
+ 			.dimensions = _dimensions,
+ 			.duration = _duration,
+ 			.maxDuration = _data.maxDuration,
+@@ -977,6 +979,9 @@ void VideoEditor::paint(QPainter &p) {
+ 	if (frame.isNull()) {
+ 		frame = _lastFrame;
+ 	}
++	if (frame.isNull()) {
++		frame = _preview;
++	}
+ 	if (frame.isNull()) {
+ 		return;
+ 	}
+diff --git a/Telegram/SourceFiles/editor/video/video_editor.h b/Telegram/SourceFiles/editor/video/video_editor.h
+index 170f056..c19cf3b 100644
+--- a/Telegram/SourceFiles/editor/video/video_editor.h
++++ b/Telegram/SourceFiles/editor/video/video_editor.h
+@@ -35,6 +35,7 @@ class VideoQualitySlider;
+ struct VideoEditorDescriptor {
+ 	QString path;
+ 	QByteArray content;
++	QImage preview;
+ 	QSize dimensions;
+ 	crl::time duration = 0;
+ 	VideoEditorData data;
+@@ -86,6 +87,7 @@ private:
+ 
+ 	const QString _path;
+ 	const QByteArray _content;
++	const QImage _preview;
+ 	const QSize _dimensions;
+ 	const crl::time _duration = 0;
+ 	const VideoEditorData _data;
 diff --git a/Telegram/SourceFiles/editor/video/video_editor_layer.cpp b/Telegram/SourceFiles/editor/video/video_editor_layer.cpp
 index e3c5524..ec0cbdb 100644
 --- a/Telegram/SourceFiles/editor/video/video_editor_layer.cpp
@@ -55892,10 +55958,10 @@ index 052d7ab..1babdac 100644
  		std::move(premium),
 diff --git a/Telegram/SourceFiles/media/media_audio_waveform.cpp b/Telegram/SourceFiles/media/media_audio_waveform.cpp
 new file mode 100644
-index 0000000..ca95c26
+index 0000000..2addecc
 --- /dev/null
 +++ b/Telegram/SourceFiles/media/media_audio_waveform.cpp
-@@ -0,0 +1,305 @@
+@@ -0,0 +1,302 @@
 +/*
 +This file is part of Telegram Desktop,
 +the official desktop application for the Telegram messaging service.
@@ -55996,10 +56062,7 @@ index 0000000..ca95c26
 +		return false;
 +	}
 +	const auto stream = _input->streams[_streamIndex];
-+	_decoder = MakeCodecPointer({
-+		.parameters = stream->codecpar,
-+		.timeBase = stream->time_base,
-+	});
++	_decoder = MakeCodecPointer({ .stream = stream });
 +	if (!_decoder) {
 +		return false;
 +	}
