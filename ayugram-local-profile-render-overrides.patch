@@ -23213,6 +23213,134 @@ index 7441048..2d3974c 100644
  	bool autocompleteHashtags : 1 = true;
  	bool autocompleteMentions : 1 = true;
  	bool autocompleteCommands : 1 = true;
+diff --git a/Telegram/SourceFiles/chat_helpers/stickers_list_widget.cpp b/Telegram/SourceFiles/chat_helpers/stickers_list_widget.cpp
+index 3fce4c3..c6dfd81 100644
+--- a/Telegram/SourceFiles/chat_helpers/stickers_list_widget.cpp
++++ b/Telegram/SourceFiles/chat_helpers/stickers_list_widget.cpp
+@@ -334,6 +334,27 @@ rpl::producer<> StickersListWidget::photoRequests() const {
+ 	return _photoRequests.events();
+ }
+ 
++rpl::producer<> StickersListWidget::audioRequests() const {
++	return _audioRequests.events();
++}
++
++rpl::producer<> StickersListWidget::linkRequests() const {
++	return _linkRequests.events();
++}
++
++rpl::producer<> StickersListWidget::locationRequests() const {
++	return _locationRequests.events();
++}
++
++rpl::producer<> StickersListWidget::weatherRequests() const {
++	return _weatherRequests.events();
++}
++
++auto StickersListWidget::reactionRequests() const
++-> rpl::producer<Data::ReactionId> {
++	return _reactionRequests.events();
++}
++
+ rpl::producer<> StickersListWidget::scrollUpdated() const {
+ 	return _scrollUpdated.events();
+ }
+diff --git a/Telegram/SourceFiles/chat_helpers/stickers_list_widget.h b/Telegram/SourceFiles/chat_helpers/stickers_list_widget.h
+index 1fbf32b..dc04194 100644
+--- a/Telegram/SourceFiles/chat_helpers/stickers_list_widget.h
++++ b/Telegram/SourceFiles/chat_helpers/stickers_list_widget.h
+@@ -10,6 +10,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "chat_helpers/compose/compose_features.h"
+ #include "chat_helpers/tabbed_selector.h"
+ #include "data/stickers/data_stickers.h"
++#include "data/data_message_reaction_id.h"
+ #include "ui/effects/animations.h"
+ #include "ui/round_rect.h"
+ #include "base/variant.h"
+@@ -106,6 +107,12 @@ public:
+ 
+ 	rpl::producer<FileChosen> chosen() const;
+ 	[[nodiscard]] rpl::producer<> photoRequests() const;
++	[[nodiscard]] auto reactionRequests() const
++		-> rpl::producer<Data::ReactionId>;
++	[[nodiscard]] rpl::producer<> audioRequests() const;
++	[[nodiscard]] rpl::producer<> linkRequests() const;
++	[[nodiscard]] rpl::producer<> locationRequests() const;
++	[[nodiscard]] rpl::producer<> weatherRequests() const;
+ 	rpl::producer<> scrollUpdated() const;
+ 	rpl::producer<TabbedSelector::Action> choosingUpdated() const;
+ 
+@@ -554,6 +561,11 @@ private:
+ 
+ 	rpl::event_stream<FileChosen> _chosen;
+ 	rpl::event_stream<> _photoRequests;
++	rpl::event_stream<Data::ReactionId> _reactionRequests;
++	rpl::event_stream<> _audioRequests;
++	rpl::event_stream<> _linkRequests;
++	rpl::event_stream<> _locationRequests;
++	rpl::event_stream<> _weatherRequests;
+ 	rpl::event_stream<> _scrollUpdated;
+ 	rpl::event_stream<TabbedSelector::Action> _choosingUpdated;
+ 
+diff --git a/Telegram/SourceFiles/chat_helpers/tabbed_selector.cpp b/Telegram/SourceFiles/chat_helpers/tabbed_selector.cpp
+index e929067..ea5fd34 100644
+--- a/Telegram/SourceFiles/chat_helpers/tabbed_selector.cpp
++++ b/Telegram/SourceFiles/chat_helpers/tabbed_selector.cpp
+@@ -762,6 +762,29 @@ rpl::producer<> TabbedSelector::photoRequests() const {
+ 	return hasStickersTab() ? stickers()->photoRequests() : rpl::never<>();
+ }
+ 
++auto TabbedSelector::reactionRequests() const
++-> rpl::producer<Data::ReactionId> {
++	return hasStickersTab()
++		? stickers()->reactionRequests()
++		: rpl::never<Data::ReactionId>();
++}
++
++rpl::producer<> TabbedSelector::audioRequests() const {
++	return hasStickersTab() ? stickers()->audioRequests() : rpl::never<>();
++}
++
++rpl::producer<> TabbedSelector::linkRequests() const {
++	return hasStickersTab() ? stickers()->linkRequests() : rpl::never<>();
++}
++
++rpl::producer<> TabbedSelector::locationRequests() const {
++	return hasStickersTab() ? stickers()->locationRequests() : rpl::never<>();
++}
++
++rpl::producer<> TabbedSelector::weatherRequests() const {
++	return hasStickersTab() ? stickers()->weatherRequests() : rpl::never<>();
++}
++
+ auto TabbedSelector::choosingStickerUpdated() const
+ -> rpl::producer<TabbedSelector::Action>{
+ 	return hasStickersTab()
+diff --git a/Telegram/SourceFiles/chat_helpers/tabbed_selector.h b/Telegram/SourceFiles/chat_helpers/tabbed_selector.h
+index 91d286c..ca82d6f 100644
+--- a/Telegram/SourceFiles/chat_helpers/tabbed_selector.h
++++ b/Telegram/SourceFiles/chat_helpers/tabbed_selector.h
+@@ -9,6 +9,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ 
+ #include "api/api_common.h"
+ #include "chat_helpers/compose/compose_features.h"
++#include "data/data_message_reaction_id.h"
+ #include "ui/rp_widget.h"
+ #include "ui/controls/swipe_handler_data.h"
+ #include "ui/effects/animations.h"
+@@ -151,6 +152,12 @@ public:
+ 	[[nodiscard]] rpl::producer<PhotoChosen> photoChosen() const;
+ 	[[nodiscard]] rpl::producer<InlineChosen> inlineResultChosen() const;
+ 	[[nodiscard]] rpl::producer<> photoRequests() const;
++	[[nodiscard]] auto reactionRequests() const
++		-> rpl::producer<Data::ReactionId>;
++	[[nodiscard]] rpl::producer<> audioRequests() const;
++	[[nodiscard]] rpl::producer<> linkRequests() const;
++	[[nodiscard]] rpl::producer<> locationRequests() const;
++	[[nodiscard]] rpl::producer<> weatherRequests() const;
+ 
+ 	[[nodiscard]] rpl::producer<> cancelled() const;
+ 	[[nodiscard]] rpl::producer<> checkForHide() const;
 diff --git a/Telegram/SourceFiles/core/core_settings.cpp b/Telegram/SourceFiles/core/core_settings.cpp
 index 7ed0c8f..92afd68 100644
 --- a/Telegram/SourceFiles/core/core_settings.cpp
@@ -24949,6 +25077,63 @@ index 89b57e0..22f89f2 100644
  	bool fromGiftsList : 1 = false;
  	bool fromGiftSlug : 1 = false;
  	bool soldOutInfo : 1 = false;
+diff --git a/Telegram/SourceFiles/data/data_document.cpp b/Telegram/SourceFiles/data/data_document.cpp
+index 567643f..057e1ae 100644
+--- a/Telegram/SourceFiles/data/data_document.cpp
++++ b/Telegram/SourceFiles/data/data_document.cpp
+@@ -1730,6 +1730,32 @@ auto DocumentData::createStreamingLoader(
+ 		: nullptr;
+ }
+ 
++auto DocumentData::createStreamedDownloader(
++	std::shared_ptr<Media::Streaming::Reader> reader,
++	Data::FileOrigin origin,
++	std::optional<MediaKey> fileLocationKey,
++	const QString &toFile,
++	LoadToCacheSetting toCache,
++	LoadFromCloudSetting fromCloud,
++	bool autoLoading) const
++-> std::unique_ptr<Storage::StreamedFileDownloader> {
++	return std::make_unique<Storage::StreamedFileDownloader>(
++		&session(),
++		id,
++		_dc,
++		origin,
++		Data::DocumentCacheKey(_dc, id),
++		fileLocationKey,
++		std::move(reader),
++		toFile,
++		size,
++		locationType(),
++		toCache,
++		fromCloud,
++		autoLoading,
++		cacheTag());
++}
++
+ bool DocumentData::hasWebLocation() const {
+ 	return !_urlLocation.url().isEmpty();
+ }
+diff --git a/Telegram/SourceFiles/data/data_document.h b/Telegram/SourceFiles/data/data_document.h
+index 059cd7a..f01b6e8 100644
+--- a/Telegram/SourceFiles/data/data_document.h
++++ b/Telegram/SourceFiles/data/data_document.h
+@@ -308,6 +308,15 @@ public:
+ 		Data::FileOrigin origin,
+ 		bool forceRemoteLoader) const
+ 	-> std::unique_ptr<Media::Streaming::Loader>;
++	[[nodiscard]] auto createStreamedDownloader(
++		std::shared_ptr<Media::Streaming::Reader> reader,
++		Data::FileOrigin origin,
++		std::optional<MediaKey> fileLocationKey,
++		const QString &toFile,
++		LoadToCacheSetting toCache,
++		LoadFromCloudSetting fromCloud,
++		bool autoLoading) const
++	-> std::unique_ptr<Storage::StreamedFileDownloader>;
+ 	[[nodiscard]] bool useStreamingLoader() const;
+ 
+ 	void setInappPlaybackFailed();
 diff --git a/Telegram/SourceFiles/data/data_emoji_statuses.cpp b/Telegram/SourceFiles/data/data_emoji_statuses.cpp
 index 1665dcb..42c4bb3 100644
 --- a/Telegram/SourceFiles/data/data_emoji_statuses.cpp
@@ -55956,6 +56141,112 @@ index 052d7ab..1babdac 100644
  
  	return rpl::combine(
  		std::move(premium),
+diff --git a/Telegram/SourceFiles/media/audio/media_audio.cpp b/Telegram/SourceFiles/media/audio/media_audio.cpp
+index 5d072d5..990938c 100644
+--- a/Telegram/SourceFiles/media/audio/media_audio.cpp
++++ b/Telegram/SourceFiles/media/audio/media_audio.cpp
+@@ -321,7 +321,7 @@ void Mixer::Track::reattach(AudioMsgId::Type type) {
+ 	if (!IsStopped(state.state)
+ 		&& (state.state != State::PausedAtEnd)
+ 		&& !state.waitingForData) {
+-		alSourcef(stream.source, AL_GAIN, ComputeVolume(type));
++		alSourcef(stream.source, AL_GAIN, ComputeVolume(type) * volume);
+ 		alSourcePlay(stream.source);
+ 		if (IsPaused(state.state)) {
+ 			// We must always start the source if we want the AL_SAMPLE_OFFSET to be applied.
+@@ -424,6 +424,7 @@ int Mixer::Track::getNotQueuedBufferIndex() {
+ void Mixer::Track::setExternalData(
+ 		std::unique_ptr<ExternalSoundData> data) {
+ 	nextSpeed = speed = data ? data->speed : 1.;
++	volume = data ? data->volume : 1.;
+ 	externalData = std::move(data);
+ }
+ 
+@@ -759,6 +760,26 @@ void Mixer::setSpeedFromExternal(const AudioMsgId &audioId, float64 speed) {
+ 	}
+ }
+ 
++// Thread: Main. Locks: AudioMutex.
++void Mixer::setVolumeFromExternal(
++		const AudioMsgId &audioId,
++		float64 volume) {
++	QMutexLocker lock(&AudioMutex);
++	const auto type = audioId.type();
++	const auto track = trackForType(type);
++	if (!track || track->state.id != audioId || track->volume == volume) {
++		return;
++	}
++	track->volume = volume;
++	if (track->isStreamCreated() && track->state.state == State::Playing) {
++		alSourcef(
++			track->stream.source,
++			AL_GAIN,
++			ComputeVolume(type) * volume);
++		checkCurrentALError(type);
++	}
++}
++
+ Streaming::TimePoint Mixer::getExternalSyncTimePoint(
+ 		const AudioMsgId &audio) const {
+ 	Expects(audio.externalPlayId() != 0);
+@@ -897,7 +918,10 @@ void Mixer::resume(const AudioMsgId &audio, bool fast) {
+ 						return;
+ 					}
+ 
+-					alSourcef(track->stream.source, AL_GAIN, ComputeVolume(type));
++					alSourcef(
++						track->stream.source,
++						AL_GAIN,
++						ComputeVolume(type) * track->volume);
+ 					if (!checkCurrentALError(type)) return;
+ 
+ 					if (state == AL_STOPPED) {
+@@ -1150,7 +1174,12 @@ void Fader::onTimer() {
+ 		auto track = mixer()->trackForType(type, index);
+ 		if (IsStopped(track->state.state) || track->state.state == State::Paused || !track->isStreamCreated()) return;
+ 
+-		auto emitSignals = updateOnePlayback(track, hasPlaying, hasFading, volumeMultiplier, suppressGainChanged);
++		auto emitSignals = updateOnePlayback(
++			track,
++			hasPlaying,
++			hasFading,
++			volumeMultiplier * track->volume,
++			suppressGainChanged);
+ 		if (emitSignals & EmitError) error(track->state.id);
+ 		if (emitSignals & EmitStopped) audioStopped(track->state.id);
+ 		if (emitSignals & EmitPositionUpdated) playPositionUpdated(track->state.id);
+diff --git a/Telegram/SourceFiles/media/audio/media_audio.h b/Telegram/SourceFiles/media/audio/media_audio.h
+index 98bdd08..488aec5 100644
+--- a/Telegram/SourceFiles/media/audio/media_audio.h
++++ b/Telegram/SourceFiles/media/audio/media_audio.h
+@@ -157,6 +157,7 @@ public:
+ 
+ 	// Thread: Main. Locks: AudioMutex.
+ 	void setSpeedFromExternal(const AudioMsgId &audioId, float64 speed);
++	void setVolumeFromExternal(const AudioMsgId &audioId, float64 volume);
+ 
+ 	Streaming::TimePoint getExternalSyncTimePoint(
+ 		const AudioMsgId &audio) const;
+@@ -247,6 +248,7 @@ private:
+ 		bool loading = false;
+ 		bool loaded = false;
+ 		bool waitingForBuffer = false;
++		float64 volume = 1.;
+ 
+ 		// Speed dependent values.
+ 		float64 speed = 1.;
+diff --git a/Telegram/SourceFiles/media/audio/media_child_ffmpeg_loader.h b/Telegram/SourceFiles/media/audio/media_child_ffmpeg_loader.h
+index a8fa393..65354d9 100644
+--- a/Telegram/SourceFiles/media/audio/media_child_ffmpeg_loader.h
++++ b/Telegram/SourceFiles/media/audio/media_child_ffmpeg_loader.h
+@@ -17,6 +17,7 @@ struct ExternalSoundData {
+ 	FFmpeg::FramePointer frame;
+ 	crl::time duration = 0;
+ 	float64 speed = 1.; // 0.5 <= speed <= 2.
++	float64 volume = 1.; // 0. <= volume <= 1.
+ };
+ 
+ struct ExternalSoundPart {
 diff --git a/Telegram/SourceFiles/media/media_audio_waveform.cpp b/Telegram/SourceFiles/media/media_audio_waveform.cpp
 new file mode 100644
 index 0000000..2addecc
@@ -59310,6 +59601,136 @@ index 0000000..c57bea5
 +void SetupStoryPostToasts(not_null<Window::SessionController*> controller);
 +
 +} // namespace Media::Stories
+diff --git a/Telegram/SourceFiles/media/streaming/media_streaming_audio_track.cpp b/Telegram/SourceFiles/media/streaming/media_streaming_audio_track.cpp
+index 7d89c44..36d6b68 100644
+--- a/Telegram/SourceFiles/media/streaming/media_streaming_audio_track.cpp
++++ b/Telegram/SourceFiles/media/streaming/media_streaming_audio_track.cpp
+@@ -135,6 +135,7 @@ void AudioTrack::mixerInit() {
+ 	data->codec = std::move(_stream.codec);
+ 	data->duration = _stream.duration;
+ 	data->speed = _options.speed;
++	data->volume = _options.volume;
+ 
+ 	Media::Player::mixer()->play(
+ 		_audioId,
+@@ -188,6 +189,11 @@ void AudioTrack::setSpeed(float64 speed) {
+ 	Media::Player::mixer()->setSpeedFromExternal(_audioId, speed);
+ }
+ 
++void AudioTrack::setVolume(float64 volume) {
++	_options.volume = volume;
++	Media::Player::mixer()->setVolumeFromExternal(_audioId, volume);
++}
++
+ rpl::producer<> AudioTrack::waitingForData() const {
+ 	return _waitingForData.events();
+ }
+diff --git a/Telegram/SourceFiles/media/streaming/media_streaming_audio_track.h b/Telegram/SourceFiles/media/streaming/media_streaming_audio_track.h
+index ec6a4ff..1863f3d 100644
+--- a/Telegram/SourceFiles/media/streaming/media_streaming_audio_track.h
++++ b/Telegram/SourceFiles/media/streaming/media_streaming_audio_track.h
+@@ -33,6 +33,7 @@ public:
+ 
+ 	// Called from the main thread.
+ 	void setSpeed(float64 speed);
++	void setVolume(float64 volume);
+ 	[[nodiscard]] rpl::producer<> waitingForData() const;
+ 
+ 	// Called from the main thread.
+diff --git a/Telegram/SourceFiles/media/streaming/media_streaming_common.h b/Telegram/SourceFiles/media/streaming/media_streaming_common.h
+index 567e09f..1495fa9 100644
+--- a/Telegram/SourceFiles/media/streaming/media_streaming_common.h
++++ b/Telegram/SourceFiles/media/streaming/media_streaming_common.h
+@@ -44,6 +44,7 @@ struct PlaybackOptions {
+ 	crl::time position = 0;
+ 	crl::time durationOverride = 0;
+ 	float64 speed = 1.; // Valid values between 0.5 and 2.
++	float64 volume = 1.; // Valid values between 0. and 1.
+ 	AudioMsgId audioId;
+ 	bool syncVideoByAudio = true;
+ 	bool waitForMarkAsShown = false;
+diff --git a/Telegram/SourceFiles/media/streaming/media_streaming_instance.cpp b/Telegram/SourceFiles/media/streaming/media_streaming_instance.cpp
+index 4d4149c..2fda7c4 100644
+--- a/Telegram/SourceFiles/media/streaming/media_streaming_instance.cpp
++++ b/Telegram/SourceFiles/media/streaming/media_streaming_instance.cpp
+@@ -176,6 +176,12 @@ void Instance::setSpeed(float64 speed) {
+ 	_shared->player().setSpeed(speed);
+ }
+ 
++void Instance::setVolume(float64 volume) {
++	Expects(_shared != nullptr);
++
++	_shared->player().setVolume(volume);
++}
++
+ bool Instance::waitingShown() const {
+ 	Expects(_shared != nullptr);
+ 
+diff --git a/Telegram/SourceFiles/media/streaming/media_streaming_instance.h b/Telegram/SourceFiles/media/streaming/media_streaming_instance.h
+index 3147794..190d0ff 100644
+--- a/Telegram/SourceFiles/media/streaming/media_streaming_instance.h
++++ b/Telegram/SourceFiles/media/streaming/media_streaming_instance.h
+@@ -69,6 +69,7 @@ public:
+ 
+ 	[[nodiscard]] float64 speed() const;
+ 	void setSpeed(float64 speed);
++	void setVolume(float64 volume);
+ 
+ 	[[nodiscard]] bool waitingShown() const;
+ 	[[nodiscard]] float64 waitingOpacity() const;
+diff --git a/Telegram/SourceFiles/media/streaming/media_streaming_player.cpp b/Telegram/SourceFiles/media/streaming/media_streaming_player.cpp
+index 950c0e2..2317a1d 100644
+--- a/Telegram/SourceFiles/media/streaming/media_streaming_player.cpp
++++ b/Telegram/SourceFiles/media/streaming/media_streaming_player.cpp
+@@ -532,6 +532,7 @@ void Player::fail(Error error) {
+ 
+ void Player::play(const PlaybackOptions &options) {
+ 	Expects(options.speed >= kSpeedMin && options.speed <= kSpeedMax);
++	Expects(options.volume >= 0. && options.volume <= 1.);
+ 
+ 	// Looping video with audio is not supported for now.
+ 	Expects(!options.loop || (options.mode != Mode::Both));
+@@ -861,6 +862,17 @@ void Player::setSpeed(float64 speed) {
+ 	}
+ }
+ 
++void Player::setVolume(float64 volume) {
++	Expects(volume >= 0. && volume <= 1.);
++
++	if (_options.volume != volume) {
++		_options.volume = volume;
++		if (active() && _audio) {
++			_audio->setVolume(volume);
++		}
++	}
++}
++
+ void Player::setWaitForMarkAsShown(bool wait) {
+ 	if (_options.waitForMarkAsShown != wait) {
+ 		_options.waitForMarkAsShown = wait;
+diff --git a/Telegram/SourceFiles/media/streaming/media_streaming_player.h b/Telegram/SourceFiles/media/streaming/media_streaming_player.h
+index 0b8257d..adfd5b5 100644
+--- a/Telegram/SourceFiles/media/streaming/media_streaming_player.h
++++ b/Telegram/SourceFiles/media/streaming/media_streaming_player.h
+@@ -49,6 +49,7 @@ public:
+ 
+ 	[[nodiscard]] float64 speed() const;
+ 	void setSpeed(float64 speed);
++	void setVolume(float64 volume);
+ 	void setWaitForMarkAsShown(bool wait);
+ 
+ 	[[nodiscard]] bool playing() const;
+@@ -175,8 +176,8 @@ private:
+ 	// Immutable while File is active.
+ 	base::has_weak_ptr _sessionGuard;
+ 
+-	// Immutable while File is active except '.speed'.
+-	// '.speed' is changed from the main thread.
++	// Immutable while File is active except '.speed' and '.volume'.
++	// '.speed' and '.volume' are changed from the main thread.
+ 	PlaybackOptions _options;
+ 
+ 	// Belongs to the File thread while File is active.
 diff --git a/Telegram/SourceFiles/media/view/media_view.style b/Telegram/SourceFiles/media/view/media_view.style
 index 47d804d..9f8ed35 100644
 --- a/Telegram/SourceFiles/media/view/media_view.style
@@ -64586,11 +65007,93 @@ index 4a6b4ac..3bac639 100644
 +
  } // namespace Storage
 diff --git a/Telegram/SourceFiles/storage/storage_media_prepare.cpp b/Telegram/SourceFiles/storage/storage_media_prepare.cpp
-index 2e7eb3c..ace6c02 100644
+index 2e7eb3c..325a3f7 100644
 --- a/Telegram/SourceFiles/storage/storage_media_prepare.cpp
 +++ b/Telegram/SourceFiles/storage/storage_media_prepare.cpp
-@@ -77,6 +77,16 @@ void PrepareDetailsInParallel(PreparedList &result, int previewWidth) {
+@@ -11,6 +11,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "editor/photo_editor_common.h"
+ #include "editor/scene/scene.h"
+ #include "editor/scene/scene_item_sticker.h"
++#include "ffmpeg/ffmpeg_bytes_io_wrap.h"
++#include "ffmpeg/ffmpeg_utility.h"
++#include "media/audio/media_audio.h"
+ #include "platform/platform_file_utilities.h"
+ #include "lang/lang_keys.h"
+ #include "storage/localimageloader.h"
+@@ -75,11 +78,92 @@ void PrepareDetailsInParallel(PreparedList &result, int previewWidth) {
+ 	semaphore.acquire(result.files.size());
+ }
  
++[[nodiscard]] Editor::AudioTrack AudioTrackFromSong(
++		const QString &path,
++		const QByteArray &content,
++		PreparedFileInformation::Song &&song) {
++	if (song.duration <= 0) {
++		return {};
++	}
++	if (!Ui::ValidateThumbDimensions(
++			song.cover.width(),
++			song.cover.height())) {
++		song.cover = QImage();
++	}
++	return {
++		.path = path,
++		.content = content,
++		.title = std::move(song.title),
++		.performer = std::move(song.performer),
++		.cover = std::move(song.cover),
++		.duration = song.duration,
++	};
++}
++
++[[nodiscard]] bool IsAudioFile(const QString &path, const QString &mime) {
++	return mime.startsWith(u"audio/"_q)
++		|| (!path.isEmpty()
++			&& (Core::DetectNameType(path) == Core::NameType::Audio));
++}
++
++[[nodiscard]] bool AudioStreamDecodable(
++		const QString &path,
++		const QByteArray &content) {
++	using namespace FFmpeg;
++	auto bytesWrap = ReadBytesWrap{
++		.size = int64(content.size()),
++		.data = reinterpret_cast<const uchar*>(content.constData()),
++	};
++	auto fileWrap = ReadFileWrap();
++	auto input = FormatPointer();
++	if (!content.isEmpty()) {
++		input = MakeFormatPointer(
++			&bytesWrap,
++			&ReadBytesWrap::Read,
++			nullptr,
++			&ReadBytesWrap::Seek);
++	} else {
++		fileWrap.file.setFileName(path);
++		if (!fileWrap.file.open(QIODevice::ReadOnly)) {
++			return false;
++		}
++		input = MakeFormatPointer(
++			&fileWrap,
++			&ReadFileWrap::Read,
++			nullptr,
++			&ReadFileWrap::Seek);
++	}
++	if (!input
++		|| AvErrorWrap(avformat_find_stream_info(input.get(), nullptr))) {
++		return false;
++	}
++	auto decoder = (const AVCodec*)nullptr;
++	const auto index = av_find_best_stream(
++		input.get(),
++		AVMEDIA_TYPE_AUDIO,
++		-1,
++		-1,
++		&decoder,
++		0);
++	return (index >= 0) && (decoder != nullptr);
++}
++
  } // namespace
  
 +bool IsAcceptableStoryDragState(MimeDataState state) {
@@ -64605,19 +65108,190 @@ index 2e7eb3c..ace6c02 100644
 +
  bool ValidatePhotoEditorMediaDragData(
  		not_null<const QMimeData*> data,
- 		bool withVideo) {
+-		bool withVideo) {
++		bool composeAnimated,
++		bool composeSound) {
+ 	const auto urls = Core::ReadMimeUrls(data);
+ 	if (urls.size() > 1) {
+ 		return false;
+@@ -93,7 +177,8 @@ bool ValidatePhotoEditorMediaDragData(
+ 			using namespace Core;
+ 			const auto file = Platform::File::UrlToLocal(url);
+ 			const auto mime = MimeTypeForFile(QFileInfo(file)).name();
+-			return (withVideo && FileLoadTask::IsVideoFile(file, mime))
++			return (composeAnimated && FileLoadTask::IsVideoFile(file, mime))
++				|| (composeSound && IsAudioFile(file, mime))
+ 				|| (FileIsImage(file, mime) && QImageReader(file).canRead());
+ 		}
+ 	}
+@@ -103,23 +188,29 @@ bool ValidatePhotoEditorMediaDragData(
+ 
+ PhotoEditorMedia ReadPhotoEditorMedia(
+ 		const QString &path,
+-		const QByteArray &content) {
+-	if (path.isEmpty() && content.size() > Images::kReadBytesLimit) {
++		const QByteArray &content,
++		std::optional<int64> maxSize) {
++	const auto limit = maxSize.value_or(Images::kReadBytesLimit);
++	if (path.isEmpty() && content.size() > limit) {
+ 		return {};
+ 	}
++	const auto mime = path.isEmpty()
++		? Core::MimeTypeForData(content).name()
++		: Core::MimeTypeForFile(QFileInfo(path)).name();
++	if (IsAudioFile(path, mime)) {
++		return { .audio = ReadPhotoEditorAudio(path, content) };
++	}
+ 	const auto information = FileLoadTask::ReadMediaInformation(
+ 		path,
+ 		content,
+-		path.isEmpty()
+-			? Core::MimeTypeForData(content).name()
+-			: Core::MimeTypeForFile(QFileInfo(path)).name());
++		mime);
+ 	if (const auto image = std::get_if<Image>(&information->media)) {
+ 		return { .image = std::move(image->data) };
+ 	}
+ 	using Video = PreparedFileInformation::Video;
+ 	if (const auto video = std::get_if<Video>(&information->media)) {
+ 		if (!path.isEmpty()
+-			&& QFileInfo(path).size() > Images::kReadBytesLimit) {
++			&& QFileInfo(path).size() > limit) {
+ 			return {};
+ 		}
+ 		return {
+@@ -127,11 +218,45 @@ PhotoEditorMedia ReadPhotoEditorMedia(
+ 			.videoPath = path,
+ 			.videoContent = content,
+ 			.videoDuration = video->duration,
++			.videoHasAudio = (video->hasAudio
++				&& AudioStreamDecodable(path, content)),
++		};
++	}
++	using Song = PreparedFileInformation::Song;
++	if (const auto song = std::get_if<Song>(&information->media)) {
++		return {
++			.audio = AudioTrackFromSong(path, content, std::move(*song)),
+ 		};
+ 	}
+ 	return {};
+ }
+ 
++void ReadPhotoEditorMediaAsync(
++		const QString &path,
++		const QByteArray &content,
++		Fn<void(PhotoEditorMedia&&)> done) {
++	crl::async([=] {
++		auto media = ReadPhotoEditorMedia(path, content);
++		crl::on_main([=, media = std::move(media)]() mutable {
++			done(std::move(media));
++		});
++	});
++}
++
++Editor::AudioTrack ReadPhotoEditorAudio(
++		const QString &path,
++		const QByteArray &content) {
++	if (path.isEmpty() && content.isEmpty()) {
++		return {};
++	}
++	using Song = PreparedFileInformation::Song;
++	auto information = Media::Player::PrepareForSending(path, content);
++	const auto song = std::get_if<Song>(&information.media);
++	return song
++		? AudioTrackFromSong(path, content, std::move(*song))
++		: Editor::AudioTrack();
++}
++
+ bool ValidateEditMediaDragData(
+ 		not_null<const QMimeData*> data,
+ 		Ui::AlbumType albumType) {
 diff --git a/Telegram/SourceFiles/storage/storage_media_prepare.h b/Telegram/SourceFiles/storage/storage_media_prepare.h
-index efb800c..53113d1 100644
+index efb800c..3b1d2a8 100644
 --- a/Telegram/SourceFiles/storage/storage_media_prepare.h
 +++ b/Telegram/SourceFiles/storage/storage_media_prepare.h
-@@ -50,6 +50,7 @@ enum class MimeDataState {
+@@ -8,6 +8,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #pragma once
+ 
+ #include "core/file_utilities.h"
++#include "editor/photo_editor_common.h"
+ 
+ namespace tr {
+ template <typename ...>
+@@ -50,24 +51,36 @@ enum class MimeDataState {
  	int previewWidth,
  	bool premium);
  [[nodiscard]] MimeDataState ComputeMimeDataState(const QMimeData *data);
 +[[nodiscard]] bool IsAcceptableStoryDragState(MimeDataState state);
  [[nodiscard]] bool ValidatePhotoEditorMediaDragData(
  	not_null<const QMimeData*> data,
- 	bool withVideo);
+-	bool withVideo);
++	bool composeAnimated,
++	bool composeSound);
+ 
+ struct PhotoEditorMedia {
+ 	QImage image;
+ 	QString videoPath;
+ 	QByteArray videoContent;
+ 	crl::time videoDuration = 0;
++	bool videoHasAudio = false;
++	Editor::AudioTrack audio;
+ 
+ 	[[nodiscard]] bool video() const {
+ 		return !videoPath.isEmpty() || !videoContent.isEmpty();
+ 	}
+ 	[[nodiscard]] explicit operator bool() const {
+-		return !image.isNull();
++		return !image.isNull() || !audio.empty();
+ 	}
+ };
+ [[nodiscard]] PhotoEditorMedia ReadPhotoEditorMedia(
++	const QString &path,
++	const QByteArray &content,
++	std::optional<int64> maxSize = std::nullopt);
++void ReadPhotoEditorMediaAsync(
++	const QString &path,
++	const QByteArray &content,
++	Fn<void(PhotoEditorMedia&&)> done);
++[[nodiscard]] Editor::AudioTrack ReadPhotoEditorAudio(
+ 	const QString &path,
+ 	const QByteArray &content);
+ [[nodiscard]] bool ValidateEditMediaDragData(
+diff --git a/Telegram/SourceFiles/storage/streamed_file_downloader.cpp b/Telegram/SourceFiles/storage/streamed_file_downloader.cpp
+index e03d91e..46e714c 100644
+--- a/Telegram/SourceFiles/storage/streamed_file_downloader.cpp
++++ b/Telegram/SourceFiles/storage/streamed_file_downloader.cpp
+@@ -27,7 +27,7 @@ StreamedFileDownloader::StreamedFileDownloader(
+ 	MTP::DcId dcId,
+ 	Data::FileOrigin origin,
+ 	Cache::Key cacheKey,
+-	MediaKey fileLocationKey,
++	std::optional<MediaKey> fileLocationKey,
+ 	std::shared_ptr<Reader> reader,
+ 
+ 	// For FileLoader
+diff --git a/Telegram/SourceFiles/storage/streamed_file_downloader.h b/Telegram/SourceFiles/storage/streamed_file_downloader.h
+index 5b3b7fd..25cd818 100644
+--- a/Telegram/SourceFiles/storage/streamed_file_downloader.h
++++ b/Telegram/SourceFiles/storage/streamed_file_downloader.h
+@@ -29,7 +29,7 @@ public:
+ 		MTP::DcId dcId,
+ 		Data::FileOrigin origin,
+ 		Cache::Key cacheKey,
+-		MediaKey fileLocationKey,
++		std::optional<MediaKey> fileLocationKey,
+ 		std::shared_ptr<Media::Streaming::Reader> reader,
+ 
+ 		// For FileLoader
+@@ -60,7 +60,7 @@ private:
+ 	uint64 _objectId = 0;
+ 	Data::FileOrigin _origin;
+ 	Cache::Key _cacheKey;
+-	MediaKey _fileLocationKey;
++	std::optional<MediaKey> _fileLocationKey;
+ 	std::shared_ptr<Media::Streaming::Reader> _reader;
+ 
+ 	std::vector<bool> _partIsSaved; // vector<bool> :D
 diff --git a/Telegram/SourceFiles/tray.cpp b/Telegram/SourceFiles/tray.cpp
 index 3ea2e08..b5d41b3 100644
 --- a/Telegram/SourceFiles/tray.cpp
