@@ -48660,7 +48660,7 @@ index 0000000..20f11b2
 +
 +} // namespace Editor
 diff --git a/Telegram/SourceFiles/editor/video/video_editor.cpp b/Telegram/SourceFiles/editor/video/video_editor.cpp
-index 878bd31..38235ae 100644
+index 878bd31..12f140f 100644
 --- a/Telegram/SourceFiles/editor/video/video_editor.cpp
 +++ b/Telegram/SourceFiles/editor/video/video_editor.cpp
 @@ -189,6 +189,7 @@ VideoEditor::VideoEditor(
@@ -48679,7 +48679,41 @@ index 878bd31..38235ae 100644
  			.dimensions = _dimensions,
  			.duration = _duration,
  			.maxDuration = _data.maxDuration,
-@@ -977,6 +979,9 @@ void VideoEditor::paint(QPainter &p) {
+@@ -402,7 +404,7 @@ void VideoEditor::setupControls() {
+ 	_flip = base::make_unique_q<Ui::IconButton>(
+ 		bar,
+ 		st::photoEditorFlipButton);
+-	if (!_data.removeAudio) {
++	if (!_data.removeAudio && _data.allowGif) {
+ 		// When the audio is dropped anyway there is nothing to choose.
+ 		_gifButton = base::make_unique_q<Ui::IconButton>(
+ 			bar,
+@@ -590,6 +592,12 @@ void VideoEditor::setupStreaming() {
+ 	restart(_from);
+ }
+ 
++void VideoEditor::startPlayback() {
++	if (_instance && !_userPaused) {
++		_instance->resume();
++	}
++}
++
+ bool VideoEditor::held() const {
+ 	return _dragging || _userPaused;
+ }
+@@ -919,8 +927,10 @@ void VideoEditor::applyGeometry() {
+ 	_frameMatrix.rotate(_geometry.angle);
+ 
+ 	const auto geometry = _frameMatrix.mapRect(_frameRect);
++	const auto margins = _crop->cropMargins();
+ 	_crop->applyTransform(
+-		geometry + _crop->cropMargins(),
++		geometry + margins,
++		QPoint(margins.left(), margins.top()),
+ 		_geometry.angle,
+ 		_geometry.flipped,
+ 		frameSizeF);
+@@ -977,6 +987,9 @@ void VideoEditor::paint(QPainter &p) {
  	if (frame.isNull()) {
  		frame = _lastFrame;
  	}
@@ -48690,7 +48724,7 @@ index 878bd31..38235ae 100644
  		return;
  	}
 diff --git a/Telegram/SourceFiles/editor/video/video_editor.h b/Telegram/SourceFiles/editor/video/video_editor.h
-index 170f056..c19cf3b 100644
+index 170f056..e26ab06 100644
 --- a/Telegram/SourceFiles/editor/video/video_editor.h
 +++ b/Telegram/SourceFiles/editor/video/video_editor.h
 @@ -35,6 +35,7 @@ class VideoQualitySlider;
@@ -48701,7 +48735,16 @@ index 170f056..c19cf3b 100644
  	QSize dimensions;
  	crl::time duration = 0;
  	VideoEditorData data;
-@@ -86,6 +87,7 @@ private:
+@@ -51,6 +52,8 @@ public:
+ 		VideoEditorDescriptor descriptor);
+ 	~VideoEditor();
+ 
++	void startPlayback();
++
+ 	[[nodiscard]] rpl::producer<VideoModifications> doneRequests() const {
+ 		return _done.events();
+ 	}
+@@ -86,6 +89,7 @@ private:
  
  	const QString _path;
  	const QByteArray _content;
@@ -48709,6 +48752,18 @@ index 170f056..c19cf3b 100644
  	const QSize _dimensions;
  	const crl::time _duration = 0;
  	const VideoEditorData _data;
+diff --git a/Telegram/SourceFiles/editor/video/video_editor_common.h b/Telegram/SourceFiles/editor/video/video_editor_common.h
+index 1f59a4c..034f854 100644
+--- a/Telegram/SourceFiles/editor/video/video_editor_common.h
++++ b/Telegram/SourceFiles/editor/video/video_editor_common.h
+@@ -34,6 +34,7 @@ struct VideoEditorData {
+ 	float64 fpsLimit = 0.;
+ 	bool removeAudio = false;
+ 	bool allowQuality = false;
++	bool allowGif = true;
+ 	bool webmSticker = false;
+ 	// Set when the file is re-encoded even with no modifications at all.
+ 	bool transcodeAlways = false;
 diff --git a/Telegram/SourceFiles/editor/video/video_editor_layer.cpp b/Telegram/SourceFiles/editor/video/video_editor_layer.cpp
 index e3c5524..ec0cbdb 100644
 --- a/Telegram/SourceFiles/editor/video/video_editor_layer.cpp
@@ -65374,6 +65429,18 @@ index 3ea2e08..b5d41b3 100644
  	});
  	_tray.addAction(std::move(quitText), [] { Core::Quit(); });
  
+diff --git a/Telegram/SourceFiles/ui/chat/attach/attach_prepare.h b/Telegram/SourceFiles/ui/chat/attach/attach_prepare.h
+index d7004aa..bec5091 100644
+--- a/Telegram/SourceFiles/ui/chat/attach/attach_prepare.h
++++ b/Telegram/SourceFiles/ui/chat/attach/attach_prepare.h
+@@ -119,6 +119,7 @@ struct PreparedFile {
+ 	bool sendLargePhotos = false;
+ 	std::shared_ptr<Media::Encode::Job> animationJob;
+ 	std::shared_ptr<PreparedFileArchive> archive;
++	std::shared_ptr<const QString> temporaryPath;
+ };
+ 
+ [[nodiscard]] bool CanBeInAlbumType(PreparedFile::Type type, AlbumType album);
 diff --git a/Telegram/SourceFiles/ui/color_int_conversion.cpp b/Telegram/SourceFiles/ui/color_int_conversion.cpp
 index b5df1c1..00d49fe 100644
 --- a/Telegram/SourceFiles/ui/color_int_conversion.cpp
