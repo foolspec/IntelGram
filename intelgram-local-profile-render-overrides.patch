@@ -23384,10 +23384,18 @@ index 1fbf32b..dc04194 100644
  	rpl::event_stream<TabbedSelector::Action> _choosingUpdated;
  
 diff --git a/Telegram/SourceFiles/chat_helpers/tabbed_selector.cpp b/Telegram/SourceFiles/chat_helpers/tabbed_selector.cpp
-index e929067..0e04afd 100644
+index e929067..416b250 100644
 --- a/Telegram/SourceFiles/chat_helpers/tabbed_selector.cpp
 +++ b/Telegram/SourceFiles/chat_helpers/tabbed_selector.cpp
-@@ -395,6 +395,11 @@ TabbedSelector::TabbedSelector(
+@@ -32,6 +32,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "data/data_channel.h"
+ #include "data/data_emoji_statuses.h"
+ #include "data/data_session.h"
++#include "data/data_user.h"
+ #include "data/data_changes.h"
+ #include "data/stickers/data_stickers.h"
+ #include "data/stickers/data_custom_emoji.h" // AllowEmojiWithoutPremium.
+@@ -395,6 +396,11 @@ TabbedSelector::TabbedSelector(
  		tabs.push_back(createTab(SelectorTab::Emoji, 0));
  		tabs.push_back(createTab(SelectorTab::Stickers, 1));
  		tabs.push_back(createTab(SelectorTab::Gifs, 2));
@@ -23399,7 +23407,7 @@ index e929067..0e04afd 100644
  	} else if (mediaEditor()) {
  		tabs.reserve(2);
  		tabs.push_back(createTab(SelectorTab::Stickers, 0));
-@@ -419,6 +424,7 @@ TabbedSelector::TabbedSelector(
+@@ -419,6 +425,7 @@ TabbedSelector::TabbedSelector(
  , _currentTabType(full()
  	? session().settings().selectorTab()
  	: (mediaEditor()
@@ -23407,7 +23415,7 @@ index e929067..0e04afd 100644
  		|| _mode == Mode::StickersOnly
  		|| _mode == Mode::StickersAndGifs
  		|| _mode == Mode::ChatIntro)
-@@ -496,7 +502,9 @@ TabbedSelector::TabbedSelector(
+@@ -496,7 +503,9 @@ TabbedSelector::TabbedSelector(
  	if (hasStickersTab()) {
  		session().data().stickers().stickerSetInstalled(
  		) | rpl::on_next([=](uint64 setId) {
@@ -23418,7 +23426,7 @@ index e929067..0e04afd 100644
  			stickers()->showStickerSet(setId);
  			if (_currentPeer
  				&& Data::CanSend(
-@@ -508,9 +516,12 @@ TabbedSelector::TabbedSelector(
+@@ -508,9 +517,12 @@ TabbedSelector::TabbedSelector(
  
  		rpl::merge(
  			session().premiumPossibleValue() | rpl::to_empty,
@@ -23434,7 +23442,7 @@ index e929067..0e04afd 100644
  		) | rpl::on_next([=] {
  			refreshStickers();
  		}, lifetime());
-@@ -656,6 +667,8 @@ TabbedSelector::Tab TabbedSelector::createTab(SelectorTab type, int index) {
+@@ -656,6 +668,8 @@ TabbedSelector::Tab TabbedSelector::createTab(SelectorTab type, int index) {
  					? EmojiMode::CustomOnly
  					: _mode == Mode::PeerTitle
  					? EmojiMode::PeerTitle
@@ -23443,7 +23451,7 @@ index e929067..0e04afd 100644
  					: EmojiMode::Full),
  				.customTextColor = _customTextColor,
  				.paused = paused,
-@@ -680,11 +693,16 @@ TabbedSelector::Tab TabbedSelector::createTab(SelectorTab type, int index) {
+@@ -680,11 +694,16 @@ TabbedSelector::Tab TabbedSelector::createTab(SelectorTab type, int index) {
  		}
  		case SelectorTab::Gifs: {
  			using Descriptor = GifsListDescriptor;
@@ -23460,7 +23468,7 @@ index e929067..0e04afd 100644
  			});
  		}
  		case SelectorTab::Masks: {
-@@ -762,6 +780,29 @@ rpl::producer<> TabbedSelector::photoRequests() const {
+@@ -762,6 +781,29 @@ rpl::producer<> TabbedSelector::photoRequests() const {
  	return hasStickersTab() ? stickers()->photoRequests() : rpl::never<>();
  }
  
@@ -23490,7 +23498,7 @@ index e929067..0e04afd 100644
  auto TabbedSelector::choosingStickerUpdated() const
  -> rpl::producer<TabbedSelector::Action>{
  	return hasStickersTab()
-@@ -770,7 +811,11 @@ auto TabbedSelector::choosingStickerUpdated() const
+@@ -770,7 +812,11 @@ auto TabbedSelector::choosingStickerUpdated() const
  }
  
  rpl::producer<> TabbedSelector::cancelled() const {
