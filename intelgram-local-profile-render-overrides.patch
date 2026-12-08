@@ -54408,7 +54408,7 @@ index 76e9ae9..89b9ef1 100644
  #include "info/info_memento.h"
  #include "info/info_wrap_widget.h"
 diff --git a/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp b/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp
-index e9183a3..71fb4c4 100644
+index e9183a3..b9c0234 100644
 --- a/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp
 +++ b/Telegram/SourceFiles/info/profile/info_profile_top_bar.cpp
 @@ -9,9 +9,12 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -54471,7 +54471,13 @@ index e9183a3..71fb4c4 100644
  #include "ui/painter.h"
  #include "ui/peer/video_userpic_player.h"
  #include "ui/rect.h"
-@@ -107,11 +120,19 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -102,16 +115,25 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "ui/toast/toast.h"
+ #include "boxes/sticker_set_box.h"
+ #include "styles/style_chat.h"
++#include "styles/style_chat_helpers.h"
+ #include "styles/style_info.h"
+ #include "styles/style_info_profile_top_bar.h"
  #include "styles/style_layers.h"
  #include "styles/style_menu_icons.h"
  
@@ -54491,7 +54497,7 @@ index e9183a3..71fb4c4 100644
  #include "ayu/utils/telegram_helpers.h"
  
  
-@@ -160,6 +181,7 @@ constexpr auto kMinPatternRadius = 8;
+@@ -160,6 +182,7 @@ constexpr auto kMinPatternRadius = 8;
  constexpr auto kStoryOutlineFadeEnd = 0.4;
  constexpr auto kStoryOutlineFadeRange = 1. - kStoryOutlineFadeEnd;
  constexpr auto kSwapMoveAmplitude = 0.3;
@@ -54499,7 +54505,7 @@ index e9183a3..71fb4c4 100644
  
  using AnimatedPatternPoint = TopBar::AnimatedPatternPoint;
  
-@@ -334,8 +356,893 @@ struct PatternColors {
+@@ -334,8 +357,893 @@ struct PatternColors {
  	return points;
  }
  
@@ -55393,7 +55399,7 @@ index e9183a3..71fb4c4 100644
  TopBar::TopBar(
  	not_null<Ui::RpWidget*> parent,
  	Descriptor descriptor)
-@@ -389,7 +1296,7 @@ TopBar::TopBar(
+@@ -389,7 +1297,7 @@ TopBar::TopBar(
  	nullptr,
  	_gifPausedChecker))
  , _hasActions(!_savedMessages
@@ -55402,7 +55408,7 @@ index e9183a3..71fb4c4 100644
  	&& descriptor.source != Source::Preview
  	&& (_wrap.current() != Wrap::Side || !_peer->isNotificationsUser()))
  , _minForProgress([&] {
-@@ -505,8 +1412,35 @@ TopBar::TopBar(
+@@ -505,8 +1413,35 @@ TopBar::TopBar(
  			std::move(badgeUpdates),
  			_badge->updated());
  
@@ -55440,7 +55446,7 @@ index e9183a3..71fb4c4 100644
  		});
  	}
  	if (_verified) {
-@@ -520,12 +1454,7 @@ TopBar::TopBar(
+@@ -520,12 +1455,7 @@ TopBar::TopBar(
  			_botVerify->updated());
  	}
  	if (_exteraBadge) {
@@ -55454,7 +55460,7 @@ index e9183a3..71fb4c4 100644
  		badgeUpdates = rpl::merge(
  			std::move(badgeUpdates),
  			_exteraBadge->updated());
-@@ -541,11 +1470,14 @@ TopBar::TopBar(
+@@ -541,11 +1471,14 @@ TopBar::TopBar(
  		updateLabelsPosition();
  	}, _title->lifetime());
  
@@ -55471,7 +55477,7 @@ index e9183a3..71fb4c4 100644
  		_peer->session().changes().peerFlagsValue(
  			_peer,
  			Data::PeerUpdate::Flag::FullInfo
-@@ -554,6 +1486,7 @@ TopBar::TopBar(
+@@ -554,6 +1487,7 @@ TopBar::TopBar(
  			setupActions(controller);
  		}, lifetime());
  	}
@@ -55479,7 +55485,7 @@ index e9183a3..71fb4c4 100644
  	if (_source == Source::Community) {
  		Shortcuts::Requests(
  		) | rpl::filter([=] {
-@@ -584,6 +1517,7 @@ TopBar::TopBar(
+@@ -584,6 +1518,7 @@ TopBar::TopBar(
  
  	rpl::merge(
  		style::PaletteChanged(),
@@ -55487,7 +55493,7 @@ index e9183a3..71fb4c4 100644
  		_peer->session().data().giftUpdates() | rpl::filter([=](
  				const Data::GiftUpdate &update) {
  			if (update.action == Data::GiftUpdate::Action::Pin) {
-@@ -775,6 +1709,7 @@ void TopBar::adjustColors(const std::optional<QColor> &edgeColor) {
+@@ -775,6 +1710,7 @@ void TopBar::adjustColors(const std::optional<QColor> &edgeColor) {
  }
  
  void TopBar::updateCollectibleStatus() {
@@ -55495,7 +55501,7 @@ index e9183a3..71fb4c4 100644
  	const auto collectible = effectiveCollectible();
  	const auto colorProfile = effectiveColorProfile();
  	_hasGradientBg = (collectible != nullptr)
-@@ -907,7 +1842,10 @@ void TopBar::finalizeActions(
+@@ -907,7 +1843,10 @@ void TopBar::finalizeActions(
  		shadowRaw->update();
  	}, _actions->lifetime());
  	const auto padding = st::infoProfileTopBarActionButtonsPadding;
@@ -55507,7 +55513,7 @@ index e9183a3..71fb4c4 100644
  		const auto ratio = float64(size.height())
  			/ (st::infoProfileTopBarActionButtonsHeight
  				+ st::infoLayerTopBarHeight);
-@@ -917,11 +1855,19 @@ void TopBar::finalizeActions(
+@@ -917,11 +1856,19 @@ void TopBar::finalizeActions(
  			: (ratio <= 0.5)
  			? 0
  			: int(h * (ratio - 0.5) / 0.5);
@@ -55528,7 +55534,7 @@ index e9183a3..71fb4c4 100644
  	}, _actions->lifetime());
  	_actions->geometryValue() | rpl::on_next([=](QRect geometry) {
  		shadowRaw->setGeometry(geometry.marginsAdded(extend));
-@@ -933,6 +1879,308 @@ void TopBar::finalizeActions(
+@@ -933,6 +1880,308 @@ void TopBar::finalizeActions(
  	shadowRaw->stackUnder(_actions.get());
  }
  
@@ -55837,7 +55843,7 @@ index e9183a3..71fb4c4 100644
  void TopBar::searchInCommunity(
  		not_null<Window::SessionController*> controller) {
  	const auto channel = _peer->asChannel();
-@@ -953,6 +2201,14 @@ void TopBar::setupActions(not_null<Window::SessionController*> controller) {
+@@ -953,6 +2202,14 @@ void TopBar::setupActions(not_null<Window::SessionController*> controller) {
  	const auto topic = _key.topic();
  	const auto sublist = _key.sublist();
  	const auto isSide = (_wrap.current() == Wrap::Side);
@@ -55852,7 +55858,7 @@ index e9183a3..71fb4c4 100644
  
  	if (_source == Source::Community) {
  		_actions = base::make_unique_q<Ui::HorizontalFitContainer>(
-@@ -1122,6 +2378,62 @@ void TopBar::setupActions(not_null<Window::SessionController*> controller) {
+@@ -1122,6 +2379,62 @@ void TopBar::setupActions(not_null<Window::SessionController*> controller) {
  				: &st::windowBoldFg);
  		}, notifications->lifetime());
  	}
@@ -55915,7 +55921,7 @@ index e9183a3..71fb4c4 100644
  	if (chechMax()) {
  		return;
  	}
-@@ -1168,7 +2480,11 @@ void TopBar::setupActions(not_null<Window::SessionController*> controller) {
+@@ -1168,7 +2481,11 @@ void TopBar::setupActions(not_null<Window::SessionController*> controller) {
  	if (chechMax()) {
  		return;
  	}
@@ -55928,7 +55934,7 @@ index e9183a3..71fb4c4 100644
  		const auto manage = Ui::CreateChild<TopBarActionButton>(
  			this,
  			tr::lng_profile_action_short_manage(tr::now),
-@@ -1180,11 +2496,44 @@ void TopBar::setupActions(not_null<Window::SessionController*> controller) {
+@@ -1180,11 +2497,44 @@ void TopBar::setupActions(not_null<Window::SessionController*> controller) {
  					window,
  					peer->owner().history(peer),
  					topic->rootId()));
@@ -55973,7 +55979,7 @@ index e9183a3..71fb4c4 100644
  		buttons.push_back(manage);
  		_actions->add(manage);
  	}
-@@ -1277,7 +2626,7 @@ void TopBar::setupActions(not_null<Window::SessionController*> controller) {
+@@ -1277,7 +2627,7 @@ void TopBar::setupActions(not_null<Window::SessionController*> controller) {
  	}
  }
  
@@ -55982,7 +55988,7 @@ index e9183a3..71fb4c4 100644
  		not_null<Window::SessionController*> controller) {
  	_userpicButton = base::make_unique_q<Userpic>(
  		this,
-@@ -1290,7 +2639,7 @@ void TopBar::setupUserpicButton(
+@@ -1290,7 +2640,7 @@ void TopBar::setupUserpicButton(
  			_userpicUniqueKey = InMemoryKey();
  			update();
  		}, lifetime());
@@ -55991,7 +55997,7 @@ index e9183a3..71fb4c4 100644
  	}
  
  	const auto openPhoto = [=, peer = _peer] {
-@@ -1652,6 +3001,8 @@ void TopBar::setupUserpicButton(
+@@ -1652,6 +3002,8 @@ void TopBar::setupUserpicButton(
  			}
  		}
  	}, _userpicButton->lifetime());
@@ -56000,7 +56006,7 @@ index e9183a3..71fb4c4 100644
  }
  
  void TopBar::startUploadOverlay() {
-@@ -1711,8 +3062,9 @@ void TopBar::setupUniqueBadgeTooltip() {
+@@ -1711,8 +3063,9 @@ void TopBar::setupUniqueBadgeTooltip() {
  		if (_badgeCollectibleId == id) {
  			return;
  		}
@@ -56011,7 +56017,7 @@ index e9183a3..71fb4c4 100644
  			return;
  		}
  		_badgeTooltip = std::make_unique<BadgeTooltip>(
-@@ -1844,17 +3196,29 @@ void TopBar::setPatternEmojiId(std::optional<DocumentId> patternEmojiId) {
+@@ -1844,17 +3197,29 @@ void TopBar::setPatternEmojiId(std::optional<DocumentId> patternEmojiId) {
  
  void TopBar::setLocalEmojiStatusId(EmojiStatusId emojiStatusId) {
  	_localCollectible = emojiStatusId.collectible;
@@ -56049,7 +56055,7 @@ index e9183a3..71fb4c4 100644
  }
  
  auto TopBar::effectiveCollectible() const
-@@ -1863,7 +3227,7 @@ auto TopBar::effectiveCollectible() const
+@@ -1863,7 +3228,7 @@ auto TopBar::effectiveCollectible() const
  		? _localCollectible
  		: _localColorProfileIndex
  		? nullptr
@@ -56058,7 +56064,7 @@ index e9183a3..71fb4c4 100644
  }
  
  bool TopBar::clipTouchesRoundedCorners(const QRect &clip) const {
-@@ -2141,6 +3505,12 @@ void TopBar::updateStatusPosition(float64 progressCurrent) {
+@@ -2141,6 +3506,12 @@ void TopBar::updateStatusPosition(float64 progressCurrent) {
  
  	_status->moveToLeft(statusLeft + statusShift, statusTop);
  
@@ -56071,7 +56077,7 @@ index e9183a3..71fb4c4 100644
  	if (_showLastSeen->toggled()) {
  		_showLastSeen->moveToLeft(
  			statusLeft
-@@ -3024,8 +4394,15 @@ void TopBar::setupButtons(
+@@ -3024,8 +4395,15 @@ void TopBar::setupButtons(
  		_back->QWidget::show();
  		_back->setDuration(0);
  		_back->entity()->setAccessibleName(tr::lng_go_back(tr::now));
@@ -56088,7 +56094,7 @@ index e9183a3..71fb4c4 100644
  			: rpl::single(wrap == Wrap::Narrow));
  		_back->entity()->clicks() | rpl::to_empty | rpl::start_to_stream(
  			_backClicks,
-@@ -3112,11 +4489,6 @@ void TopBar::setupButtons(
+@@ -3112,11 +4490,6 @@ void TopBar::setupButtons(
  		updateTabSwapVisibility();
  		updateRightButtonsPosition();
  
@@ -56100,7 +56106,7 @@ index e9183a3..71fb4c4 100644
  		updateButtonsColorOverride();
  		raiseTabSearchOverlay();
  		raiseTabSelectionOverlay();
-@@ -3476,6 +4848,7 @@ void TopBar::setupPinnedToTopGifts(
+@@ -3476,6 +4849,7 @@ void TopBar::setupPinnedToTopGifts(
  		not_null<Window::SessionController*> controller) {
  	const auto requestDone = crl::guard(this, [=](
  			std::vector<Data::SavedStarGift> gifts) {
@@ -56108,7 +56114,7 @@ index e9183a3..71fb4c4 100644
  		const auto shouldHideFirst = _pinnedToTopGiftsFirstTimeShowed
  			&& !_pinnedToTopGifts.empty();
  
-@@ -3500,14 +4873,74 @@ void TopBar::setupPinnedToTopGifts(
+@@ -3500,14 +4874,74 @@ void TopBar::setupPinnedToTopGifts(
  		updateCollectibleStatus();
  		setupNewGifts(controller, gifts);
  	});
@@ -56186,7 +56192,7 @@ index e9183a3..71fb4c4 100644
  		: CollectibleId(0);
  	auto filteredGifts = std::vector<Data::SavedStarGift>();
  	const auto subtract = emojiStatusId ? 1 : 0;
-@@ -3580,8 +5013,39 @@ void TopBar::setupNewGifts(
+@@ -3580,8 +5014,39 @@ void TopBar::setupNewGifts(
  		}());
  		entry.button->show();
  
@@ -62155,7 +62161,7 @@ index 5691c34..a778618 100644
  
  	const auto badge = Ui::CreateChild<Ui::RpWidget>(button.get());
 diff --git a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
-index bffdc9f..bab40a1 100644
+index bffdc9f..ea3b9ba 100644
 --- a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 +++ b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 @@ -12,6 +12,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -62326,7 +62332,7 @@ index bffdc9f..bab40a1 100644
  void AddViewMediaHandler(
  		not_null<Ui::RpWidget*> thumb,
  		std::shared_ptr<ChatHelpers::Show> show,
-@@ -378,49 +456,2363 @@ void AddViewMediaHandler(
+@@ -378,49 +456,2386 @@ void AddViewMediaHandler(
  		} else if (e->type() == QEvent::Leave) {
  			state->over = false;
  		}
@@ -62428,25 +62434,48 @@ index bffdc9f..bab40a1 100644
 +		p.scale(ratio, ratio);
 +		const auto size = st::paymentsThumbnailSize;
 +		const auto rect = QRectF(0, 0, size.width(), size.height());
-+		auto background = QLinearGradient(rect.topLeft(), rect.bottomRight());
-+		background.setColorAt(0, QColor(0x1D, 0x2E, 0x45));
-+		background.setColorAt(1, QColor(0x0C, 0x14, 0x21));
++		// Vivid royal-blue tile, brighter top-right (photo-sampled #1A38CE / #0D2683).
++		auto background = QLinearGradient(
++			QPointF(size.width(), 0),
++			QPointF(0, size.height()));
++		background.setColorAt(0, QColor(0x1F, 0x3A, 0xD2));
++		background.setColorAt(1, QColor(0x1B, 0x1E, 0x50));
 +		p.fillRect(rect, background);
++		// White, pink and cyan sparkles around the star (photo-estimated positions).
 +		p.setPen(Qt::NoPen);
-+		p.setBrush(QColor(0xFF, 0xFF, 0xFF, 0x66));
-+		p.drawPath(SparklePath(QPointF(14, 16), 4));
-+		p.drawPath(SparklePath(QPointF(64, 12), 3));
-+		p.drawPath(SparklePath(QPointF(68, 60), 4.5));
-+		p.drawPath(SparklePath(QPointF(12, 62), 3));
-+		const auto center = QPointF(size.width() / 2., size.height() / 2.);
-+		auto violet = QLinearGradient(
-+			QPointF(center.x(), center.y() - 26),
-+			QPointF(center.x(), center.y() + 26));
-+		violet.setColorAt(0, QColor(0xC4, 0xB5, 0xFD));
-+		violet.setColorAt(0.5, QColor(0x8B, 0x5C, 0xF6));
-+		violet.setColorAt(1, QColor(0x63, 0x66, 0xF1));
-+		p.setBrush(violet);
-+		p.drawPath(StarPath(center, 26));
++		p.setBrush(QColor(0xFF, 0xFF, 0xFF, 0xE6));
++		p.drawPath(SparklePath(QPointF(13, 5.5), 3));
++		p.drawPath(SparklePath(QPointF(28, 10.5), 4));
++		p.drawPath(SparklePath(QPointF(17, 14), 2.5));
++		p.drawPath(SparklePath(QPointF(53, 14.5), 2.5));
++		p.drawPath(SparklePath(QPointF(73, 31), 2.5));
++		p.drawPath(SparklePath(QPointF(59, 36), 3));
++		p.drawPath(SparklePath(QPointF(17, 36), 3));
++		p.drawPath(SparklePath(QPointF(64, 50), 4.5));
++		p.drawPath(SparklePath(QPointF(55, 60), 3));
++		p.setBrush(QColor(0xFF, 0xB0, 0xE8, 0xE6));
++		p.drawPath(SparklePath(QPointF(47, 3.5), 4.5));
++		p.drawPath(SparklePath(QPointF(58, 11), 3.5));
++		p.drawPath(SparklePath(QPointF(74, 18.5), 2.5));
++		p.setBrush(QColor(0xA0, 0xE0, 0xFF, 0xE6));
++		p.drawPath(SparklePath(QPointF(14, 54), 4.5));
++		p.drawPath(SparklePath(QPointF(6, 62), 3.5));
++		p.drawPath(SparklePath(QPointF(12, 33), 3.5));
++		p.drawPath(SparklePath(QPointF(3, 21), 2));
++		// WHY: the old code drew a flat purple polygon; the real tile
++		// uses Telegram's own star asset (star.svg) with a
++		// pink->purple->cyan logo gradient (#60CAFA / #8764F6 / #C933F9).
++		const auto starSize = QSize(56, 54);
++		auto svg = QSvgRenderer(Ui::Premium::ColorizedSvg({
++			{ 0., QColor(0x60, 0xCA, 0xFA) },
++			{ .5, QColor(0x87, 0x64, 0xF6) },
++			{ 1., QColor(0xC9, 0x33, 0xF9) },
++		}));
++		svg.render(&p, QRectF(
++			(size.width() - starSize.width()) / 2.,
++			(size.height() - starSize.height()) / 2.,
++			starSize.width(),
++			starSize.height()));
 +	}
 +	result = Images::Round(std::move(result), ImageRoundRadius::Large);
 +	result.setDevicePixelRatio(ratio);
@@ -64727,7 +64756,7 @@ index bffdc9f..bab40a1 100644
  void AddMiniStars(
  		not_null<Ui::VerticalLayout*> content,
  		not_null<Ui::RpWidget*> widget,
-@@ -503,6 +2895,29 @@ void FillCreditOptions(
+@@ -503,6 +2918,29 @@ void FillCreditOptions(
  		std::vector<Data::CreditTopupOption> preloadedTopupOptions,
  		bool dark,
  		PeerId spendPurposePeerId) {
@@ -64757,7 +64786,7 @@ index bffdc9f..bab40a1 100644
  	const auto options = container->add(
  		object_ptr<Ui::SlideWrap<Ui::VerticalLayout>>(
  			container,
-@@ -686,7 +3101,56 @@ void FillCreditOptions(
+@@ -686,7 +3124,56 @@ void FillCreditOptions(
  					width - price->width() - st.padding.left(),
  					buttonHeight);
  			}, button->lifetime());
@@ -64814,7 +64843,7 @@ index bffdc9f..bab40a1 100644
  				const auto invoice = Payments::InvoiceCredits{
  					.session = &show->session(),
  					.randomId = UniqueIdFromOption(option),
-@@ -741,7 +3205,9 @@ void FillCreditOptions(
+@@ -741,7 +3228,9 @@ void FillCreditOptions(
  	using ApiOptions = Api::CreditsTopupOptions;
  	const auto apiCredits = content->lifetime().make_state<ApiOptions>(peer);
  
@@ -64825,7 +64854,7 @@ index bffdc9f..bab40a1 100644
  		if (preloadedTopupOptions.empty()) {
  			fillLoading();
  			std::move(showFinishes) | rpl::on_next([=] {
-@@ -761,12 +3227,14 @@ void FillCreditOptions(
+@@ -761,12 +3250,14 @@ void FillCreditOptions(
  		}
  	}
  
@@ -64846,7 +64875,7 @@ index bffdc9f..bab40a1 100644
  }
  
  [[nodiscard]] object_ptr<Ui::FlatLabel> CreateCreditsTermsLabel(
-@@ -1044,6 +3512,22 @@ void ProcessReceivedSubscriptions(
+@@ -1044,6 +3535,22 @@ void ProcessReceivedSubscriptions(
  	// (owner->isChannel() && !owner->asChannel()->canTransferGifts());
  }
  
@@ -64869,7 +64898,7 @@ index bffdc9f..bab40a1 100644
  void FillUniqueGiftMenu(
  		std::shared_ptr<ChatHelpers::Show> show,
  		not_null<Ui::PopupMenu*> menu,
-@@ -1092,7 +3576,10 @@ void FillUniqueGiftMenu(
+@@ -1092,7 +3599,10 @@ void FillUniqueGiftMenu(
  				auto already = ids(list);
  				if (list.size() >= limit) {
  					Info::PeerGifts::SelectGiftToUnpin(show, list, [=](
@@ -64881,7 +64910,7 @@ index bffdc9f..bab40a1 100644
  						auto copy = already;
  						const auto i = ranges::find(copy, id);
  						const auto replaced = (i != end(copy))
-@@ -1127,7 +3614,70 @@ void FillUniqueGiftMenu(
+@@ -1127,7 +3637,70 @@ void FillUniqueGiftMenu(
  			}, st.pin ? st.pin : &st::menuIconPin);
  		}
  	}
@@ -64953,7 +64982,7 @@ index bffdc9f..bab40a1 100644
  		const auto local = u"nft/"_q + unique->slug;
  		const auto url = show->session().createInternalLinkFull(local);
  		menu->addAction(tr::lng_context_copy_link(tr::now), [=] {
-@@ -1160,6 +3710,28 @@ void FillUniqueGiftMenu(
+@@ -1160,6 +3733,28 @@ void FillUniqueGiftMenu(
  		}
  	}
  
@@ -64982,7 +65011,7 @@ index bffdc9f..bab40a1 100644
  	if (!unique) {
  		return;
  	}
-@@ -1206,9 +3778,9 @@ void FillUniqueGiftMenu(
+@@ -1206,9 +3801,9 @@ void FillUniqueGiftMenu(
  			}
  		}, st.transfer ? st.transfer : &st::menuIconReplace);
  	}
@@ -64994,7 +65023,7 @@ index bffdc9f..bab40a1 100644
  	if (wear) {
  		const auto name = UniqueGiftName(*unique);
  		const auto now = host->emojiStatusId().collectible;
-@@ -1224,7 +3796,7 @@ void FillUniqueGiftMenu(
+@@ -1224,7 +3819,7 @@ void FillUniqueGiftMenu(
  			}, st.wear ? st.wear : &st::menuIconNftWear);
  		}
  	}
@@ -65003,7 +65032,7 @@ index bffdc9f..bab40a1 100644
  		const auto can = CanResellGift(&show->session(), e);
  		const auto inResale = (unique->starsForResale > 0);
  		const auto editPrice = (inResale
-@@ -2091,6 +4663,21 @@ void GenericCreditsEntryBody(
+@@ -2091,6 +4686,21 @@ void GenericCreditsEntryBody(
  		&& !e.giftRefunded
  		&& !e.converted;
  	const auto toggleVisibility = [=, weak = base::make_weak(box)](bool save) {
@@ -65025,7 +65054,7 @@ index bffdc9f..bab40a1 100644
  		const auto showSection = !e.fromGiftsList;
  		const auto savedId = EntryToSavedStarGiftId(&show->session(), e);
  		const auto done = [=](bool ok) {
-@@ -2113,7 +4700,7 @@ void GenericCreditsEntryBody(
+@@ -2113,7 +4723,7 @@ void GenericCreditsEntryBody(
  
  	const auto canUpgrade = e.stargiftId
  		&& e.canUpgradeGift
@@ -65034,7 +65063,7 @@ index bffdc9f..bab40a1 100644
  		&& !e.uniqueGift;
  	const auto canUpgradeFree = canUpgrade && (e.starsUpgradedBySender > 0);
  	const auto canGiftUpgrade = !e.uniqueGift
-@@ -2129,7 +4716,7 @@ void GenericCreditsEntryBody(
+@@ -2129,7 +4739,7 @@ void GenericCreditsEntryBody(
  		}
  		*upgradeGuard = true;
  		const auto savedId = EntryToSavedStarGiftId(&window->session(), e);
@@ -65043,7 +65072,7 @@ index bffdc9f..bab40a1 100644
  			? window->session().data().peer(PeerId(e.bareGiftOwnerId)).get()
  			: starGiftSender;
  		using namespace Ui;
-@@ -2140,6 +4727,7 @@ void GenericCreditsEntryBody(
+@@ -2140,6 +4750,7 @@ void GenericCreditsEntryBody(
  				.unique = e.uniqueGift,
  				.stars = e.credits.ton() ? 0 : int(e.credits.whole()),
  				.document = starGiftSticker,
@@ -65051,7 +65080,7 @@ index bffdc9f..bab40a1 100644
  				.limitedLeft = e.limitedLeft,
  				.limitedCount = e.limitedCount,
  			},
-@@ -2158,6 +4746,10 @@ void GenericCreditsEntryBody(
+@@ -2158,6 +4769,10 @@ void GenericCreditsEntryBody(
  				|| (e.starsUpgradedBySender
  					&& !e.giftUpgradeSeparate
  					&& !e.anonymous)),
@@ -65062,7 +65091,7 @@ index bffdc9f..bab40a1 100644
  		});
  	};
  
-@@ -2189,7 +4781,7 @@ void GenericCreditsEntryBody(
+@@ -2189,7 +4804,7 @@ void GenericCreditsEntryBody(
  					e);
  				if (stars) {
  					const auto done = [=](bool ok) {
@@ -65071,7 +65100,7 @@ index bffdc9f..bab40a1 100644
  							using GiftAction = Data::GiftUpdate::Action;
  							show->session().data().notifyGiftUpdate({
  								.id = savedId,
-@@ -2204,7 +4796,11 @@ void GenericCreditsEntryBody(
+@@ -2204,7 +4819,11 @@ void GenericCreditsEntryBody(
  							}
  						}
  					};
@@ -65084,7 +65113,7 @@ index bffdc9f..bab40a1 100644
  				}
  			});
  		};
-@@ -2451,7 +5047,8 @@ void GenericCreditsEntryBody(
+@@ -2451,7 +5070,8 @@ void GenericCreditsEntryBody(
  					e.uniqueGift,
  					e.giftResaleForceTon,
  					to,
@@ -65094,7 +65123,7 @@ index bffdc9f..bab40a1 100644
  			} else if (canUpgrade || canGiftUpgrade) {
  				upgrade();
  			} else if (canToggle && !e.savedToProfile) {
-@@ -2788,7 +5385,11 @@ void GlobalStarGiftBox(
+@@ -2788,7 +5408,11 @@ void GlobalStarGiftBox(
  		CreditsEntryBoxStyleOverrides st) {
  	const auto selfId = show->session().userPeerId();
  	const auto ownerId = data.unique ? data.unique->ownerId.value : 0;
@@ -65107,7 +65136,7 @@ index bffdc9f..bab40a1 100644
  	Settings::GenericCreditsEntryBox(
  		box,
  		show,
-@@ -2839,13 +5440,18 @@ Data::CreditsHistoryEntry SavedStarGiftEntry(
+@@ -2839,13 +5463,18 @@ Data::CreditsHistoryEntry SavedStarGiftEntry(
  		.bareEntryOwnerId = chatGiftPeer ? chatGiftPeer->id.value : 0,
  		.giftChannelSavedId = data.manageId.chatSavedId(),
  		.stargiftId = data.info.id,
@@ -65127,7 +65156,7 @@ index bffdc9f..bab40a1 100644
  		.starsToUpgrade = int(data.info.starsToUpgrade),
  		.starsUpgradedBySender = int(data.starsUpgradedBySender),
  		.starsForDetailsRemove = int(data.starsForDetailsRemove),
-@@ -2856,6 +5462,7 @@ Data::CreditsHistoryEntry SavedStarGiftEntry(
+@@ -2856,6 +5485,7 @@ Data::CreditsHistoryEntry SavedStarGiftEntry(
  		.giftUpgradeSeparate = data.upgradeSeparate,
  		.giftPinned = data.pinned,
  		.savedToProfile = !data.hidden,
@@ -65135,7 +65164,7 @@ index bffdc9f..bab40a1 100644
  		.fromGiftsList = true,
  		.canUpgradeGift = data.upgradable,
  		.hasGiftComment = !data.message.empty(),
-@@ -2933,7 +5540,7 @@ void ShowStarGiftViewBox(
+@@ -2933,7 +5563,7 @@ void ShowStarGiftViewBox(
  			controller->session().data().peer(ownerId),
  			*upgradeNext); }
  		: Fn<void()>();
@@ -65144,7 +65173,7 @@ index bffdc9f..bab40a1 100644
  		.id = data.slug,
  		.description = data.message,
  		.date = base::unixtime::parse(item->date()),
-@@ -2982,6 +5589,27 @@ void ShowStarGiftViewBox(
+@@ -2982,6 +5612,27 @@ void ShowStarGiftViewBox(
  		.in = incoming,
  		.gift = true,
  	};
@@ -65172,7 +65201,7 @@ index bffdc9f..bab40a1 100644
  	controller->show(Box(
  		Settings::ReceiptCreditsBox,
  		controller,
-@@ -3134,8 +5762,9 @@ void SmallBalanceBox(
+@@ -3134,8 +5785,9 @@ void SmallBalanceBox(
  		std::shared_ptr<Main::SessionShow> show,
  		uint64 wholeCredits,
  		SmallBalanceSource source,
@@ -65184,7 +65213,7 @@ index bffdc9f..bab40a1 100644
  
  	auto credits = CreditsAmount(wholeCredits);
  
-@@ -3146,6 +5775,19 @@ void SmallBalanceBox(
+@@ -3146,6 +5798,19 @@ void SmallBalanceBox(
  		paid();
  	};
  
@@ -65204,7 +65233,7 @@ index bffdc9f..bab40a1 100644
  	auto dark = false;
  	const auto owner = &show->session().data();
  	const auto name = v::match(source, [&](SmallBalanceBot value) {
-@@ -3177,7 +5819,7 @@ void SmallBalanceBox(
+@@ -3177,7 +5842,7 @@ void SmallBalanceBox(
  		return QString();
  	});
  
@@ -65213,7 +65242,7 @@ index bffdc9f..bab40a1 100644
  	) | rpl::map([=](CreditsAmount balance) {
  		return (balance < credits) ? (credits - balance) : CreditsAmount();
  	});
-@@ -3256,7 +5898,7 @@ void SmallBalanceBox(
+@@ -3256,7 +5921,7 @@ void SmallBalanceBox(
  		show,
  		box->verticalLayout(),
  		show->session().user(),
@@ -65222,7 +65251,7 @@ index bffdc9f..bab40a1 100644
  		[=] { show->session().credits().load(true); },
  		box->showFinishes(),
  		tr::lng_credits_summary_options_subtitle(),
-@@ -3282,7 +5924,7 @@ void SmallBalanceBox(
+@@ -3282,7 +5947,7 @@ void SmallBalanceBox(
  		const auto balance = AddBalanceWidget(
  			content,
  			&show->session(),
@@ -65231,7 +65260,7 @@ index bffdc9f..bab40a1 100644
  			true,
  			nullptr,
  			dark);
-@@ -3314,7 +5956,8 @@ void AddWithdrawalWidget(
+@@ -3314,7 +5979,8 @@ void AddWithdrawalWidget(
  		rpl::producer<CreditsAmount> availableBalanceValue,
  		rpl::producer<QDateTime> dateValue,
  		bool withdrawalEnabled,
@@ -65241,7 +65270,7 @@ index bffdc9f..bab40a1 100644
  	Ui::AddSkip(container);
  
  	const auto labels = container->add(
-@@ -3607,38 +6250,101 @@ void AddWithdrawalWidget(
+@@ -3607,38 +6273,101 @@ void AddWithdrawalWidget(
  		}, state->dateUpdateLifetime);
  	}, lockedLabel->lifetime());
  
@@ -65372,7 +65401,7 @@ index bffdc9f..bab40a1 100644
  	Ui::ToggleChildrenVisibility(button, true);
  
  	Ui::AddSkip(container);
-@@ -3710,7 +6416,8 @@ void MaybeRequestBalanceIncrease(
+@@ -3710,7 +6439,8 @@ void MaybeRequestBalanceIncrease(
  				show,
  				credits,
  				source,
@@ -65382,7 +65411,7 @@ index bffdc9f..bab40a1 100644
  			box->boxClosing() | rpl::on_next([=] {
  				crl::on_main([=] {
  					if (!state->success) {
-@@ -3730,6 +6437,237 @@ void MaybeRequestBalanceIncrease(
+@@ -3730,6 +6460,237 @@ void MaybeRequestBalanceIncrease(
  	}, state->lifetime);
  }
  
