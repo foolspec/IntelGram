@@ -21332,7 +21332,7 @@ index 0000000..acd86d1
 +
 +};
 diff --git a/Telegram/SourceFiles/boxes/share_box.cpp b/Telegram/SourceFiles/boxes/share_box.cpp
-index c9bfebb..6f416ff 100644
+index c9bfebb..6c17e3f 100644
 --- a/Telegram/SourceFiles/boxes/share_box.cpp
 +++ b/Telegram/SourceFiles/boxes/share_box.cpp
 @@ -11,6 +11,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -21343,7 +21343,15 @@ index c9bfebb..6f416ff 100644
  #include "base/qthelp_url.h"
  #include "storage/storage_account.h"
  #include "ui/boxes/confirm_box.h"
-@@ -57,6 +58,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -26,6 +27,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "ui/text/text_utilities.h"
+ #include "ui/toast/toast.h"
+ #include "ui/painter.h"
++#include "ui/rect.h"
+ #include "ui/ui_utility.h"
+ #include "chat_helpers/message_field.h"
+ #include "menu/menu_check_item.h"
+@@ -57,6 +59,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "data/data_forum_topic.h"
  #include "data/data_changes.h"
  #include "main/main_session.h"
@@ -21351,7 +21359,7 @@ index c9bfebb..6f416ff 100644
  #include "core/application.h"
  #include "core/core_settings.h"
  #include "styles/style_calls.h"
-@@ -71,6 +73,11 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -71,6 +74,11 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "ayu/features/forward/ayu_forward.h"
  
  
@@ -21363,7 +21371,7 @@ index c9bfebb..6f416ff 100644
  class ShareBox::Inner final : public Ui::RpWidget {
  public:
  	Inner(
-@@ -142,6 +149,14 @@ private:
+@@ -142,6 +150,14 @@ private:
  	[[nodiscard]] not_null<Data::Thread*> chatThread(
  		not_null<Chat*> chat) const;
  
@@ -21378,7 +21386,7 @@ index c9bfebb..6f416ff 100644
  	void paintChat(Painter &p, not_null<Chat*> chat, int index);
  	void updateChat(not_null<PeerData*> peer);
  	void updateChatName(not_null<Chat*> chat);
-@@ -197,6 +212,9 @@ private:
+@@ -197,6 +213,9 @@ private:
  	base::flat_set<not_null<Data::Thread*>> _selected;
  
  	Fn<void(not_null<Data::Thread*>, bool)> _peerSelectedChangedCallback;
@@ -21388,7 +21396,7 @@ index c9bfebb..6f416ff 100644
  
  	bool _searching = false;
  	QString _lastQuery;
-@@ -836,9 +854,26 @@ ShareBox::Inner::Inner(
+@@ -836,9 +855,26 @@ ShareBox::Inner::Inner(
  	std::make_unique<Dialogs::IndexedList>(
  		Dialogs::SortMode::Add))
  , _chatsIndexed(_defaultChatsIndexed.get()) {
@@ -21415,7 +21423,7 @@ index c9bfebb..6f416ff 100644
  
  	if (_descriptor.moneyRestrictionError) {
  		const auto session = _descriptor.session;
-@@ -958,7 +993,10 @@ void ShareBox::Inner::activateSkipRow(int direction) {
+@@ -958,7 +994,10 @@ void ShareBox::Inner::activateSkipRow(int direction) {
  }
  
  int ShareBox::Inner::displayedChatsCount() const {
@@ -21427,7 +21435,7 @@ index c9bfebb..6f416ff 100644
  }
  
  void ShareBox::Inner::activateSkipColumn(int direction) {
-@@ -1034,6 +1072,11 @@ void ShareBox::Inner::repaintChatAtIndex(int index) {
+@@ -1034,6 +1073,11 @@ void ShareBox::Inner::repaintChatAtIndex(int index) {
  ShareBox::Inner::Chat *ShareBox::Inner::getChatAtIndex(int index) {
  	if (index < 0) {
  		return nullptr;
@@ -21439,7 +21447,7 @@ index c9bfebb..6f416ff 100644
  	}
  	const auto row = [=] {
  		if (_filter.isEmpty()) {
-@@ -1064,11 +1107,12 @@ void ShareBox::Inner::repaintChat(not_null<PeerData*> peer) {
+@@ -1064,11 +1108,12 @@ void ShareBox::Inner::repaintChat(not_null<PeerData*> peer) {
  
  int ShareBox::Inner::chatIndex(not_null<PeerData*> peer) const {
  	int index = 0;
@@ -21453,7 +21461,7 @@ index c9bfebb..6f416ff 100644
  				}
  			}
  			++index;
-@@ -1109,7 +1153,8 @@ void ShareBox::Inner::loadProfilePhotos() {
+@@ -1109,7 +1154,8 @@ void ShareBox::Inner::loadProfilePhotos() {
  
  	if (_filter.isEmpty()) {
  		if (!_chatsIndexed->empty()) {
@@ -21463,7 +21471,7 @@ index c9bfebb..6f416ff 100644
  			auto i = _chatsIndexed->begin()
  				+ std::min(index, _chatsIndexed->size());
  			for (auto end = _chatsIndexed->cend(); i != end; ++i) {
-@@ -1183,6 +1228,10 @@ auto ShareBox::Inner::getChat(not_null<Dialogs::Row*> row)
+@@ -1183,6 +1229,10 @@ auto ShareBox::Inner::getChat(not_null<Dialogs::Row*> row)
  void ShareBox::Inner::setActive(int active) {
  	if (active != _active) {
  		auto changeNameFg = [this](int index, float64 from, float64 to) {
@@ -21474,7 +21482,7 @@ index c9bfebb..6f416ff 100644
  			if (auto chat = getChatAtIndex(index)) {
  				chat->nameActive.start([this, peer = chat->peer] {
  					repaintChat(peer);
-@@ -1264,7 +1313,24 @@ void ShareBox::Inner::paintEvent(QPaintEvent *e) {
+@@ -1264,7 +1314,24 @@ void ShareBox::Inner::paintEvent(QPaintEvent *e) {
  	auto indexFrom = rowFrom * _columnCount;
  	auto indexTo = rowTo * _columnCount;
  	if (_filter.isEmpty()) {
@@ -21500,7 +21508,7 @@ index c9bfebb..6f416ff 100644
  			auto i = _chatsIndexed->begin()
  				+ std::min(indexFrom, _chatsIndexed->size());
  			for (auto end = _chatsIndexed->cend(); i != end; ++i) {
-@@ -1362,12 +1428,82 @@ void ShareBox::Inner::updateUpon(const QPoint &pos) {
+@@ -1362,12 +1429,82 @@ void ShareBox::Inner::updateUpon(const QPoint &pos) {
  void ShareBox::Inner::mousePressEvent(QMouseEvent *e) {
  	if (e->button() == Qt::LeftButton) {
  		updateUpon(e->pos());
@@ -21584,7 +21592,7 @@ index c9bfebb..6f416ff 100644
  }
  
  void ShareBox::Inner::resizeEvent(QResizeEvent *e) {
-@@ -2111,7 +2247,8 @@ ShareBoxStyleOverrides DarkShareBoxStyle() {
+@@ -2111,7 +2248,8 @@ ShareBoxStyleOverrides DarkShareBoxStyle() {
  void FastShareMessage(
  		std::shared_ptr<Main::SessionShow> show,
  		not_null<HistoryItem*> item,
@@ -21594,7 +21602,7 @@ index c9bfebb..6f416ff 100644
  	const auto history = item->history();
  	const auto owner = &history->owner();
  	const auto session = &history->session();
-@@ -2180,7 +2317,7 @@ void FastShareMessage(
+@@ -2180,7 +2318,7 @@ void FastShareMessage(
  	auto copyLinkCallback = canCopyLink
  		? Fn<void()>(std::move(copyCallback))
  		: Fn<void()>();
@@ -21603,7 +21611,7 @@ index c9bfebb..6f416ff 100644
  		.session = session,
  		.copyCallback = std::move(copyLinkCallback),
  		.countMessagesCallback = ShareBox::DefaultForwardCountMessages(
-@@ -2199,7 +2336,18 @@ void FastShareMessage(
+@@ -2199,7 +2337,18 @@ void FastShareMessage(
  				&& canShowRichForwardOptions,
  		},
  		.moneyRestrictionError = ShareMessageMoneyRestrictionError(),
@@ -21623,7 +21631,7 @@ index c9bfebb..6f416ff 100644
  }
  
  void FastShareMessageToSelf(
-@@ -2240,7 +2388,7 @@ void FastShareMessage(
+@@ -2240,7 +2389,7 @@ void FastShareMessage(
  		not_null<Window::SessionController*> controller,
  		not_null<HistoryItem*> item,
  		ShareBoxStyleOverrides st) {
