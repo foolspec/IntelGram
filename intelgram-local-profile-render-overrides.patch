@@ -26323,7 +26323,7 @@ index b944a76..b858773 100644
  	base::flat_map<not_null<PeerData*>, RecentState> _pendingPeerRecentState;
  	mtpRequestId _readTillsRequestId = 0;
 diff --git a/Telegram/SourceFiles/data/data_story.cpp b/Telegram/SourceFiles/data/data_story.cpp
-index deb5afa..37f15f7 100644
+index deb5afa..65908eb 100644
 --- a/Telegram/SourceFiles/data/data_story.cpp
 +++ b/Telegram/SourceFiles/data/data_story.cpp
 @@ -238,6 +238,47 @@ using UpdateFlag = StoryUpdate::Flag;
@@ -26374,7 +26374,18 @@ index deb5afa..37f15f7 100644
  } // namespace
  
  Story::Story(
-@@ -407,6 +448,16 @@ StoryPrivacy Story::privacy() const {
+@@ -321,6 +362,10 @@ DocumentData *Story::document() const {
+ 	return result ? result->get() : nullptr;
+ }
+ 
++DocumentData *Story::music() const {
++	return _music;
++}
++
+ const std::shared_ptr<GroupCall> &Story::call() const {
+ 	const auto result = std::get_if<std::shared_ptr<GroupCall>>(
+ 		&_media.data);
+@@ -407,6 +452,16 @@ StoryPrivacy Story::privacy() const {
  		: StoryPrivacy::Other;
  }
  
@@ -26391,7 +26402,21 @@ index deb5afa..37f15f7 100644
  bool Story::forbidsForward() const {
  	return _noForwards;
  }
-@@ -724,6 +775,14 @@ void Story::applyFields(
+@@ -706,6 +761,13 @@ void Story::applyFields(
+ 		bool initial) {
+ 	_lastUpdateTime = now;
+ 
++	const auto music = data.vmusic();
++	const auto previousMusic = _music;
++	if (music || !data.is_min()) {
++		_music = (music && music->type() == mtpc_document)
++			? owner().processDocument(*music).get()
++			: nullptr;
++	}
+ 	const auto reaction = data.is_min()
+ 		? _sentReactionId
+ 		: data.vsent_reaction()
+@@ -724,6 +786,14 @@ void Story::applyFields(
  		: StoryPrivacy::Other;
  	const auto noForwards = data.is_noforwards();
  	const auto out = data.is_min() ? _out : data.is_out();
@@ -26406,7 +26431,7 @@ index deb5afa..37f15f7 100644
  	auto caption = TextWithEntities{
  		data.vcaption().value_or_empty(),
  		Api::EntitiesFromMTP(
-@@ -794,6 +853,8 @@ void Story::applyFields(
+@@ -794,6 +864,8 @@ void Story::applyFields(
  	_privacyCloseFriends = (privacy == StoryPrivacy::CloseFriends);
  	_privacyContacts = (privacy == StoryPrivacy::Contacts);
  	_privacySelectedContacts = (privacy == StoryPrivacy::SelectedContacts);
@@ -26415,8 +26440,16 @@ index deb5afa..37f15f7 100644
  	_edited = edited;
  	_inProfile = inProfile;
  	_noForwards = noForwards;
+@@ -825,6 +897,7 @@ void Story::applyFields(
+ 
+ 	const auto changed = editedChanged
+ 		|| captionChanged
++		|| (previousMusic != _music)
+ 		|| mediaChanged
+ 		|| locationsChanged
+ 		|| channelPostsChanged
 diff --git a/Telegram/SourceFiles/data/data_story.h b/Telegram/SourceFiles/data/data_story.h
-index 4d6fb17..4311c12 100644
+index 4d6fb17..f4d53be 100644
 --- a/Telegram/SourceFiles/data/data_story.h
 +++ b/Telegram/SourceFiles/data/data_story.h
 @@ -97,6 +97,8 @@ struct StoryLocation {
@@ -26428,7 +26461,15 @@ index 4d6fb17..4311c12 100644
  	QString provider;
  	QString venueId;
  	QString venueType;
-@@ -185,6 +187,10 @@ public:
+@@ -173,6 +175,7 @@ public:
+ 	[[nodiscard]] const StoryMedia &media() const;
+ 	[[nodiscard]] PhotoData *photo() const;
+ 	[[nodiscard]] DocumentData *document() const;
++	[[nodiscard]] DocumentData *music() const;
+ 	[[nodiscard]] const std::shared_ptr<GroupCall> &call() const;
+ 
+ 	[[nodiscard]] bool hasReplyPreview() const;
+@@ -185,6 +188,10 @@ public:
  	void setInProfile(bool value);
  	[[nodiscard]] bool inProfile() const;
  	[[nodiscard]] StoryPrivacy privacy() const;
@@ -26439,9 +26480,11 @@ index 4d6fb17..4311c12 100644
  	[[nodiscard]] bool forbidsForward() const;
  	[[nodiscard]] bool edited() const;
  	[[nodiscard]] bool out() const;
-@@ -278,6 +284,8 @@ private:
+@@ -277,7 +284,10 @@ private:
+ 	Data::ReactionId _sentReactionId;
  	StoryMedia _media;
  	TextWithEntities _caption;
++	DocumentData *_music = nullptr;
  	std::vector<not_null<PeerData*>> _recentViewers;
 +	std::vector<not_null<PeerData*>> _privacyAllowed;
 +	std::vector<not_null<PeerData*>> _privacyDisallowed;
