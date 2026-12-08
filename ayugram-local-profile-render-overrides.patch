@@ -41788,7 +41788,7 @@ index c8d4e1b..df74e96 100644
  };
  
 diff --git a/Telegram/SourceFiles/editor/photo_editor_controls.cpp b/Telegram/SourceFiles/editor/photo_editor_controls.cpp
-index 8bce67d..e1a850f 100644
+index 8bce67d..08e097e 100644
 --- a/Telegram/SourceFiles/editor/photo_editor_controls.cpp
 +++ b/Telegram/SourceFiles/editor/photo_editor_controls.cpp
 @@ -8,19 +8,26 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -41821,94 +41821,16 @@ index 8bce67d..e1a850f 100644
  #include "styles/style_editor.h"
  #include "styles/style_media_player.h" // mediaPlayerMenuCheck
  
-@@ -48,9 +55,6 @@ public:
- 
- 	void setChecked(bool checked);
- 
--	not_null<QAction*> action() const override;
--	bool isEnabled() const override;
--
- private:
- 	int contentHeight() const override;
- 	void paintEvent(QPaintEvent *e) override;
-@@ -58,7 +62,6 @@ private:
- 	const style::Menu &_st;
- 	Ui::CheckView _check;
- 	const base::unique_qptr<Ui::FlatLabel> _text;
--	const not_null<QAction*> _dummyAction;
- 
- };
- 
-@@ -73,8 +76,7 @@ CheckAction::CheckAction(
- , _text(base::make_unique_q<Ui::FlatLabel>(
+@@ -74,7 +81,7 @@ CheckAction::CheckAction(
  	this,
  	rpl::single(text),
--	st::photoEditorMenuCheckLabel))
+ 	st::photoEditorMenuCheckLabel))
 -, _dummyAction(Ui::CreateChild<QAction>(parent.get())) {
-+	st::photoEditorMenuCheckLabel)) {
++, _dummyAction(new QAction(parent.get())) {
  	ItemBase::enableMouseSelecting();
  	setPreventClose(true);
  	_text->setAttribute(Qt::WA_TransparentForMouseEvents);
-@@ -91,14 +93,6 @@ void CheckAction::setChecked(bool checked) {
- 	_check.setChecked(checked, anim::type::normal);
- }
- 
--not_null<QAction*> CheckAction::action() const {
--	return _dummyAction;
--}
--
--bool CheckAction::isEnabled() const {
--	return true;
--}
--
- int CheckAction::contentHeight() const {
- 	return rect::m::sum::v(_st.itemPadding)
- 		+ std::max(_text->heightNoMargins(), _check.getSize().height());
-@@ -122,7 +116,7 @@ public:
- 	ShapeAction(
- 		not_null<Ui::Menu::Menu*> parent,
- 		const style::Menu &st,
--		not_null<QAction*> action,
-+		const QString &text,
- 		const style::icon *outline,
- 		const style::icon *fill,
- 		bool filled);
-@@ -143,11 +137,11 @@ private:
- ShapeAction::ShapeAction(
- 	not_null<Ui::Menu::Menu*> parent,
- 	const style::Menu &st,
--	not_null<QAction*> action,
-+	const QString &text,
- 	const style::icon *outline,
- 	const style::icon *fill,
- 	bool filled)
--: Ui::Menu::Action(parent, st, action, nullptr, nullptr)
-+: Ui::Menu::Action(parent, st, text, nullptr, nullptr, nullptr)
- , _outline(outline)
- , _fill(fill)
- , _filled(filled) {
-@@ -223,7 +217,7 @@ public:
- 	RoundCheckAction(
- 		not_null<Ui::Menu::Menu*> parent,
- 		const style::Menu &st,
--		not_null<QAction*> action,
-+		const QString &text,
- 		bool checked);
- 
- 	void setChecked(bool checked);
-@@ -240,9 +234,9 @@ private:
- RoundCheckAction::RoundCheckAction(
- 	not_null<Ui::Menu::Menu*> parent,
- 	const style::Menu &st,
--	not_null<QAction*> action,
-+	const QString &text,
- 	bool checked)
--: Ui::Menu::Action(parent, st, action, nullptr, nullptr)
-+: Ui::Menu::Action(parent, st, text, nullptr, nullptr, nullptr)
- , _check(st::photoEditorMenuRoundCheck, [=] { update(); })
- , _checked(checked) {
- 	_check.setChecked(checked, anim::type::instant);
-@@ -470,37 +464,192 @@ ButtonBar::ButtonBar(
+@@ -470,37 +477,192 @@ ButtonBar::ButtonBar(
  	}, lifetime());
  }
  
@@ -42025,13 +41947,13 @@ index 8bce67d..e1a850f 100644
 +				color.alphaF() * st::photoEditorButtonDisabledOpacity);
 +			setIconColorOverride(color);
 +		}
- 	}
++	}
 +
 +	QString tooltipText() const override {
 +		return isEnabled()
 +			? tr::lng_story_save_file(tr::now)
 +			: tr::lng_story_preparing_video(tr::now);
-+	}
+ 	}
 +	QPoint tooltipPos() const override {
 +		return QCursor::pos();
 +	}
@@ -42121,7 +42043,7 @@ index 8bce67d..e1a850f 100644
  PhotoEditorControls::PhotoEditorControls(
  	not_null<Ui::RpWidget*> parent,
  	std::shared_ptr<Controllers> controllers,
-@@ -511,6 +660,9 @@ PhotoEditorControls::PhotoEditorControls(
+@@ -511,6 +673,9 @@ PhotoEditorControls::PhotoEditorControls(
  : RpWidget(parent)
  , _imageSize(imageSize)
  , _originalRatio(data.originalRatio)
@@ -42131,7 +42053,7 @@ index 8bce67d..e1a850f 100644
  , _bg(st::roundedBg)
  , _buttonHeight(st::photoEditorButtonBarHeight)
  , _transformButtons(base::make_unique_q<ButtonBar>(this, _bg))
-@@ -551,6 +703,9 @@ PhotoEditorControls::PhotoEditorControls(
+@@ -551,6 +716,9 @@ PhotoEditorControls::PhotoEditorControls(
  		_transformButtons,
  		st::photoEditorCornersButton)
  	: nullptr)
@@ -42141,7 +42063,7 @@ index 8bce67d..e1a850f 100644
  , _transformDone(base::make_unique_q<EdgeButton>(
  	_transformButtons,
  	(data.confirm.isEmpty() ? tr::lng_box_done(tr::now) : data.confirm),
-@@ -579,7 +734,9 @@ PhotoEditorControls::PhotoEditorControls(
+@@ -579,7 +747,9 @@ PhotoEditorControls::PhotoEditorControls(
  			_paintBottomButtons,
  			st::photoEditorStickersButton)
  		: nullptr)
@@ -42152,7 +42074,7 @@ index 8bce67d..e1a850f 100644
  , _shapesButton(base::make_unique_q<Ui::IconButton>(
  	_paintBottomButtons,
  	st::photoEditorShapesButton))
-@@ -589,9 +746,47 @@ PhotoEditorControls::PhotoEditorControls(
+@@ -589,9 +759,47 @@ PhotoEditorControls::PhotoEditorControls(
  	_buttonHeight,
  	st::photoEditorEdgeButtonBg,
  	st::mediaviewTextLinkFg,
@@ -42201,7 +42123,7 @@ index 8bce67d..e1a850f 100644
  	_shapesButton->setClickedCallback([=] {
  		if (_shapeToolActive) {
  			_shapeRequests.fire({ .action = ShapeRequest::Action::Cancel });
-@@ -630,6 +825,10 @@ PhotoEditorControls::PhotoEditorControls(
+@@ -630,6 +838,10 @@ PhotoEditorControls::PhotoEditorControls(
  			(size.width() - current->width()) / 2,
  			buttonsTop);
  
@@ -42212,7 +42134,7 @@ index 8bce67d..e1a850f 100644
  		if (_about) {
  			const auto &margin = st::photoEditorAboutMargin;
  			const auto skip = st::photoEditorCropPointSize;
-@@ -680,6 +879,8 @@ PhotoEditorControls::PhotoEditorControls(
+@@ -680,6 +892,8 @@ PhotoEditorControls::PhotoEditorControls(
  		_paintBottomButtons->shownValue() | rpl::to_empty,
  		_paintTopButtons->geometryValue() | rpl::to_empty,
  		_paintTopButtons->shownValue() | rpl::to_empty,
@@ -42221,7 +42143,7 @@ index 8bce67d..e1a850f 100644
  		std::move(aboutChanges)
  	) | rpl::on_next([=] {
  		updateInputMask();
-@@ -848,6 +1049,9 @@ PhotoEditorControls::PhotoEditorControls(
+@@ -848,6 +1062,9 @@ PhotoEditorControls::PhotoEditorControls(
  					},
  					selected ? check : nullptr);
  			};
@@ -42231,7 +42153,7 @@ index 8bce67d..e1a850f 100644
  			add(
  				tr::lng_photo_editor_corners_large(tr::now),
  				RoundedCornersLevel::Large);
-@@ -901,13 +1105,17 @@ rpl::producer<> PhotoEditorControls::paintModeRequests() const {
+@@ -901,13 +1118,17 @@ rpl::producer<> PhotoEditorControls::paintModeRequests() const {
  }
  
  rpl::producer<> PhotoEditorControls::textRequests() const {
@@ -42250,25 +42172,7 @@ index 8bce67d..e1a850f 100644
  void PhotoEditorControls::setShapeToolActive(bool active) {
  	if (_shapeToolActive == active) {
  		return;
-@@ -938,7 +1146,7 @@ void PhotoEditorControls::showShapesMenu() {
- 		auto item = base::make_unique_q<ShapeAction>(
- 			menu->menu(),
- 			menu->st().menu,
--			new QAction(text, menu),
-+			text,
- 			outline,
- 			fill,
- 			_shapesFilled);
-@@ -983,7 +1191,7 @@ void PhotoEditorControls::showShapesMenu() {
- 	auto filled = base::make_unique_q<RoundCheckAction>(
- 		menu->menu(),
- 		menu->st().menu,
--		new QAction(tr::lng_photo_editor_shape_filled(tr::now), menu),
-+		tr::lng_photo_editor_shape_filled(tr::now),
- 		_shapesFilled);
- 	const auto filledRaw = filled.get();
- 	filled->setActionTriggered([=] {
-@@ -1027,6 +1235,18 @@ rpl::producer<> PhotoEditorControls::cancelRequests() const {
+@@ -1027,6 +1248,18 @@ rpl::producer<> PhotoEditorControls::cancelRequests() const {
  	}) | rpl::to_empty);
  }
  
@@ -42287,7 +42191,7 @@ index 8bce67d..e1a850f 100644
  rpl::producer<float64> PhotoEditorControls::aspectRatioChanges() const {
  	return _aspectRatioChanges.events();
  }
-@@ -1128,6 +1348,7 @@ void PhotoEditorControls::updateInputMask() {
+@@ -1128,6 +1361,7 @@ void PhotoEditorControls::updateInputMask() {
  	add(_transformButtons);
  	add(_paintBottomButtons);
  	add(_paintTopButtons);
@@ -42295,7 +42199,7 @@ index 8bce67d..e1a850f 100644
  	if (_about && !_about->isHidden()) {
  		const auto geometry = _about->geometry() & visibleRect;
  		if (!geometry.isEmpty()) {
-@@ -1160,7 +1381,119 @@ rpl::producer<bool> PhotoEditorControls::colorLineShownValue() const {
+@@ -1160,7 +1394,119 @@ rpl::producer<bool> PhotoEditorControls::colorLineShownValue() const {
  	return _paintTopButtons->shownValue();
  }
  
@@ -47378,7 +47282,7 @@ index 957706e..08600c5 100644
  	struct ArrowPoints {
  		QPointF start;
 diff --git a/Telegram/SourceFiles/editor/scene/scene_item_text.cpp b/Telegram/SourceFiles/editor/scene/scene_item_text.cpp
-index b26505f..8ad95e1 100644
+index b26505f..8d0b1b6 100644
 --- a/Telegram/SourceFiles/editor/scene/scene_item_text.cpp
 +++ b/Telegram/SourceFiles/editor/scene/scene_item_text.cpp
 @@ -11,10 +11,11 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -47395,27 +47299,6 @@ index b26505f..8ad95e1 100644
  #include "styles/style_editor.h"
  #include "styles/style_media_player.h"
  #include "styles/style_media_view.h"
-@@ -207,7 +208,7 @@ public:
- 	AlignAction(
- 		not_null<Ui::Menu::Menu*> parent,
- 		const style::Menu &st,
--		not_null<QAction*> action,
-+		const QString &text,
- 		TextAlignment alignment);
- 
- 	void cycle(TextAlignment alignment);
-@@ -223,9 +224,9 @@ private:
- AlignAction::AlignAction(
- 	not_null<Ui::Menu::Menu*> parent,
- 	const style::Menu &st,
--	not_null<QAction*> action,
-+	const QString &text,
- 	TextAlignment alignment)
--: Ui::Menu::Action(parent, st, action, nullptr, nullptr)
-+: Ui::Menu::Action(parent, st, text, nullptr, nullptr, nullptr)
- , _icon(Lottie::MakeIcon({
- 	.path = u":/animations/photo_editor_text_align.tgs"_q,
- 	.color = &st::mediaviewMenuFg,
 @@ -347,7 +348,7 @@ QPainterPath BuildConnectedBackground(
  		}
  	}
@@ -47454,15 +47337,6 @@ index b26505f..8ad95e1 100644
  int ItemText::type() const {
  	return Type;
  }
-@@ -936,7 +932,7 @@ void ItemText::contextMenuEvent(QGraphicsSceneContextMenuEvent *event) {
- 	auto align = base::make_unique_q<AlignAction>(
- 		_contextMenu->menu(),
- 		_contextMenu->st().menu,
--		new QAction(tr::lng_photo_editor_align(tr::now), _contextMenu.get()),
-+		tr::lng_photo_editor_align(tr::now),
- 		_alignment);
- 	const auto alignRaw = align.get();
- 	align->setActionTriggered([=] {
 diff --git a/Telegram/SourceFiles/editor/scene/scene_item_text.h b/Telegram/SourceFiles/editor/scene/scene_item_text.h
 index d18802a..60fbd81 100644
 --- a/Telegram/SourceFiles/editor/scene/scene_item_text.h
@@ -64740,10 +64614,10 @@ index 0000000..59691ae
 +audioDiscIconOver: icon {{ "photo_editor/widget_music", mediaviewPipControlsFgOver }};
 diff --git a/Telegram/SourceFiles/ui/controls/keys_legend.cpp b/Telegram/SourceFiles/ui/controls/keys_legend.cpp
 new file mode 100644
-index 0000000..a3e31c3
+index 0000000..fd71323
 --- /dev/null
 +++ b/Telegram/SourceFiles/ui/controls/keys_legend.cpp
-@@ -0,0 +1,366 @@
+@@ -0,0 +1,373 @@
 +/*
 +This file is part of Telegram Desktop,
 +the official desktop application for the Telegram messaging service.
@@ -64935,6 +64809,7 @@ index 0000000..a3e31c3
 +		int keysWidth);
 +
 +	bool isEnabled() const override;
++	not_null<QAction*> action() const override;
 +
 +private:
 +	struct PreparedRow {
@@ -64949,6 +64824,7 @@ index 0000000..a3e31c3
 +	const St _legend;
 +	const int _keysWidth;
 +	const Ui::Text::String _title;
++	const not_null<QAction*> _dummyAction;
 +	std::vector<PreparedRow> _rows;
 +	int _textWidth = 0;
 +
@@ -64964,7 +64840,8 @@ index 0000000..a3e31c3
 +, _st(st)
 +, _legend(legend)
 +, _keysWidth(keysWidth)
-+, _title(*legend.titleStyle, section.title) {
++, _title(*legend.titleStyle, section.title)
++, _dummyAction(new QAction(parent)) {
 +	setPointerCursor(false);
 +	auto textWidth = 0;
 +	for (const auto &row : section.rows) {
@@ -64998,6 +64875,10 @@ index 0000000..a3e31c3
 +
 +bool SectionItem::isEnabled() const {
 +	return false;
++}
++
++not_null<QAction*> SectionItem::action() const {
++	return _dummyAction;
 +}
 +
 +int SectionItem::contentHeight() const {
@@ -65216,10 +65097,10 @@ index 0000000..520f1a9
 +} // namespace Ui::KeysLegend
 diff --git a/Telegram/SourceFiles/ui/controls/menu_volume_item.cpp b/Telegram/SourceFiles/ui/controls/menu_volume_item.cpp
 new file mode 100644
-index 0000000..d3b92c9
+index 0000000..26b85ed
 --- /dev/null
 +++ b/Telegram/SourceFiles/ui/controls/menu_volume_item.cpp
-@@ -0,0 +1,195 @@
+@@ -0,0 +1,204 @@
 +/*
 +This file is part of Telegram Desktop,
 +the official desktop application for the Telegram messaging service.
@@ -65266,6 +65147,7 @@ index 0000000..d3b92c9
 +, _slider(base::make_unique_q<Ui::MediaSlider>(
 +	this,
 +	st::groupCallMenuVolumeSlider))
++, _dummyAction(new QAction(parent))
 +, _st(st)
 +, _stCross(st::groupCallMuteCrossLine)
 +, _crossLineMute(std::make_unique<Ui::CrossLineAnimation>(_stCross, true))
@@ -65403,6 +65285,14 @@ index 0000000..d3b92c9
 +	return _changes.events();
 +}
 +
++not_null<QAction*> MenuVolumeItem::action() const {
++	return _dummyAction;
++}
++
++bool MenuVolumeItem::isEnabled() const {
++	return true;
++}
++
 +void AddVolumeAction(
 +		not_null<Ui::PopupMenu*> menu,
 +		float64 volume,
@@ -65417,10 +65307,10 @@ index 0000000..d3b92c9
 +} // namespace Ui
 diff --git a/Telegram/SourceFiles/ui/controls/menu_volume_item.h b/Telegram/SourceFiles/ui/controls/menu_volume_item.h
 new file mode 100644
-index 0000000..b681fd2
+index 0000000..18fb31c
 --- /dev/null
 +++ b/Telegram/SourceFiles/ui/controls/menu_volume_item.h
-@@ -0,0 +1,67 @@
+@@ -0,0 +1,71 @@
 +/*
 +This file is part of Telegram Desktop,
 +the official desktop application for the Telegram messaging service.
@@ -65452,6 +65342,9 @@ index 0000000..b681fd2
 +
 +	[[nodiscard]] rpl::producer<float64> changes() const;
 +
++	not_null<QAction*> action() const override;
++	bool isEnabled() const override;
++
 +protected:
 +	int contentHeight() const override;
 +
@@ -65469,6 +65362,7 @@ index 0000000..b681fd2
 +	bool _muted = false;
 +
 +	const base::unique_qptr<Ui::MediaSlider> _slider;
++	const not_null<QAction*> _dummyAction;
 +	const style::Menu &_st;
 +	const style::CrossLineAnimation &_stCross;
 +
