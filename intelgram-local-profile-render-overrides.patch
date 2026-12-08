@@ -25115,10 +25115,26 @@ index 567643f..057e1ae 100644
  	return !_urlLocation.url().isEmpty();
  }
 diff --git a/Telegram/SourceFiles/data/data_document.h b/Telegram/SourceFiles/data/data_document.h
-index 059cd7a..f01b6e8 100644
+index 059cd7a..6356dd9 100644
 --- a/Telegram/SourceFiles/data/data_document.h
 +++ b/Telegram/SourceFiles/data/data_document.h
-@@ -308,6 +308,15 @@ public:
+@@ -27,6 +27,7 @@ enum class NameType : uchar;
+ } // namespace Core
+ 
+ namespace Storage {
++class StreamedFileDownloader;
+ namespace Cache {
+ struct Key;
+ } // namespace Cache
+@@ -38,6 +39,7 @@ struct VideoQuality;
+ 
+ namespace Media::Streaming {
+ class Loader;
++class Reader;
+ } // namespace Media::Streaming
+ 
+ namespace Data {
+@@ -308,6 +310,15 @@ public:
  		Data::FileOrigin origin,
  		bool forceRemoteLoader) const
  	-> std::unique_ptr<Media::Streaming::Loader>;
