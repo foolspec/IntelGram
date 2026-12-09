@@ -26287,10 +26287,10 @@ index 8a9f8be..bf7ac31 100644
  	TextWithEntities message;
  	int64 starsConverted = 0;
 diff --git a/Telegram/SourceFiles/data/data_stories.cpp b/Telegram/SourceFiles/data/data_stories.cpp
-index d0365b1..0f892cd 100644
+index d0365b1..ee14dbc 100644
 --- a/Telegram/SourceFiles/data/data_stories.cpp
 +++ b/Telegram/SourceFiles/data/data_stories.cpp
-@@ -19,6 +19,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -19,11 +19,14 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "data/data_photo.h"
  #include "data/data_user.h"
  #include "data/data_session.h"
@@ -26299,7 +26299,13 @@ index d0365b1..0f892cd 100644
  #include "history/history.h"
  #include "history/history_item.h"
  #include "lang/lang_keys.h"
-@@ -35,6 +37,7 @@ namespace Data {
+ #include "main/main_app_config.h"
+ #include "main/main_session.h"
++#include "storage/storage_account.h"
+ #include "ui/layers/show.h"
+ #include "ui/text/text_utilities.h"
+ 
+@@ -35,6 +38,7 @@ namespace Data {
  namespace {
  
  constexpr auto kMaxResolveTogether = 100;
@@ -26307,7 +26313,7 @@ index d0365b1..0f892cd 100644
  constexpr auto kIgnorePreloadAroundIfLoaded = 15;
  constexpr auto kPreloadAroundCount = 30;
  constexpr auto kMarkAsReadDelay = 3 * crl::time(1000);
-@@ -194,6 +197,8 @@ Stories::Stories(not_null<Session*> owner)
+@@ -194,6 +198,8 @@ Stories::Stories(not_null<Session*> owner)
  , _incrementViewsTimer([=] { sendIncrementViewsRequests(); })
  , _pollingTimer([=] { sendPollingRequests(); })
  , _pollingViewsTimer([=] { sendPollingViewsRequests(); }) {
@@ -26316,7 +26322,7 @@ index d0365b1..0f892cd 100644
  	crl::on_main(this, [=] {
  		session().changes().peerUpdates(
  			Data::PeerUpdate::Flag::Rights
-@@ -226,6 +231,20 @@ Stories::~Stories() {
+@@ -226,6 +232,20 @@ Stories::~Stories() {
  	Expects(_pollingViews.empty());
  }
  
@@ -26337,7 +26343,7 @@ index d0365b1..0f892cd 100644
  void Stories::clear() {
  	_pollingSettings.clear();
  	_pollingViews.clear();
-@@ -737,6 +756,7 @@ void Stories::loadMore(StorySourcesList list) {
+@@ -737,6 +757,7 @@ void Stories::loadMore(StorySourcesList list) {
  		MTP_string(_sourcesStates[index])
  	)).done([=](const MTPstories_AllStories &result) {
  		_loadMoreRequestId[index] = 0;
@@ -26345,7 +26351,7 @@ index d0365b1..0f892cd 100644
  
  		result.match([&](const MTPDstories_allStories &data) {
  			_owner->processUsers(data.vusers());
-@@ -752,6 +772,9 @@ void Stories::loadMore(StorySourcesList list) {
+@@ -752,6 +773,9 @@ void Stories::loadMore(StorySourcesList list) {
  		result.match([&](const auto &data) {
  			apply(data.vstealth_mode());
  		});
@@ -26355,7 +26361,7 @@ index d0365b1..0f892cd 100644
  
  		preloadListsMore();
  	}).fail([=] {
-@@ -1143,6 +1166,11 @@ bool Stories::sourcesLoaded(StorySourcesList list) const {
+@@ -1143,6 +1167,11 @@ bool Stories::sourcesLoaded(StorySourcesList list) const {
  	return _sourcesLoaded[static_cast<int>(list)];
  }
  
@@ -26367,7 +26373,7 @@ index d0365b1..0f892cd 100644
  rpl::producer<> Stories::sourcesChanged(StorySourcesList list) const {
  	return _sourcesChanged[static_cast<int>(list)].events();
  }
-@@ -1238,6 +1266,7 @@ void Stories::loadAround(FullStoryId id, StoriesContext context) {
+@@ -1238,6 +1267,7 @@ void Stories::loadAround(FullStoryId id, StoriesContext context) {
  
  void Stories::markAsRead(FullStoryId id, bool viewed) {
  	if (id.peer == _owner->session().userPeerId()) {
@@ -26375,7 +26381,7 @@ index d0365b1..0f892cd 100644
  		return;
  	}
  	const auto maybeStory = lookup(id);
-@@ -1267,6 +1296,25 @@ void Stories::markAsRead(FullStoryId id, bool viewed) {
+@@ -1267,6 +1297,25 @@ void Stories::markAsRead(FullStoryId id, bool viewed) {
  	_markReadTimer.callOnce(kMarkAsReadDelay);
  }
  
