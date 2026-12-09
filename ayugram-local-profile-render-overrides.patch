@@ -23603,6 +23603,65 @@ index 7ed0c8f..92afd68 100644
  template <>
  std::optional<QByteArray> Settings::readPrefImpl<QByteArray>(
  		std::string_view key) {
+diff --git a/Telegram/SourceFiles/core/current_geo_location.cpp b/Telegram/SourceFiles/core/current_geo_location.cpp
+index 2ec4a9c..40178ff 100644
+--- a/Telegram/SourceFiles/core/current_geo_location.cpp
++++ b/Telegram/SourceFiles/core/current_geo_location.cpp
+@@ -135,6 +135,26 @@ void ResolveLocationAddressGeneric(
+ 		const auto feature = features.at(0).toObject();
+ 		const auto properties = feature["properties"].toObject();
+ 		const auto context = properties["context"].toObject();
++		const auto nameIn = [&](std::vector<QString> keys) {
++			for (const auto &key : keys) {
++				const auto value = context[key];
++				if (value.isObject()) {
++					const auto name = value.toObject()["name"].toString();
++					if (!name.isEmpty()) {
++						return name;
++					}
++				}
++			}
++			return QString();
++		};
++		const auto country = nameIn({ u"country"_q });
++		const auto countryIso2 = [&] {
++			const auto value = context[u"country"_q];
++			return value.isObject()
++				? value.toObject()[u"country_code"_q].toString()
++				: QString();
++		}();
++		const auto city = nameIn({ u"place"_q, u"region"_q });
+ 		auto names = QStringList();
+ 		auto add = [&](std::vector<QString> keys) {
+ 			for (const auto &key : keys) {
+@@ -151,7 +171,12 @@ void ResolveLocationAddressGeneric(
+ 		add({ /*u"address"_q, u"street"_q, */u"neighborhood"_q });
+ 		add({ u"place"_q, u"region"_q });
+ 		add({ u"country"_q });
+-		finishWith({ .name = names.join(", ") });
++		finishWith({
++			.name = names.join(", "),
++			.countryIso2 = countryIso2,
++			.country = country,
++			.city = city,
++		});
+ 	});
+ 	QObject::connect(reply, &QNetworkReply::errorOccurred, [=] {
+ 		destroyReplyDelayed(reply);
+diff --git a/Telegram/SourceFiles/core/current_geo_location.h b/Telegram/SourceFiles/core/current_geo_location.h
+index 3b495f1..149306b 100644
+--- a/Telegram/SourceFiles/core/current_geo_location.h
++++ b/Telegram/SourceFiles/core/current_geo_location.h
+@@ -39,6 +39,9 @@ struct GeoLocation {
+ 
+ struct GeoAddress {
+ 	QString name;
++	QString countryIso2;
++	QString country;
++	QString city;
+ 
+ 	[[nodiscard]] bool empty() const {
+ 		return name.isEmpty();
 diff --git a/Telegram/SourceFiles/core/local_url_handlers.cpp b/Telegram/SourceFiles/core/local_url_handlers.cpp
 index abffd71..1f359b2 100644
 --- a/Telegram/SourceFiles/core/local_url_handlers.cpp
@@ -51404,6 +51463,30 @@ index 3f9ecd1..1b5f8e5 100644
  		if (i != end(result)) {
  			i->my = true;
  			i->count += local;
+diff --git a/Telegram/SourceFiles/history/history_item.h b/Telegram/SourceFiles/history/history_item.h
+index 8eb5502..46fd6c3 100644
+--- a/Telegram/SourceFiles/history/history_item.h
++++ b/Telegram/SourceFiles/history/history_item.h
+@@ -356,6 +356,9 @@ public:
+ 	[[nodiscard]] bool isEphemeral() const {
+ 		return _flags & MessageFlag::Ephemeral;
+ 	}
++	[[nodiscard]] bool isLegacyMessage() const {
++		return _flags & MessageFlag::Legacy;
++	}
+ 	[[nodiscard]] bool canBeSelected() const;
+ 	[[nodiscard]] bool isFakeAboutView() const {
+ 		return _flags & MessageFlag::FakeAboutView;
+@@ -708,9 +711,6 @@ private:
+ 	void detectTextLinks(const TextWithEntities &textWithEntities);
+ 	void setTextValue(TextWithEntities text, bool force = false);
+ 	[[nodiscard]] bool isTooOldForEdit(TimeId now) const;
+-	[[nodiscard]] bool isLegacyMessage() const {
+-		return _flags & MessageFlag::Legacy;
+-	}
+ 
+ 	[[nodiscard]] bool checkDiscussionLink(ChannelId id) const;
+ 	void updateSentContent(
 diff --git a/Telegram/SourceFiles/history/history_item_helpers.cpp b/Telegram/SourceFiles/history/history_item_helpers.cpp
 index 199d6dc..22d2e6d 100644
 --- a/Telegram/SourceFiles/history/history_item_helpers.cpp
