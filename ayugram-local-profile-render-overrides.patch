@@ -68007,6 +68007,84 @@ index 0000000..62d7f71
 +};
 +
 +} // namespace Ui
+diff --git a/Telegram/SourceFiles/ui/effects/loading_element.cpp b/Telegram/SourceFiles/ui/effects/loading_element.cpp
+index edbf546..8f5f98c 100644
+--- a/Telegram/SourceFiles/ui/effects/loading_element.cpp
++++ b/Telegram/SourceFiles/ui/effects/loading_element.cpp
+@@ -14,20 +14,33 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "ui/painter.h"
+ #include "ui/rect.h"
+ #include "ui/rp_widget.h"
++
+ #include "styles/style_basic.h"
+ #include "styles/style_dialogs.h"
+ #include "styles/style_widgets.h"
+ 
+ namespace Ui {
+-namespace {
+ 
+-class LoadingElement {
+-public:
+-	LoadingElement() = default;
++LoadingLine::LoadingLine(int thickness, int skip, const QColor &color)
++: _thickness(thickness)
++, _skip(skip)
++, _color(color) {
++}
+ 
+-	[[nodiscard]] virtual int height() const = 0;
+-	virtual void paint(QPainter &p, int width) = 0;
+-};
++int LoadingLine::height() const {
++	return _thickness + _skip;
++}
++
++void LoadingLine::paint(QPainter &p, int width) {
++	auto hq = PainterHighQualityEnabler(p);
++
++	p.setPen(Qt::NoPen);
++	p.setBrush(_color);
++	const auto radius = _thickness / 2.;
++	p.drawRoundedRect(QRect(0, 0, width, _thickness), radius, radius);
++}
++
++namespace {
+ 
+ class LoadingText final : public LoadingElement {
+ public:
+diff --git a/Telegram/SourceFiles/ui/effects/loading_element.h b/Telegram/SourceFiles/ui/effects/loading_element.h
+index 3faa3a1..a9b239b 100644
+--- a/Telegram/SourceFiles/ui/effects/loading_element.h
++++ b/Telegram/SourceFiles/ui/effects/loading_element.h
+@@ -20,6 +20,28 @@ namespace Ui {
+ 
+ class RpWidget;
+ 
++class LoadingElement {
++public:
++	virtual ~LoadingElement() = default;
++
++	[[nodiscard]] virtual int height() const = 0;
++	virtual void paint(QPainter &p, int width) = 0;
++};
++
++class LoadingLine final : public LoadingElement {
++public:
++	LoadingLine(int thickness, int skip, const QColor &color);
++
++	[[nodiscard]] int height() const override;
++	void paint(QPainter &p, int width) override;
++
++private:
++	const int _thickness;
++	const int _skip;
++	const QColor _color;
++
++};
++
+ object_ptr<Ui::RpWidget> CreateLoadingTextWidget(
+ 	not_null<Ui::RpWidget*> parent,
+ 	const style::TextStyle &st,
 diff --git a/Telegram/SourceFiles/ui/effects/premium.style b/Telegram/SourceFiles/ui/effects/premium.style
 index 53784f0..04777a3 100644
 --- a/Telegram/SourceFiles/ui/effects/premium.style
@@ -68566,6 +68644,81 @@ index b1e6887..9656812 100644
  			: reminder
  			? tr::lng_notification_reminder(tr::now, tr::marked)
  			: topicWithChat();
+diff --git a/Telegram/SourceFiles/window/themes/window_themes_embedded.cpp b/Telegram/SourceFiles/window/themes/window_themes_embedded.cpp
+index 5d7145c..f08cd80 100644
+--- a/Telegram/SourceFiles/window/themes/window_themes_embedded.cpp
++++ b/Telegram/SourceFiles/window/themes/window_themes_embedded.cpp
+@@ -12,6 +12,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "storage/serialize_common.h"
+ #include "core/application.h"
+ #include "core/core_settings.h"
++#include "ui/chat/chat_theme.h"
+ #include "ui/style/style_palette_colorizer.h"
+ #include "window/themes/window_theme.h"
+ 
+@@ -375,6 +376,38 @@ Fn<void(style::palette&)> PrepareCurrentPaletteCallback() {
+ 	};
+ }
+ 
++Ui::ChatThemeBackground PrepareDefaultBackground(bool dark) {
++	if (!dark) {
++		const auto paper = Data::DefaultWallPaper();
++		return Ui::PrepareBackgroundImage({
++			.path = u":/gui/art/background.tgv"_q,
++			.gzipSvg = true,
++			.colors = paper.backgroundColors(),
++			.isPattern = true,
++			.patternOpacity = paper.patternOpacity(),
++			.generateGradient = true,
++			.gradientRotation = paper.gradientRotation(),
++		});
++	}
++	auto instance = Instance();
++	const auto loaded = LoadFromFile(
++		kNightBaseFile.utf16(),
++		&instance,
++		nullptr,
++		nullptr,
++		style::colorizer());
++	Assert(loaded);
++	auto prepared = Ui::PreprocessBackgroundImage(
++		std::move(instance.background));
++	prepared.setDevicePixelRatio(style::DevicePixelRatio());
++	return {
++		.prepared = prepared,
++		.preparedForTiled = Ui::PrepareImageForTiled(prepared),
++		.colorForFill = Ui::CalculateImageMonoColor(prepared),
++		.tile = instance.tiled,
++	};
++}
++
+ QByteArray AccentColors::serialize() const {
+ 	auto result = QByteArray();
+ 	if (_data.empty()) {
+diff --git a/Telegram/SourceFiles/window/themes/window_themes_embedded.h b/Telegram/SourceFiles/window/themes/window_themes_embedded.h
+index fd0a9ba..fa794e8 100644
+--- a/Telegram/SourceFiles/window/themes/window_themes_embedded.h
++++ b/Telegram/SourceFiles/window/themes/window_themes_embedded.h
+@@ -11,6 +11,10 @@ namespace style {
+ struct colorizer;
+ } // namespace style
+ 
++namespace Ui {
++struct ChatThemeBackground;
++} // namespace Ui
++
+ namespace Window {
+ namespace Theme {
+ 
+@@ -65,5 +69,8 @@ void Colorize(
+ 	std::optional<QColor> accent);
+ [[nodiscard]] Fn<void(style::palette&)> PrepareCurrentPaletteCallback();
+ 
++// Chat background paired with the PreparePaletteCallback palette.
++[[nodiscard]] Ui::ChatThemeBackground PrepareDefaultBackground(bool dark);
++
+ } // namespace Theme
+ } // namespace Window
 diff --git a/Telegram/SourceFiles/window/window_main_menu.cpp b/Telegram/SourceFiles/window/window_main_menu.cpp
 index 642947a..70b22c7 100644
 --- a/Telegram/SourceFiles/window/window_main_menu.cpp
