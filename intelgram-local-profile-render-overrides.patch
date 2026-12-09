@@ -52402,6 +52402,18 @@ index 490737b..9928818 100644
  }
  
  } // namespace HistoryView
+diff --git a/Telegram/SourceFiles/history/view/history_view_element.h b/Telegram/SourceFiles/history/view/history_view_element.h
+index b7ac750..6348eb9 100644
+--- a/Telegram/SourceFiles/history/view/history_view_element.h
++++ b/Telegram/SourceFiles/history/view/history_view_element.h
+@@ -83,6 +83,7 @@ enum class Context : char {
+ 	ScheduledTopic,
+ 	ChatPreview,
+ 	WelcomeMessages,
++	MediaEditor,
+ };
+ 
+ enum class OnlyEmojiAndSpaces : char {
 diff --git a/Telegram/SourceFiles/history/view/history_view_list_widget.cpp b/Telegram/SourceFiles/history/view/history_view_list_widget.cpp
 index 41d3d0a..dd55ee4 100644
 --- a/Telegram/SourceFiles/history/view/history_view_list_widget.cpp
@@ -52454,7 +52466,7 @@ index 41d3d0a..dd55ee4 100644
  		Payments::ShowPaidReactionDetails(
  			controller(),
 diff --git a/Telegram/SourceFiles/history/view/history_view_message.cpp b/Telegram/SourceFiles/history/view/history_view_message.cpp
-index 9c0462e..6d3c117 100644
+index 9c0462e..4e2a155 100644
 --- a/Telegram/SourceFiles/history/view/history_view_message.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_message.cpp
 @@ -7,6 +7,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -52474,7 +52486,15 @@ index 9c0462e..6d3c117 100644
  			fromNameUpdated(g.width());
  		}
  		const auto simple = Ui::SimpleBubble{
-@@ -5580,11 +5581,11 @@ void Message::validateFromNameText(PeerData *from) const {
+@@ -3942,6 +3943,7 @@ bool Message::hasFromPhoto() const {
+ 	case Context::History:
+ 	case Context::ChatPreview:
+ 	case Context::TTLViewer:
++	case Context::MediaEditor:
+ 	case Context::Pinned:
+ 	case Context::Replies:
+ 	case Context::SavedSublist:
+@@ -5580,11 +5582,11 @@ void Message::validateFromNameText(PeerData *from) const {
  		return;
  	}
  	const auto version = from->nameVersion();
@@ -52488,6 +52508,14 @@ index 9c0462e..6d3c117 100644
  			Ui::NameTextOptions());
  	}
  	if (from->isPremium()
+@@ -5851,6 +5853,7 @@ bool Message::hasFromName() const {
+ 	case Context::History:
+ 	case Context::ChatPreview:
+ 	case Context::TTLViewer:
++	case Context::MediaEditor:
+ 	case Context::Pinned:
+ 	case Context::Replies:
+ 	case Context::SavedSublist:
 diff --git a/Telegram/SourceFiles/history/view/history_view_reply.cpp b/Telegram/SourceFiles/history/view/history_view_reply.cpp
 index 8ac7151..fd632db 100644
 --- a/Telegram/SourceFiles/history/view/history_view_reply.cpp
