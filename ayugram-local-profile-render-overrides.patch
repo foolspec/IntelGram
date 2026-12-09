@@ -36581,7 +36581,7 @@ index 0000000..7008c81
 +
 +} // namespace Editor
 diff --git a/Telegram/SourceFiles/editor/editor_paint.cpp b/Telegram/SourceFiles/editor/editor_paint.cpp
-index 1caa770..9a8c623 100644
+index 1caa770..7b81571 100644
 --- a/Telegram/SourceFiles/editor/editor_paint.cpp
 +++ b/Telegram/SourceFiles/editor/editor_paint.cpp
 @@ -7,26 +7,59 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -37038,7 +37038,7 @@ index 1caa770..9a8c623 100644
  	const auto urls = Core::ReadMimeUrls(data);
  	if (urls.size() == 1 && urls.front().isLocalFile()) {
  		readMediaFile(
-@@ -579,22 +865,350 @@ void Paint::handleMimeData(const QMimeData *data) {
+@@ -579,22 +865,351 @@ void Paint::handleMimeData(const QMimeData *data) {
  			QByteArray());
  	} else if (auto read = Core::ReadMimeImage(data)) {
  		addMedia({ .image = std::move(read.image) });
@@ -37290,6 +37290,7 @@ index 1caa770..9a8c623 100644
 +		.parent = this,
 +		.config = Ui::ResolveMapsConfig(session),
 +		.chooseLabel = tr::lng_stories_location_add(),
++		.session = session,
 +		.callback = crl::guard(this, [=](Data::InputVenue venue) {
 +			const auto point = Data::LocationPoint::FromCoordinates(
 +				venue.lat,
@@ -37394,7 +37395,7 @@ index 1caa770..9a8c623 100644
  }
  
  void Paint::choosePhotoFile() {
-@@ -615,9 +1229,52 @@ void Paint::choosePhotoFile() {
+@@ -615,9 +1230,52 @@ void Paint::choosePhotoFile() {
  		crl::guard(this, callback));
  }
  
@@ -37448,7 +37449,7 @@ index 1caa770..9a8c623 100644
  		|| (media.video() && !_composeAnimated)
  		|| !Ui::ValidateThumbDimensions(image.width(), image.height())) {
  		_controllers->show->showBox(
-@@ -632,14 +1289,390 @@ void Paint::addMedia(Storage::PhotoEditorMedia &&media) {
+@@ -632,14 +1290,390 @@ void Paint::addMedia(Storage::PhotoEditorMedia &&media) {
  
  void Paint::addVideoItem(Storage::PhotoEditorMedia &&media) {
  	const auto data = mediaItemData(media.image.size());
@@ -37842,7 +37843,7 @@ index 1caa770..9a8c623 100644
  }
  
  void Paint::addImageItem(QImage &&image) {
-@@ -651,7 +1684,8 @@ void Paint::addImageItem(QImage &&image) {
+@@ -651,7 +1685,8 @@ void Paint::addImageItem(QImage &&image) {
  			Qt::KeepAspectRatio,
  			Qt::SmoothTransformation);
  	}
@@ -37852,7 +37853,7 @@ index 1caa770..9a8c623 100644
  	addMediaItem(std::make_shared<ItemImage>(
  		Ui::PixmapFromImage(std::move(image)),
  		data));
-@@ -661,11 +1695,41 @@ void Paint::addMediaItem(std::shared_ptr<ItemBase> item) {
+@@ -661,11 +1696,41 @@ void Paint::addMediaItem(std::shared_ptr<ItemBase> item) {
  	disarmShapeTool();
  	_scene->addItem(item);
  	_scene->clearSelection();
@@ -37896,7 +37897,7 @@ index 1caa770..9a8c623 100644
  void Paint::paintImage(QPainter &p, const QPixmap &image) const {
  	if (_view->geometry().isEmpty()) {
  		return;
-@@ -687,7 +1751,7 @@ void Paint::resetView() {
+@@ -687,7 +1752,7 @@ void Paint::resetView() {
  	_transform.userZoom = kMinCanvasZoom;
  	updateViewGeometry();
  	applyViewTransform();
@@ -37905,7 +37906,7 @@ index 1caa770..9a8c623 100644
  	if (const auto parent = parentWidget()) {
  		parent->update(geometry());
  	}
-@@ -696,20 +1760,38 @@ void Paint::resetView() {
+@@ -696,20 +1761,38 @@ void Paint::resetView() {
  ItemBase::Data Paint::itemBaseData() const {
  	const auto s = _scene->sceneRect().toRect().size();
  	const auto size = std::min(s.width(), s.height()) / 2;
@@ -37948,7 +37949,7 @@ index 1caa770..9a8c623 100644
  ItemBase::Data Paint::mediaItemData(QSize mediaSize) const {
  	auto result = itemBaseData();
  	if (mediaSize.isEmpty()) {
-@@ -761,10 +1843,12 @@ bool Paint::eventFilter(QObject *obj, QEvent *e) {
+@@ -761,10 +1844,12 @@ bool Paint::eventFilter(QObject *obj, QEvent *e) {
  			return true;
  		}
  		const auto step = delta / float64(QWheelEvent::DefaultDeltasPerStep);
