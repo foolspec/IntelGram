@@ -26469,10 +26469,18 @@ index b944a76..b858773 100644
  	base::flat_map<not_null<PeerData*>, RecentState> _pendingPeerRecentState;
  	mtpRequestId _readTillsRequestId = 0;
 diff --git a/Telegram/SourceFiles/data/data_story.cpp b/Telegram/SourceFiles/data/data_story.cpp
-index deb5afa..65908eb 100644
+index deb5afa..01b996f 100644
 --- a/Telegram/SourceFiles/data/data_story.cpp
 +++ b/Telegram/SourceFiles/data/data_story.cpp
-@@ -238,6 +238,47 @@ using UpdateFlag = StoryUpdate::Flag;
+@@ -12,6 +12,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "data/data_document.h"
+ #include "data/data_changes.h"
+ #include "data/data_channel.h"
++#include "data/data_chat.h"
+ #include "data/data_file_origin.h"
+ #include "data/data_media_preload.h"
+ #include "data/data_photo.h"
+@@ -238,6 +239,47 @@ using UpdateFlag = StoryUpdate::Flag;
  	return nullptr;
  }
  
@@ -26520,7 +26528,7 @@ index deb5afa..65908eb 100644
  } // namespace
  
  Story::Story(
-@@ -321,6 +362,10 @@ DocumentData *Story::document() const {
+@@ -321,6 +363,10 @@ DocumentData *Story::document() const {
  	return result ? result->get() : nullptr;
  }
  
@@ -26531,7 +26539,7 @@ index deb5afa..65908eb 100644
  const std::shared_ptr<GroupCall> &Story::call() const {
  	const auto result = std::get_if<std::shared_ptr<GroupCall>>(
  		&_media.data);
-@@ -407,6 +452,16 @@ StoryPrivacy Story::privacy() const {
+@@ -407,6 +453,16 @@ StoryPrivacy Story::privacy() const {
  		: StoryPrivacy::Other;
  }
  
@@ -26548,7 +26556,7 @@ index deb5afa..65908eb 100644
  bool Story::forbidsForward() const {
  	return _noForwards;
  }
-@@ -706,6 +761,13 @@ void Story::applyFields(
+@@ -706,6 +762,13 @@ void Story::applyFields(
  		bool initial) {
  	_lastUpdateTime = now;
  
@@ -26562,7 +26570,7 @@ index deb5afa..65908eb 100644
  	const auto reaction = data.is_min()
  		? _sentReactionId
  		: data.vsent_reaction()
-@@ -724,6 +786,14 @@ void Story::applyFields(
+@@ -724,6 +787,14 @@ void Story::applyFields(
  		: StoryPrivacy::Other;
  	const auto noForwards = data.is_noforwards();
  	const auto out = data.is_min() ? _out : data.is_out();
@@ -26577,7 +26585,7 @@ index deb5afa..65908eb 100644
  	auto caption = TextWithEntities{
  		data.vcaption().value_or_empty(),
  		Api::EntitiesFromMTP(
-@@ -794,6 +864,8 @@ void Story::applyFields(
+@@ -794,6 +865,8 @@ void Story::applyFields(
  	_privacyCloseFriends = (privacy == StoryPrivacy::CloseFriends);
  	_privacyContacts = (privacy == StoryPrivacy::Contacts);
  	_privacySelectedContacts = (privacy == StoryPrivacy::SelectedContacts);
@@ -26586,7 +26594,7 @@ index deb5afa..65908eb 100644
  	_edited = edited;
  	_inProfile = inProfile;
  	_noForwards = noForwards;
-@@ -825,6 +897,7 @@ void Story::applyFields(
+@@ -825,6 +898,7 @@ void Story::applyFields(
  
  	const auto changed = editedChanged
  		|| captionChanged
