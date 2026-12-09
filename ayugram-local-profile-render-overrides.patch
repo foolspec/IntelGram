@@ -28068,7 +28068,7 @@ index 0b2e9b4..a717447 100644
  	}
  	return _name;
 diff --git a/Telegram/SourceFiles/dialogs/dialogs_widget.cpp b/Telegram/SourceFiles/dialogs/dialogs_widget.cpp
-index 2e76757..cdb9107 100644
+index 2e76757..24e1332 100644
 --- a/Telegram/SourceFiles/dialogs/dialogs_widget.cpp
 +++ b/Telegram/SourceFiles/dialogs/dialogs_widget.cpp
 @@ -36,6 +36,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -28099,7 +28099,15 @@ index 2e76757..cdb9107 100644
  #include "api/api_authorizations.h"
  #include "api/api_chat_filters.h"
  #include "apiwrap.h"
-@@ -177,6 +181,31 @@ struct IdSearchQuery {
+@@ -100,6 +104,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "styles/style_chat_helpers.h"
+ #include "styles/style_dialogs_widget.h"
+ #include "styles/style_info.h"
++#include "styles/style_menu_icons.h"
+ #include "styles/style_window.h"
+ #include "base/qt/qt_common_adapters.h"
+ 
+@@ -177,6 +182,31 @@ struct IdSearchQuery {
  	return {};
  }
  
@@ -28131,7 +28139,7 @@ index 2e76757..cdb9107 100644
  base::options::toggle OptionForumHideChatsList({
  	.id = kOptionForumHideChatsList,
  	.name = "Hide chat list in forums",
-@@ -482,6 +511,9 @@ Widget::Widget(
+@@ -482,6 +512,9 @@ Widget::Widget(
  , _lockUnlock(
  	_searchControls,
  	object_ptr<Ui::IconButton>(this, st::dialogsLock))
@@ -28141,7 +28149,7 @@ index 2e76757..cdb9107 100644
  , _scroll(this)
  , _scrollToTop(_scroll, st::dialogsToUp)
  , _stories((_layout != Layout::Child)
-@@ -527,6 +559,7 @@ Widget::Widget(
+@@ -527,6 +560,7 @@ Widget::Widget(
  	}, _innerList->lifetime());
  	_scrollToTop->raise();
  	_lockUnlock->toggle(false, anim::type::instant);
@@ -28149,7 +28157,7 @@ index 2e76757..cdb9107 100644
  
  	_inner->updated(
  	) | rpl::on_next([=] {
-@@ -750,6 +783,7 @@ Widget::Widget(
+@@ -750,6 +784,7 @@ Widget::Widget(
  		lockUnlock->setIconOverride(nullptr);
  	});
  
@@ -28157,7 +28165,7 @@ index 2e76757..cdb9107 100644
  	setupMainMenuToggle();
  	setupShortcuts();
  	if (_stories) {
-@@ -1772,6 +1806,52 @@ void Widget::setupMainMenuToggle() {
+@@ -1772,6 +1807,52 @@ void Widget::setupMainMenuToggle() {
  	}, _mainMenu.toggle->lifetime());
  }
  
@@ -28210,7 +28218,7 @@ index 2e76757..cdb9107 100644
  void Widget::setupStories() {
  	// AyuGram disableStories
  	const auto &settings = AyuSettings::getInstance();
-@@ -1846,7 +1926,23 @@ void Widget::setupStories() {
+@@ -1846,7 +1927,23 @@ void Widget::setupStories() {
  
  	_stories->clicks(
  	) | rpl::on_next([=](uint64 id) {
@@ -28235,7 +28243,7 @@ index 2e76757..cdb9107 100644
  	}, lifetime());
  
  	_stories->showMenuRequests(
-@@ -1854,6 +1950,11 @@ void Widget::setupStories() {
+@@ -1854,6 +1951,11 @@ void Widget::setupStories() {
  		FillSourceMenu(controller(), request);
  	}, lifetime());
  
@@ -28247,7 +28255,7 @@ index 2e76757..cdb9107 100644
  	_stories->loadMoreRequests(
  	) | rpl::on_next([=] {
  		session().data().stories().loadMore(currentSource());
-@@ -2053,9 +2154,6 @@ void Widget::updateControlsVisibility(bool fast) {
+@@ -2053,9 +2155,6 @@ void Widget::updateControlsVisibility(bool fast) {
  }
  
  void Widget::updateLockUnlockPosition() {
@@ -28257,7 +28265,7 @@ index 2e76757..cdb9107 100644
  	const auto stories = (_stories && !_stories->isHidden())
  		? _stories->collapsedGeometryCurrent()
  		: Stories::List::CollapsedGeometry();
-@@ -2063,6 +2161,15 @@ void Widget::updateLockUnlockPosition() {
+@@ -2063,6 +2162,15 @@ void Widget::updateLockUnlockPosition() {
  	const auto right = stories.geometry.isEmpty()
  		? simple
  		: anim::interpolate(stories.geometry.x(), simple, stories.expanded);
@@ -28273,7 +28281,7 @@ index 2e76757..cdb9107 100644
  	_lockUnlock->move(
  		right - _lockUnlock->width(),
  		st::dialogsFilterPadding.y());
-@@ -3192,6 +3299,15 @@ bool Widget::search(bool inCache, SearchRequestDelay delay) {
+@@ -3192,6 +3300,15 @@ bool Widget::search(bool inCache, SearchRequestDelay delay) {
  		.start = true,
  		.peer = (inPeer != nullptr),
  	};
@@ -28289,7 +28297,7 @@ index 2e76757..cdb9107 100644
  	if (trimmed.isEmpty() && !fromPeer && inTags.empty()) {
  		cancelSearchRequest();
  
-@@ -3216,6 +3332,72 @@ bool Widget::search(bool inCache, SearchRequestDelay delay) {
+@@ -3216,6 +3333,72 @@ bool Widget::search(bool inCache, SearchRequestDelay delay) {
  		_api.request(base::take(_topicSearchRequest)).cancel();
  		peerSearchReceived({});
  		return true;
@@ -28362,7 +28370,7 @@ index 2e76757..cdb9107 100644
  	} else if (inCache) {
  		const auto success = _singleMessageSearch.lookup(query, [=] {
  			searchRequested(delay);
-@@ -3353,53 +3535,10 @@ bool Widget::search(bool inCache, SearchRequestDelay delay) {
+@@ -3353,53 +3536,10 @@ bool Widget::search(bool inCache, SearchRequestDelay delay) {
  		_topicSearchFull = true;
  	}
  
@@ -28420,7 +28428,7 @@ index 2e76757..cdb9107 100644
  	}
  
  	return result;
-@@ -3868,6 +4007,18 @@ void Widget::peerSearchReceived(Api::PeerSearchResult result) {
+@@ -3868,6 +4008,18 @@ void Widget::peerSearchReceived(Api::PeerSearchResult result) {
  	update();
  }
  
@@ -28439,7 +28447,7 @@ index 2e76757..cdb9107 100644
  void Widget::searchApplyEmpty(
  		SearchRequestType type,
  		not_null<SearchProcessState*> process) {
-@@ -3923,6 +4074,10 @@ void Widget::dragMoveEvent(QDragMoveEvent *e) {
+@@ -3923,6 +4075,10 @@ void Widget::dragMoveEvent(QDragMoveEvent *e) {
  		const auto thread = _suggestions
  			? _suggestions->updateFromParentDrag(global)
  			: _inner->updateFromParentDrag(global);
@@ -28450,7 +28458,7 @@ index 2e76757..cdb9107 100644
  		e->setDropAction(thread ? Qt::CopyAction : Qt::IgnoreAction);
  	} else {
  		if (_dragForward) {
-@@ -3932,11 +4087,61 @@ void Widget::dragMoveEvent(QDragMoveEvent *e) {
+@@ -3932,11 +4088,61 @@ void Widget::dragMoveEvent(QDragMoveEvent *e) {
  			_suggestions->dragLeft();
  		}
  		_inner->dragLeft();
@@ -28513,7 +28521,7 @@ index 2e76757..cdb9107 100644
  void Widget::dragLeaveEvent(QDragLeaveEvent *e) {
  	if (_dragForward) {
  		updateDragInScroll(false);
-@@ -3947,6 +4152,10 @@ void Widget::dragLeaveEvent(QDragLeaveEvent *e) {
+@@ -3947,6 +4153,10 @@ void Widget::dragLeaveEvent(QDragLeaveEvent *e) {
  		_suggestions->dragLeft();
  	}
  	_inner->dragLeft();
@@ -28524,7 +28532,7 @@ index 2e76757..cdb9107 100644
  	e->accept();
  }
  
-@@ -3963,7 +4172,19 @@ void Widget::updateDragInScroll(bool inScroll) {
+@@ -3963,7 +4173,19 @@ void Widget::updateDragInScroll(bool inScroll) {
  
  void Widget::dropEvent(QDropEvent *e) {
  	_chooseByDragTimer.cancel();
@@ -28545,7 +28553,7 @@ index 2e76757..cdb9107 100644
  		const auto globalPosition = mapToGlobal(e->pos());
  		const auto thread = _suggestions
  			? _suggestions->updateFromParentDrag(globalPosition)
-@@ -3980,6 +4201,25 @@ void Widget::dropEvent(QDropEvent *e) {
+@@ -3980,6 +4202,25 @@ void Widget::dropEvent(QDropEvent *e) {
  			controller()->widget()->raise();
  			controller()->widget()->activateWindow();
  		}
@@ -28571,7 +28579,7 @@ index 2e76757..cdb9107 100644
  	}
  }
  
-@@ -4589,6 +4829,28 @@ void Widget::updateLockUnlockVisibility(anim::type animated) {
+@@ -4589,6 +4830,28 @@ void Widget::updateLockUnlockVisibility(anim::type animated) {
  		}
  		updateControlsGeometry();
  	}
@@ -66635,6 +66643,44 @@ index 0000000..59691ae
 +audioDiscRingDuration: 120;
 +audioDiscIcon: icon {{ "photo_editor/widget_music", mediaviewPipControlsFg }};
 +audioDiscIconOver: icon {{ "photo_editor/widget_music", mediaviewPipControlsFgOver }};
+diff --git a/Telegram/SourceFiles/ui/controls/button_context_menu.cpp b/Telegram/SourceFiles/ui/controls/button_context_menu.cpp
+index 83cd5f9..876563c 100644
+--- a/Telegram/SourceFiles/ui/controls/button_context_menu.cpp
++++ b/Telegram/SourceFiles/ui/controls/button_context_menu.cpp
+@@ -40,7 +40,8 @@ void KeepHoveredWhileShown(
+ void SetupButtonContextMenu(
+ 		not_null<RippleButton*> button,
+ 		not_null<const style::PopupMenu*> st,
+-		Fn<void(not_null<PopupMenu*>)> fill) {
++		Fn<void(not_null<PopupMenu*>)> fill,
++		Fn<QPoint(not_null<PopupMenu*>)> position) {
+ 	Expects(fill != nullptr);
+ 
+ 	const auto state = button->lifetime().make_state<State>();
+@@ -68,7 +69,9 @@ void SetupButtonContextMenu(
+ 					Qt::NoButton);
+ 			}
+ 		});
+-		state->menu->popup(QCursor::pos());
++		state->menu->popup(position
++			? position(state->menu.get())
++			: QCursor::pos());
+ 	}, button->lifetime());
+ }
+ 
+diff --git a/Telegram/SourceFiles/ui/controls/button_context_menu.h b/Telegram/SourceFiles/ui/controls/button_context_menu.h
+index d13755c..784d1b2 100644
+--- a/Telegram/SourceFiles/ui/controls/button_context_menu.h
++++ b/Telegram/SourceFiles/ui/controls/button_context_menu.h
+@@ -23,6 +23,7 @@ void KeepHoveredWhileShown(
+ void SetupButtonContextMenu(
+ 	not_null<RippleButton*> button,
+ 	not_null<const style::PopupMenu*> st,
+-	Fn<void(not_null<PopupMenu*>)> fill);
++	Fn<void(not_null<PopupMenu*>)> fill,
++	Fn<QPoint(not_null<PopupMenu*>)> position = nullptr);
+ 
+ } // namespace Ui
 diff --git a/Telegram/SourceFiles/ui/controls/keys_legend.cpp b/Telegram/SourceFiles/ui/controls/keys_legend.cpp
 new file mode 100644
 index 0000000..fd71323
