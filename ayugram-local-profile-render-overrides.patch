@@ -62503,7 +62503,7 @@ index 5691c34..a778618 100644
  
  	const auto badge = Ui::CreateChild<Ui::RpWidget>(button.get());
 diff --git a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
-index bffdc9f..e524f43 100644
+index bffdc9f..84c9fcc 100644
 --- a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 +++ b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 @@ -12,6 +12,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -65434,11 +65434,11 @@ index bffdc9f..e524f43 100644
 +			const auto cy = rect.center().y();
 +			p.setBrush(QColor(0xFF, 0xFF, 0xFF));
 +			p.drawEllipse(QRect(cx - 9, cy - 5, 16, 10));
-+			const auto tail = QPolygonF{
++			const auto tail = QPolygonF(QVector<QPointF>{
 +				QPointF(cx + 6, cy),
 +				QPointF(cx + 13, cy - 6),
 +				QPointF(cx + 13, cy + 6),
-+			};
++			});
 +			p.drawPolygon(tail);
 +			p.setBrush(QColor(0x7F, 0xB3, 0xD5));
 +			p.drawEllipse(QRect(cx - 5, cy - 2, 3, 3));
@@ -65475,12 +65475,12 @@ index bffdc9f..e524f43 100644
 +			p.setBrush(QColor(0xFF, 0xFF, 0xFF));
 +			const auto cx = rect.center().x();
 +			const auto cy = rect.center().y();
-+			const auto diamond = QPolygonF{
++			const auto diamond = QPolygonF(QVector<QPointF>{
 +				QPointF(cx, cy - 10),
 +				QPointF(cx + 8, cy),
 +				QPointF(cx, cy + 10),
 +				QPointF(cx - 8, cy),
-+			};
++			});
 +			p.drawPolygon(diamond);
 +			break;
 +		}
@@ -65490,14 +65490,14 @@ index bffdc9f..e524f43 100644
 +			p.setBrush(QColor(0xFF, 0xFF, 0xFF));
 +			const auto cx = rect.center().x();
 +			const auto cy = rect.center().y();
-+			const auto bolt = QPolygonF{
++			const auto bolt = QPolygonF(QVector<QPointF>{
 +				QPointF(cx + 3, cy - 11),
 +				QPointF(cx - 6, cy + 1),
 +				QPointF(cx - 1, cy + 1),
 +				QPointF(cx - 3, cy + 11),
 +				QPointF(cx + 6, cy - 1),
 +				QPointF(cx + 1, cy - 1),
-+			};
++			});
 +			p.drawPolygon(bolt);
 +			break;
 +		}
