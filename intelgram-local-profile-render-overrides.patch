@@ -1807,7 +1807,7 @@ literal 0
 HcmV?d00001
 
 diff --git a/Telegram/Resources/langs/lang.strings b/Telegram/Resources/langs/lang.strings
-index 7f49208..0f82f55 100644
+index 7f49208..22d92e1 100644
 --- a/Telegram/Resources/langs/lang.strings
 +++ b/Telegram/Resources/langs/lang.strings
 @@ -1908,10 +1908,13 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -2129,7 +2129,7 @@ index 7f49208..0f82f55 100644
  "ayu_CategoriesHeader" = "Categories";
  "ayu_SupportHeader" = "Support";
  "ayu_SupportDescription1" = "Support Development";
-@@ -8878,8 +9094,314 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -8878,8 +9094,317 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "ayu_SupportBoxReceiveBadgeInfo" = "After payment verification, you will receive a unique badge that will be displayed on your profile and visible to other users.";
  "ayu_CrashReporting" = "Crash Reporting";
  "ayu_CrashReportingDescription" = "When this option is enabled, you'll be prompted to send a report after the app crashes. You can decide whether to send it or not.";
@@ -2279,16 +2279,19 @@ index 7f49208..0f82f55 100644
 +"ayu_LocalWaltMiniMegapotTitle" = "Megapot";
 +"ayu_LocalWaltMiniMegapotJackpot" = "Jackpot";
 +"ayu_LocalWaltMiniMegapotDrawIn" = "Next draw in {time}";
-+"ayu_LocalWaltMiniMegapotBuy" = "Buy {count} tickets · {cost}";
++"ayu_LocalWaltMiniMegapotBuy#one" = "Buy {count} ticket · {cost}";
++"ayu_LocalWaltMiniMegapotBuy#other" = "Buy {count} tickets · {cost}";
 +"ayu_LocalWaltMiniMegapotClaim" = "Claim";
 +"ayu_LocalWaltMiniMegapotDraws" = "Draws {date}";
 +"ayu_LocalWaltMiniMegapotDrawn" = "Winning {numbers} · {matches} matches";
 +"ayu_LocalWaltMiniMegapotWon" = "Won {prize}";
 +"ayu_LocalWaltMiniMegapotGuaranteed" = "Guaranteed Prize";
 +"ayu_LocalWaltMiniMegapotClaimed" = "Claimed";
-+"ayu_LocalWaltMiniMegapotBuyNote" = "Megapot · {count} tickets";
++"ayu_LocalWaltMiniMegapotBuyNote#one" = "Megapot · {count} ticket";
++"ayu_LocalWaltMiniMegapotBuyNote#other" = "Megapot · {count} tickets";
 +"ayu_LocalWaltMiniMegapotClaimNote" = "Megapot winnings";
-+"ayu_LocalWaltMiniMegapotBought" = "Bought {count} Megapot tickets.";
++"ayu_LocalWaltMiniMegapotBought#one" = "Bought {count} Megapot ticket.";
++"ayu_LocalWaltMiniMegapotBought#other" = "Bought {count} Megapot tickets.";
 +"ayu_LocalWaltMiniMegapotClaimedToast" = "Claimed {amount} from Megapot.";
 +"ayu_LocalWaltMiniTodayAt" = "Today at {time}";
 +"ayu_LocalWaltMiniYesterdayAt" = "Yesterday at {time}";
@@ -2445,7 +2448,7 @@ index 7f49208..0f82f55 100644
  "ayu_DisableColorfulCover" = "Disable adaptive color";
  "ayu_EnableColorfulCover" = "Enable adaptive color";
  "ayu_CustomizationHeader" = "Customization";
-@@ -8938,14 +9460,14 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -8938,14 +9463,14 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "ayu_SettingsBiggerWindow" = "Bigger Window";
  "ayu_SettingsIncreaseWebviewHeight" = "Increase Content Height";
  "ayu_SettingsIncreaseWebviewWidth" = "Increase Content Width";
@@ -2462,7 +2465,7 @@ index 7f49208..0f82f55 100644
  "ayu_ImportDataDescription" = "It will replace the current database.";
  "ayu_ImportDataConfirm" = "Yes, replace existing";
  "ayu_ImportDataCancel" = "No, close window";
-@@ -9012,7 +9534,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -9012,7 +9537,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "ayu_FiltersClearPopupAltActionText" = "Clear unknown";
  "ayu_AppIconHeader" = "App Icon";
  "ayu_IconDefault" = "Default";
@@ -2471,7 +2474,7 @@ index 7f49208..0f82f55 100644
  "ayu_IconDiscord" = "Discord";
  "ayu_IconSpotify" = "Spotify";
  "ayu_IconExtera" = "extera";
-@@ -9022,8 +9544,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -9022,8 +9547,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "ayu_IconAyuTyan" = "AyuTyan";
  "ayu_WALMode" = "Enable WAL mode";
  "ayu_PushNotificationCount" = "FCM notifications received";
@@ -2482,7 +2485,7 @@ index 7f49208..0f82f55 100644
  "ayu_TelegramCacheDatabase" = "Telegram Messages Database";
  "ayu_ConfirmationsTitle" = "Send Confirmations";
  "ayu_StickerConfirmation" = "Stickers";
-@@ -9098,9 +9620,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -9098,9 +9623,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "ayu_SuggestGhostModeStoryText" = "Do you want to enable **Ghost Mode** before viewing the story?";
  "ayu_SuggestGhostModeStoryActionTextYes" = "Yes";
  "ayu_SuggestGhostModeStoryActionTextNo" = "No";
@@ -2494,7 +2497,7 @@ index 7f49208..0f82f55 100644
  "ayu_HideNextViewsDescriptionAyu" = "Hide my views forever, until Ghost Mode is disabled.";
  "ayu_EnableGhostModeStories" = "Enable Ghost Mode";
  "ayu_GhostModeIsActive" = "Ghost Mode is Active";
-@@ -9165,29 +9687,156 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -9165,29 +9690,156 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "ayu_ContextCopyID" = "Copy ID";
  "ayu_IDCopiedToast" = "ID copied to clipboard.";
  "ayu_ContextHideMessage" = "Hide";
@@ -62492,7 +62495,7 @@ index 5691c34..a778618 100644
  
  	const auto badge = Ui::CreateChild<Ui::RpWidget>(button.get());
 diff --git a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
-index bffdc9f..f01f1e6 100644
+index bffdc9f..9b321a2 100644
 --- a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 +++ b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 @@ -12,6 +12,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -66794,7 +66797,7 @@ index bffdc9f..f01f1e6 100644
 +			tr::ayu_LocalWaltMiniMegapotBuy(
 +				tr::now,
 +				lt_count,
-+				QString::number(_megapotCount),
++				_megapotCount,
 +				lt_cost,
 +				FormatSwapAmount(
 +					_megapotCount * 1. / gramPrice())
@@ -67445,14 +67448,14 @@ index bffdc9f..f01f1e6 100644
 +			.note = tr::ayu_LocalWaltMiniMegapotBuyNote(
 +				tr::now,
 +				lt_count,
-+				QString::number(_megapotCount)),
++				_megapotCount),
 +			.amountText = u"-"_q + FormatSwapAmount(cost)
 +				+ u" GRAM"_q,
 +		});
 +		_controller->showToast(tr::ayu_LocalWaltMiniMegapotBought(
 +			tr::now,
 +			lt_count,
-+			QString::number(_megapotCount)));
++			_megapotCount));
 +		update();
 +	}
 +
