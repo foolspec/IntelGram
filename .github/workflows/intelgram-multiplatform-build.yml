@@ -62,7 +62,7 @@ env:
   SOURCE_TAG: v7.2.9
   RELEASE_NAME: AyuGram 7.2.9 & Security Fix
   RELEASE_SLUG: ayugram-7-2-9-security-fix
-  PATCH_SHA256: fa8526783ff5d7da170c3d8f5ebd31c0d70da36ca09bae5cb3c9281fb0969018
+  PATCH_SHA256: d963ccbca793d5b3562eebbf7340f3c25bf8eedbb09e6919a61ba4e32cf6c957
   LIB_UI_COMMIT: 5b377b7d252f831552854fcd9a23ca1a18cd50aa
   LIB_UI_REF: intelgram-liquid-bounce-729
 
