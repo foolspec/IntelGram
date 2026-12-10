@@ -41676,7 +41676,7 @@ index 3cb60f3..f6279f3 100644
  void ApplyShapeMask(QImage &image, const PhotoModifications &mods);
  
 diff --git a/Telegram/SourceFiles/editor/photo_editor_content.cpp b/Telegram/SourceFiles/editor/photo_editor_content.cpp
-index a7666d6..da7be5f 100644
+index a7666d6..cac2fd7 100644
 --- a/Telegram/SourceFiles/editor/photo_editor_content.cpp
 +++ b/Telegram/SourceFiles/editor/photo_editor_content.cpp
 @@ -7,19 +7,66 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -42386,7 +42386,7 @@ index a7666d6..da7be5f 100644
 +bool PhotoEditorContent::eventHook(QEvent *e) {
 +	if (canvasGesturesActive() && (e->type() == QEvent::NativeGesture)) {
 +		const auto gesture = static_cast<QNativeGestureEvent*>(e);
-+		const auto position = gesture->position().toPoint();
++		const auto position = gesture->pos().toPoint();
 +		const auto canvas = _imageMatrix.mapRect(_imageRect);
 +		if ((gesture->gestureType() == Qt::ZoomNativeGesture)
 +			&& canvas.contains(position)) {
@@ -44556,7 +44556,7 @@ index 5071283..4ee050f 100644
  };
 diff --git a/Telegram/SourceFiles/editor/scene/scene_draft.cpp b/Telegram/SourceFiles/editor/scene/scene_draft.cpp
 new file mode 100644
-index 0000000..a63b2f5
+index 0000000..c151102
 --- /dev/null
 +++ b/Telegram/SourceFiles/editor/scene/scene_draft.cpp
 @@ -0,0 +1,818 @@
@@ -45170,7 +45170,7 @@ index 0000000..a63b2f5
 +		quint32 type,
 +		const ItemBase::Placement &placement) {
 +	const auto feed = [&](const void *data, qsizetype size) {
-+		hash.addData(QByteArrayView(static_cast<const char*>(data), size));
++		hash.addData(QByteArray(static_cast<const char*>(data), int(size)));
 +	};
 +	feed(&type, sizeof(type));
 +	feed(&placement.position, sizeof(placement.position));
@@ -45190,9 +45190,9 @@ index 0000000..a63b2f5
 +	if (image.isNull()) {
 +		return;
 +	}
-+	const auto bytes = QByteArrayView(
++	const auto bytes = QByteArray(
 +		reinterpret_cast<const char*>(image.constBits()),
-+		image.sizeInBytes());
++		int(image.sizeInBytes()));
 +	hash.addData(bytes);
 +}
 +
@@ -45214,45 +45214,45 @@ index 0000000..a63b2f5
 +		if (item->type() == ItemSticker::Type) {
 +			const auto sticker = static_cast<ItemSticker*>(item.get());
 +			const auto id = quint64(sticker->sticker()->id);
-+			hash.addData(QByteArrayView(
++			hash.addData(QByteArray(
 +				reinterpret_cast<const char*>(&id),
-+				sizeof(id)));
++				int(sizeof(id))));
 +		} else if (item->type() == ItemText::Type) {
 +			const auto text = static_cast<ItemText*>(item.get());
 +			hash.addData(text->text().toUtf8());
 +			const auto color = text->color().rgba();
-+			hash.addData(QByteArrayView(
++			hash.addData(QByteArray(
 +				reinterpret_cast<const char*>(&color),
-+				sizeof(color)));
++				int(sizeof(color))));
 +			const auto fontSize = text->fontSize();
-+			hash.addData(QByteArrayView(
++			hash.addData(QByteArray(
 +				reinterpret_cast<const char*>(&fontSize),
-+				sizeof(fontSize)));
++				int(sizeof(fontSize))));
 +			const auto meta = std::array<quint8, 3>{
 +				quint8(text->textStyle()),
 +				quint8(text->typeface()),
 +				quint8(text->alignment()),
 +			};
-+			hash.addData(QByteArrayView(meta.data(), meta.size()));
++			hash.addData(QByteArray(meta.data(), int(meta.size())));
 +		} else if (item->type() == ItemShape::Type) {
 +			const auto shape = static_cast<ItemShape*>(item.get());
 +			const auto color = shape->color().rgba();
-+			hash.addData(QByteArrayView(
++			hash.addData(QByteArray(
 +				reinterpret_cast<const char*>(&color),
-+				sizeof(color)));
++				int(sizeof(color))));
 +			const auto meta = std::array<quint8, 2>{
 +				quint8(shape->shapeType()),
 +				quint8(shape->fill() ? 1 : 0),
 +			};
-+			hash.addData(QByteArrayView(meta.data(), meta.size()));
++			hash.addData(QByteArray(meta.data(), int(meta.size())));
 +			const auto stroke = shape->strokeWidth();
-+			hash.addData(QByteArrayView(
++			hash.addData(QByteArray(
 +				reinterpret_cast<const char*>(&stroke),
-+				sizeof(stroke)));
++				int(sizeof(stroke))));
 +			const auto bend = shape->bend();
-+			hash.addData(QByteArrayView(
++			hash.addData(QByteArray(
 +				reinterpret_cast<const char*>(&bend),
-+				sizeof(bend)));
++				int(sizeof(bend))));
 +		} else if (item->type() == ItemImage::Type) {
 +			FeedFingerprintImage(
 +				hash,
@@ -45268,28 +45268,28 @@ index 0000000..a63b2f5
 +				const auto fullId = history->fullId();
 +				const auto peer = quint64(fullId.peer.value);
 +				const auto msg = quint64(fullId.msg.bare);
-+				hash.addData(QByteArrayView(
++				hash.addData(QByteArray(
 +					reinterpret_cast<const char*>(&peer),
-+					sizeof(peer)));
-+				hash.addData(QByteArrayView(
++					int(sizeof(peer))));
++				hash.addData(QByteArray(
 +					reinterpret_cast<const char*>(&msg),
-+					sizeof(msg)));
++					int(sizeof(msg))));
 +			}
 +			const auto dark = message->dark();
 +			const auto darkState = dark ? quint8(*dark ? 2 : 1) : quint8(0);
-+			hash.addData(QByteArrayView(&darkState, sizeof(darkState)));
++			hash.addData(QByteArray(reinterpret_cast<const char*>(&darkState), int(sizeof(darkState))));
 +			if (const auto clip = message->videoClip()) {
 +				const auto trim = clip->trim();
 +				const auto volume = clip->volume();
-+				hash.addData(QByteArrayView(
++				hash.addData(QByteArray(
 +					reinterpret_cast<const char*>(&trim.from),
-+					sizeof(trim.from)));
-+				hash.addData(QByteArrayView(
++					int(sizeof(trim.from))));
++				hash.addData(QByteArray(
 +					reinterpret_cast<const char*>(&trim.till),
-+					sizeof(trim.till)));
-+				hash.addData(QByteArrayView(
++					int(sizeof(trim.till))));
++				hash.addData(QByteArray(
 +					reinterpret_cast<const char*>(&volume),
-+					sizeof(volume)));
++					int(sizeof(volume))));
 +			}
 +		} else if (item->type() == ItemVideo::Type) {
 +			const auto video = static_cast<ItemVideo*>(item.get());
@@ -45301,19 +45301,19 @@ index 0000000..a63b2f5
 +			const auto volume = clip->volume();
 +			const auto round = clip->source()->round ? quint8(1) : quint8(0);
 +			const auto duration = crl::time(clip->duration());
-+			hash.addData(QByteArrayView(
++			hash.addData(QByteArray(
 +				reinterpret_cast<const char*>(&trim.from),
-+				sizeof(trim.from)));
-+			hash.addData(QByteArrayView(
++				int(sizeof(trim.from))));
++			hash.addData(QByteArray(
 +				reinterpret_cast<const char*>(&trim.till),
-+				sizeof(trim.till)));
-+			hash.addData(QByteArrayView(
++				int(sizeof(trim.till))));
++			hash.addData(QByteArray(
 +				reinterpret_cast<const char*>(&volume),
-+				sizeof(volume)));
-+			hash.addData(QByteArrayView(
++				int(sizeof(volume))));
++			hash.addData(QByteArray(
 +				reinterpret_cast<const char*>(&duration),
-+				sizeof(duration)));
-+			hash.addData(QByteArrayView(&round, sizeof(round)));
++				int(sizeof(duration))));
++			hash.addData(QByteArray(reinterpret_cast<const char*>(&round), int(sizeof(round))));
 +		} else if (item->type() == ItemLink::Type) {
 +			const auto link = static_cast<ItemLink*>(item.get());
 +			hash.addData(link->link().url.toUtf8());
@@ -45324,11 +45324,11 @@ index 0000000..a63b2f5
 +			const auto &id = reaction->reaction();
 +			hash.addData(id.emoji().toUtf8());
 +			const auto custom = quint64(id.custom());
-+			hash.addData(QByteArrayView(
++			hash.addData(QByteArray(
 +				reinterpret_cast<const char*>(&custom),
-+				sizeof(custom)));
++				int(sizeof(custom))));
 +			const auto dark = reaction->dark() ? quint8(1) : quint8(0);
-+			hash.addData(QByteArrayView(&dark, sizeof(dark)));
++			hash.addData(QByteArray(reinterpret_cast<const char*>(&dark), int(sizeof(dark))));
 +		} else if (item->type() == ItemLocation::Type) {
 +			const auto location = static_cast<ItemLocation*>(item.get());
 +			const auto &data = location->location();
@@ -45342,13 +45342,13 @@ index 0000000..a63b2f5
 +			const auto &data = weather->weather();
 +			hash.addData(data.emoji.toUtf8());
 +			const auto celsius = data.celsius;
-+			hash.addData(QByteArrayView(
++			hash.addData(QByteArray(
 +				reinterpret_cast<const char*>(&celsius),
-+				sizeof(celsius)));
++				int(sizeof(celsius))));
 +			const auto color = data.color.rgba();
-+			hash.addData(QByteArrayView(
++			hash.addData(QByteArray(
 +				reinterpret_cast<const char*>(&color),
-+				sizeof(color)));
++				int(sizeof(color))));
 +		}
 +	}
 +	if (const auto audio = scene->audio()) {
@@ -45361,18 +45361,18 @@ index 0000000..a63b2f5
 +			qint64(audio->till),
 +			qint64(audio->content.size()),
 +		};
-+		hash.addData(QByteArrayView(
++		hash.addData(QByteArray(
 +			reinterpret_cast<const char*>(numbers.data()),
-+			sizeof(numbers)));
++			int(sizeof(numbers))));
 +		const auto volume = audio->volume;
-+		hash.addData(QByteArrayView(
++		hash.addData(QByteArray(
 +			reinterpret_cast<const char*>(&volume),
-+			sizeof(volume)));
++			int(sizeof(volume))));
 +	}
 +	const auto audioSelected = scene->audioSelected()
 +		? quint8(1)
 +		: quint8(0);
-+	hash.addData(QByteArrayView(&audioSelected, sizeof(audioSelected)));
++	hash.addData(QByteArray(reinterpret_cast<const char*>(&audioSelected), int(sizeof(audioSelected))));
 +	const auto result = hash.result();
 +	return *reinterpret_cast<const uint64*>(result.constData());
 +}
@@ -62495,7 +62495,7 @@ index 5691c34..a778618 100644
  
  	const auto badge = Ui::CreateChild<Ui::RpWidget>(button.get());
 diff --git a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
-index bffdc9f..9b321a2 100644
+index bffdc9f..69187d1 100644
 --- a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 +++ b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 @@ -12,6 +12,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -64060,7 +64060,7 @@ index bffdc9f..9b321a2 100644
 +		update();
 +	}
 +
-+	void leaveEvent(QEvent *e) override {
++	void leaveEventHook(QEvent *e) override {
 +		setHover(Hover::None);
 +	}
 +
@@ -64151,20 +64151,20 @@ index bffdc9f..9b321a2 100644
 +		p.setFont(WaltPanelFont(24, true));
 +		p.drawText(
 +			QRect(0, 312, width(), 36),
-+			tr::ayu_LocalWalletWelcomeTitle(tr::now),
-+			Qt::AlignHCenter);
++			Qt::AlignHCenter,
++			tr::ayu_LocalWalletWelcomeTitle(tr::now));
 +		p.setFont(WaltPanelFont(17, false));
 +		p.drawText(
 +			QRect(24, 348, 372, 60),
-+			tr::ayu_LocalWalletWelcome(tr::now),
-+			Qt::AlignHCenter | Qt::TextWordWrap);
++			Qt::AlignHCenter | Qt::TextWordWrap,
++			tr::ayu_LocalWalletWelcome(tr::now));
 +		paintTerms(p);
 +		p.setPen(QColor(0xAC, 0xAF, 0xB3));
 +		p.setFont(WaltPanelFont(14, false));
 +		p.drawText(
 +			QRect(0, height() - 28, width(), 20),
-+			u"@walt"_q,
-+			Qt::AlignHCenter);
++			Qt::AlignHCenter,
++			u"@walt"_q);
 +	}
 +
 +	void paintTerms(QPainter &p) {
@@ -64186,7 +64186,7 @@ index bffdc9f..9b321a2 100644
 +				: full.split(u' ', Qt::SkipEmptyParts)) {
 +				const auto next = line.isEmpty()
 +					? word
-+					: line + u' '_q + word;
++					: line + u" "_q + word;
 +				if (!line.isEmpty()
 +					&& metrics.horizontalAdvance(next) > maxWidth) {
 +					lines.push_back(line);
@@ -64215,8 +64215,8 @@ index bffdc9f..9b321a2 100644
 +			const auto y = top + i * 14;
 +			p.drawText(
 +				QRectF(x, y, lineWidth, 14),
-+				line,
-+				Qt::AlignLeft | Qt::AlignTop);
++				Qt::AlignLeft | Qt::AlignTop,
++				line);
 +			const auto linkRect = [&](int at, int size) {
 +				if (at < 0) {
 +					return QRect();
@@ -64285,13 +64285,13 @@ index bffdc9f..9b321a2 100644
 +		p.setPen(QColor(0xFF, 0xFF, 0xFF));
 +		p.drawText(
 +			primary,
-+			tr::ayu_LocalWalletCreate(tr::now),
-+			Qt::AlignCenter);
++			Qt::AlignCenter,
++			tr::ayu_LocalWalletCreate(tr::now));
 +		p.setPen(QColor(0x7B, 0xB0, 0xED));
 +		p.drawText(
 +			secondaryRect(),
-+			tr::ayu_LocalWalletAdd(tr::now),
-+			Qt::AlignCenter);
++			Qt::AlignCenter,
++			tr::ayu_LocalWalletAdd(tr::now));
 +	}
 +
 +	void paintClose(QPainter &p) {
@@ -64911,7 +64911,7 @@ index bffdc9f..9b321a2 100644
 +		}
 +		p.setPen(QColor(0xAC, 0xAF, 0xB3));
 +		p.setFont(WaltPanelFont(14, false));
-+		p.drawText(QRect(0, 744, 420, 20), u"@walt"_q, Qt::AlignHCenter);
++		p.drawText(QRect(0, 744, 420, 20), Qt::AlignHCenter, u"@walt"_q);
 +	}
 +
 +private:
@@ -65260,8 +65260,8 @@ index bffdc9f..9b321a2 100644
 +		p.setFont(WaltPanelFont(20, true));
 +		p.drawText(
 +			QRect(x, 0, 300, 56),
-+			title,
-+			Qt::AlignLeft | Qt::AlignVCenter);
++			Qt::AlignLeft | Qt::AlignVCenter,
++			title);
 +		const auto metrics = QFontMetricsF(WaltPanelFont(20, true));
 +		const auto cx = x + metrics.horizontalAdvance(title) + 14;
 +		p.setBrush(QColor(0x4F, 0xAD, 0xF8));
@@ -65303,8 +65303,8 @@ index bffdc9f..9b321a2 100644
 +				: QColor(0xC8, 0xCD, 0xD3));
 +			p.drawText(
 +				QRect(cx - 48, 712, 96, 18),
-+				tabName(tab),
-+				Qt::AlignHCenter | Qt::AlignVCenter);
++				Qt::AlignHCenter | Qt::AlignVCenter,
++				tabName(tab));
 +		}
 +	}
 +
@@ -65351,8 +65351,8 @@ index bffdc9f..9b321a2 100644
 +			p.setFont(WaltPanelFont(17, true));
 +			p.drawText(
 +				QRect(center.x() - 14, center.y() - 12, 28, 24),
-+				u"%"_q,
-+				Qt::AlignHCenter | Qt::AlignVCenter);
++				Qt::AlignHCenter | Qt::AlignVCenter,
++				u"%"_q);
 +			return;
 +		}
 +		p.setPen(Qt::NoPen);
@@ -65443,8 +65443,8 @@ index bffdc9f..9b321a2 100644
 +			p.setFont(WaltPanelFont(20, true));
 +			p.drawText(
 +				rect,
-+				u"A"_q,
-+				Qt::AlignHCenter | Qt::AlignVCenter);
++				Qt::AlignHCenter | Qt::AlignVCenter,
++				u"A"_q);
 +			break;
 +		}
 +		case WaltMiniTokenIcon::Usde: {
@@ -65457,8 +65457,8 @@ index bffdc9f..9b321a2 100644
 +			p.setFont(WaltPanelFont(18, true));
 +			p.drawText(
 +				rect,
-+				u"$"_q,
-+				Qt::AlignHCenter | Qt::AlignVCenter);
++				Qt::AlignHCenter | Qt::AlignVCenter,
++				u"$"_q);
 +			break;
 +		}
 +		case WaltMiniTokenIcon::Ston: {
@@ -65500,8 +65500,8 @@ index bffdc9f..9b321a2 100644
 +			p.setFont(WaltPanelFont(20, true));
 +			p.drawText(
 +				rect,
-+				u"E"_q,
-+				Qt::AlignHCenter | Qt::AlignVCenter);
++				Qt::AlignHCenter | Qt::AlignVCenter,
++				u"E"_q);
 +			break;
 +		}
 +		case WaltMiniTokenIcon::Tac: {
@@ -65511,8 +65511,8 @@ index bffdc9f..9b321a2 100644
 +			p.setFont(WaltPanelFont(20, true));
 +			p.drawText(
 +				rect,
-+				u"T"_q,
-+				Qt::AlignHCenter | Qt::AlignVCenter);
++				Qt::AlignHCenter | Qt::AlignVCenter,
++				u"T"_q);
 +			break;
 +		}
 +		case WaltMiniTokenIcon::Utya: {
@@ -65522,8 +65522,8 @@ index bffdc9f..9b321a2 100644
 +			p.setFont(WaltPanelFont(20, true));
 +			p.drawText(
 +				rect,
-+				u"U"_q,
-+				Qt::AlignHCenter | Qt::AlignVCenter);
++				Qt::AlignHCenter | Qt::AlignVCenter,
++				u"U"_q);
 +			break;
 +		}
 +		case WaltMiniTokenIcon::TsTon: {
@@ -65641,8 +65641,8 @@ index bffdc9f..9b321a2 100644
 +		p.setFont(WaltPanelFont(15, false));
 +		p.drawText(
 +			QRect(24, y, 372, 20),
-+			text,
-+			Qt::AlignLeft | Qt::AlignVCenter);
++			Qt::AlignLeft | Qt::AlignVCenter,
++			text);
 +	}
 +
 +	[[nodiscard]] const LocalWaltMiniEarnPosition *earnPosition(
@@ -65913,22 +65913,22 @@ index bffdc9f..9b321a2 100644
 +			p.setFont(WaltPanelFont(15, false));
 +			p.drawText(
 +				QRectF(x, 8, w, 36),
-+				address,
-+				Qt::AlignLeft | Qt::AlignVCenter);
++				Qt::AlignLeft | Qt::AlignVCenter,
++				address);
 +			drawCopyIcon(p, QPoint(int(x + w + 14), 26));
 +		}
 +		p.setPen(QColor(0xF5, 0xF5, 0xF5));
 +		p.setFont(WaltPanelFont(40, true));
 +		p.drawText(
 +			QRect(16, 56, 388, 56),
-+			FormatUsdPrice(gramAmount() * gramPrice()),
-+			Qt::AlignHCenter | Qt::AlignVCenter);
++			Qt::AlignHCenter | Qt::AlignVCenter,
++			FormatUsdPrice(gramAmount() * gramPrice()));
 +		p.setPen(QColor(0xAC, 0xAF, 0xB3));
 +		p.setFont(WaltPanelFont(16, false));
 +		p.drawText(
 +			QRect(16, 112, 388, 24),
-+			FormatPlainAmount(gramAmount(), 2) + u" GRAM"_q,
-+			Qt::AlignHCenter | Qt::AlignVCenter);
++			Qt::AlignHCenter | Qt::AlignVCenter,
++			FormatPlainAmount(gramAmount(), 2) + u" GRAM"_q);
 +		const auto buttons = std::vector<std::pair<QRect, QString>>{
 +			{
 +				layout.transferRect,
@@ -65949,7 +65949,7 @@ index bffdc9f..9b321a2 100644
 +			p.setBrush(QColor(0x2D, 0x32, 0x36));
 +			p.drawRoundedRect(rect, 14, 14);
 +			p.setPen(QColor(0xF5, 0xF5, 0xF5));
-+			p.drawText(rect, label, Qt::AlignHCenter | Qt::AlignVCenter);
++			p.drawText(rect, Qt::AlignHCenter | Qt::AlignVCenter, label);
 +		}
 +		p.setPen(QPen(QColor(0x25, 0x2E, 0x3B), 1));
 +		p.setBrush(QColor(0x19, 0x21, 0x2A));
@@ -65958,8 +65958,8 @@ index bffdc9f..9b321a2 100644
 +		p.setFont(WaltPanelFont(16, true));
 +		p.drawText(
 +			QRect(32, 228, 356, 24),
-+			tr::ayu_LocalWaltMiniFinishSetup(tr::now),
-+			Qt::AlignLeft | Qt::AlignVCenter);
++			Qt::AlignLeft | Qt::AlignVCenter,
++			tr::ayu_LocalWaltMiniFinishSetup(tr::now));
 +		p.setPen(QPen(QColor(0x25, 0x2E, 0x3B), 1));
 +		p.drawLine(QPointF(32, 272), QPointF(388, 272));
 +		const auto setupRows = std::vector<std::pair<QString, bool>>{
@@ -65984,8 +65984,8 @@ index bffdc9f..9b321a2 100644
 +			p.setFont(WaltPanelFont(16, false));
 +			p.drawText(
 +				QRect(72, row.top(), 290, 30),
-+				setupRows[i].first,
-+				Qt::AlignLeft | Qt::AlignVCenter);
++				Qt::AlignLeft | Qt::AlignVCenter,
++				setupRows[i].first);
 +			drawChevron(p, QPoint(372, row.center().y()));
 +		}
 +		if (!_mini.promoDismissed) {
@@ -65999,16 +65999,16 @@ index bffdc9f..9b321a2 100644
 +			p.setFont(WaltPanelFont(16, true));
 +			p.drawText(
 +				QRect(32, 364, 320, 44),
-+				tr::ayu_LocalWaltMiniAppsPromo(tr::now),
-+				Qt::AlignLeft | Qt::AlignTop | Qt::TextWordWrap);
++				Qt::AlignLeft | Qt::AlignTop | Qt::TextWordWrap,
++				tr::ayu_LocalWaltMiniAppsPromo(tr::now));
 +			p.setBrush(QColor(0xFF, 0xFF, 0xFF));
 +			p.drawRoundedRect(QRect(32, 400, 118, 28), 14, 14);
 +			p.setPen(QColor(0x1C, 0x44, 0x86));
 +			p.setFont(WaltPanelFont(14, true));
 +			p.drawText(
 +				QRect(32, 400, 118, 28),
-+				tr::ayu_LocalWaltMiniExploreApps(tr::now),
-+				Qt::AlignHCenter | Qt::AlignVCenter);
++				Qt::AlignHCenter | Qt::AlignVCenter,
++				tr::ayu_LocalWaltMiniExploreApps(tr::now));
 +		}
 +		const auto tokensTitleY = _mini.promoDismissed ? 364 : 452;
 +		sectionTitle(p, tokensTitleY, tr::ayu_LocalWaltMiniTokens(tr::now));
@@ -66035,20 +66035,20 @@ index bffdc9f..9b321a2 100644
 +			p.setFont(WaltPanelFont(16, true));
 +			p.drawText(
 +				QRect(88, row.top() + 6, 200, 22),
-+				QString::fromLatin1(token.name),
-+				Qt::AlignLeft | Qt::AlignVCenter);
++				Qt::AlignLeft | Qt::AlignVCenter,
++				QString::fromLatin1(token.name));
 +			p.setPen(QColor(0xAC, 0xAF, 0xB3));
 +			p.setFont(WaltPanelFont(14, false));
 +			p.drawText(
 +				QRect(88, row.top() + 28, 200, 20),
-+				FormatPlainAmount(amount, 2) + u" "_q + symbol,
-+				Qt::AlignLeft | Qt::AlignVCenter);
++				Qt::AlignLeft | Qt::AlignVCenter,
++				FormatPlainAmount(amount, 2) + u" "_q + symbol);
 +			p.setPen(QColor(0xF5, 0xF5, 0xF5));
 +			p.setFont(WaltPanelFont(16, true));
 +			p.drawText(
 +				QRect(200, row.top() + 6, 188, 22),
-+				FormatUsdPrice(amount * priceFor(symbol)),
-+				Qt::AlignRight | Qt::AlignVCenter);
++				Qt::AlignRight | Qt::AlignVCenter,
++				FormatUsdPrice(amount * priceFor(symbol)));
 +		}
 +		const auto earningTitleY = tokensCardY
 +			+ 52 * int(held.size())
@@ -66068,20 +66068,20 @@ index bffdc9f..9b321a2 100644
 +		p.setFont(WaltPanelFont(18, true));
 +		p.drawText(
 +			QRect(32, earningCardY + 18, 40, 40),
-+			u"%"_q,
-+			Qt::AlignHCenter | Qt::AlignVCenter);
++			Qt::AlignHCenter | Qt::AlignVCenter,
++			u"%"_q);
 +		p.setPen(QColor(0xF5, 0xF5, 0xF5));
 +		p.setFont(WaltPanelFont(16, true));
 +		p.drawText(
 +			QRect(88, earningCardY + 10, 280, 22),
-+			tr::ayu_LocalWaltMiniEarningAssets(tr::now),
-+			Qt::AlignLeft | Qt::AlignVCenter);
++			Qt::AlignLeft | Qt::AlignVCenter,
++			tr::ayu_LocalWaltMiniEarningAssets(tr::now));
 +		p.setPen(QColor(0xAC, 0xAF, 0xB3));
 +		p.setFont(WaltPanelFont(14, false));
 +		p.drawText(
 +			QRect(88, earningCardY + 34, 280, 20),
-+			earningSummary(),
-+			Qt::AlignLeft | Qt::AlignVCenter);
++			Qt::AlignLeft | Qt::AlignVCenter,
++			earningSummary());
 +		drawChevron(p, QPoint(372, earningCardY + 38));
 +		const auto activityTitleY = earningCardY + 76 + 16;
 +		sectionTitle(
@@ -66109,14 +66109,14 @@ index bffdc9f..9b321a2 100644
 +		p.setFont(WaltPanelFont(16, true));
 +		p.drawText(
 +			QRect(88, activityCardY + 8, 300, 22),
-+			tr::ayu_LocalWaltMiniCreated(tr::now),
-+			Qt::AlignLeft | Qt::AlignVCenter);
++			Qt::AlignLeft | Qt::AlignVCenter,
++			tr::ayu_LocalWaltMiniCreated(tr::now));
 +		p.setPen(QColor(0xAC, 0xAF, 0xB3));
 +		p.setFont(WaltPanelFont(13, false));
 +		p.drawText(
 +			QRect(88, activityCardY + 30, 300, 20),
-+			FormatActivityDate(_mini.created),
-+			Qt::AlignLeft | Qt::AlignVCenter);
++			Qt::AlignLeft | Qt::AlignVCenter,
++			FormatActivityDate(_mini.created));
 +		for (auto i = 0; i < int(ledger.size()); ++i) {
 +			const auto &entry = ledger[ledger.size() - 1 - i];
 +			const auto rowY = activityCardY + 56 * (i + 1);
@@ -66142,14 +66142,14 @@ index bffdc9f..9b321a2 100644
 +			p.setFont(WaltPanelFont(16, true));
 +			p.drawText(
 +				QRect(88, rowY + 8, 200, 22),
-+				entry.note,
-+				Qt::AlignLeft | Qt::AlignVCenter);
++				Qt::AlignLeft | Qt::AlignVCenter,
++				entry.note);
 +			p.setPen(QColor(0xAC, 0xAF, 0xB3));
 +			p.setFont(WaltPanelFont(13, false));
 +			p.drawText(
 +				QRect(88, rowY + 30, 200, 20),
-+				FormatActivityDate(entry.date),
-+				Qt::AlignLeft | Qt::AlignVCenter);
++				Qt::AlignLeft | Qt::AlignVCenter,
++				FormatActivityDate(entry.date));
 +			const auto amountText = !entry.amountText.isEmpty()
 +				? entry.amountText
 +				: ((sent ? u"-"_q : u"+"_q)
@@ -66164,8 +66164,8 @@ index bffdc9f..9b321a2 100644
 +			p.setFont(WaltPanelFont(15, true));
 +			p.drawText(
 +				QRect(200, rowY + 8, 188, 22),
-+				amountText,
-+				Qt::AlignRight | Qt::AlignVCenter);
++				Qt::AlignRight | Qt::AlignVCenter,
++				amountText);
 +		}
 +		const auto faqTitleY = activityCardY + 56 * rows + 16;
 +		sectionTitle(p, faqTitleY, tr::ayu_LocalWaltMiniFaq(tr::now));
@@ -66195,15 +66195,15 @@ index bffdc9f..9b321a2 100644
 +			p.setPen(QColor(0xF5, 0xF5, 0xF5));
 +			p.drawText(
 +				QRect(32, row.top(), 330, 52),
-+				faqs[i],
-+				Qt::AlignLeft | Qt::AlignVCenter);
++				Qt::AlignLeft | Qt::AlignVCenter,
++				faqs[i]);
 +			if (i == _faqOpen) {
 +				p.setPen(QColor(0xAC, 0xAF, 0xB3));
 +				p.setFont(WaltPanelFont(15, false));
 +				p.drawText(
 +					QRect(32, row.top() + 52, 340, row.height() - 52),
-+					answers[i],
-+					Qt::AlignLeft | Qt::AlignTop | Qt::TextWordWrap);
++					Qt::AlignLeft | Qt::AlignTop | Qt::TextWordWrap,
++					answers[i]);
 +				p.setFont(WaltPanelFont(16, false));
 +			}
 +			drawChevron(p, QPoint(372, row.top() + 26), i == _faqOpen);
@@ -66221,7 +66221,7 @@ index bffdc9f..9b321a2 100644
 +		const auto display = text + u" "_q + symbol;
 +		p.setPen(QColor(0xF5, 0xF5, 0xF5));
 +		p.setFont(font);
-+		p.drawText(rect, display, Qt::AlignLeft | Qt::AlignVCenter);
++		p.drawText(rect, Qt::AlignLeft | Qt::AlignVCenter, display);
 +		if (editing) {
 +			const auto w = metrics.horizontalAdvance(display);
 +			p.setPen(QPen(QColor(0x7B, 0xB0, 0xED), 2));
@@ -66247,8 +66247,8 @@ index bffdc9f..9b321a2 100644
 +		p.setFont(WaltPanelFont(16, true));
 +		p.drawText(
 +			QRect(rect.left() + 44, rect.top(), rect.width() - 68, rect.height()),
-+			name,
-+			Qt::AlignLeft | Qt::AlignVCenter);
++			Qt::AlignLeft | Qt::AlignVCenter,
++			name);
 +		drawChevron(p, QPoint(rect.right() - 14, rect.center().y()));
 +	}
 +
@@ -66267,8 +66267,8 @@ index bffdc9f..9b321a2 100644
 +		p.setFont(WaltPanelFont(16, true));
 +		p.drawText(
 +			QRect(rect.left() + 62, rect.top() + 8, rect.width() - 74, 22),
-+			QString::fromLatin1(row.name),
-+			Qt::AlignLeft | Qt::AlignVCenter);
++			Qt::AlignLeft | Qt::AlignVCenter,
++			QString::fromLatin1(row.name));
 +		const auto magnitude = row.change < 0 ? -row.change : row.change;
 +		const auto change = (row.change > 0)
 +			? u"↑ +"_q + QString::number(magnitude, 'f', 2) + u"%"_q
@@ -66283,8 +66283,8 @@ index bffdc9f..9b321a2 100644
 +		p.setFont(WaltPanelFont(14, false));
 +		p.drawText(
 +			QRect(rect.left() + 62, rect.top() + 30, rect.width() - 74, 20),
-+			change,
-+			Qt::AlignLeft | Qt::AlignVCenter);
++			Qt::AlignLeft | Qt::AlignVCenter,
++			change);
 +	}
 +
 +	void paintSwap(QPainter &p, const WaltMiniLayout &layout) {
@@ -66302,12 +66302,12 @@ index bffdc9f..9b321a2 100644
 +		p.setFont(WaltPanelFont(15, false));
 +		p.drawText(
 +			QRect(32, 28, 200, 24),
-+			tr::ayu_LocalWaltMiniYouSwap(tr::now),
-+			Qt::AlignLeft | Qt::AlignVCenter);
++			Qt::AlignLeft | Qt::AlignVCenter,
++			tr::ayu_LocalWaltMiniYouSwap(tr::now));
 +		p.drawText(
 +			QRect(32, 162, 200, 24),
-+			tr::ayu_LocalWaltMiniYouReceive(tr::now),
-+			Qt::AlignLeft | Qt::AlignVCenter);
++			Qt::AlignLeft | Qt::AlignVCenter,
++			tr::ayu_LocalWaltMiniYouReceive(tr::now));
 +		p.setPen(Qt::NoPen);
 +		p.setBrush(QColor(0x25, 0x2E, 0x3B));
 +		p.drawRoundedRect(layout.swapDepositRect, 14, 14);
@@ -66315,8 +66315,8 @@ index bffdc9f..9b321a2 100644
 +		p.setFont(WaltPanelFont(14, false));
 +		p.drawText(
 +			layout.swapDepositRect,
-+			tr::ayu_LocalWaltMiniDeposit(tr::now),
-+			Qt::AlignHCenter | Qt::AlignVCenter);
++			Qt::AlignHCenter | Qt::AlignVCenter,
++			tr::ayu_LocalWaltMiniDeposit(tr::now));
 +		paintSwapAmount(
 +			p,
 +			layout.fromAmountRect,
@@ -66333,16 +66333,16 @@ index bffdc9f..9b321a2 100644
 +		p.setFont(WaltPanelFont(14, false));
 +		p.drawText(
 +			QRect(32, 92, 220, 20),
++			Qt::AlignLeft | Qt::AlignVCenter,
 +			(fromPrice > 0.)
 +				? FormatUsdPrice(_fromText.toDouble() * fromPrice)
-+				: tr::ayu_LocalWaltMiniRatesUnavailable(tr::now),
-+			Qt::AlignLeft | Qt::AlignVCenter);
++				: tr::ayu_LocalWaltMiniRatesUnavailable(tr::now));
 +		p.drawText(
 +			QRect(32, 226, 220, 20),
++			Qt::AlignLeft | Qt::AlignVCenter,
 +			(toPrice > 0.)
 +				? FormatUsdPrice(_toText.toDouble() * toPrice)
-+				: tr::ayu_LocalWaltMiniRatesUnavailable(tr::now),
-+			Qt::AlignLeft | Qt::AlignVCenter);
++				: tr::ayu_LocalWaltMiniRatesUnavailable(tr::now));
 +		paintSwapToken(
 +			p,
 +			layout.fromTokenRect,
@@ -66369,16 +66369,16 @@ index bffdc9f..9b321a2 100644
 +				100,
 +				layout.fromTokenRect.width() + 60,
 +				18),
-+			fromBalance,
-+			Qt::AlignRight | Qt::AlignVCenter);
++			Qt::AlignRight | Qt::AlignVCenter,
++			fromBalance);
 +		p.drawText(
 +			QRect(
 +				layout.toTokenRect.left() - 60,
 +				234,
 +				layout.toTokenRect.width() + 60,
 +				18),
-+			toBalance,
-+			Qt::AlignRight | Qt::AlignVCenter);
++			Qt::AlignRight | Qt::AlignVCenter,
++			toBalance);
 +		p.setPen(QPen(QColor(0x25, 0x2E, 0x3B), 1));
 +		p.setBrush(QColor(0x2D, 0x32, 0x36));
 +		p.drawEllipse(layout.flipRect);
@@ -66398,12 +66398,13 @@ index bffdc9f..9b321a2 100644
 +		p.setFont(WaltPanelFont(16, true));
 +		p.drawText(
 +			layout.swapButtonRect,
-+			tr::ayu_LocalWaltMiniSwapAction(tr::now),
-+			Qt::AlignHCenter | Qt::AlignVCenter);
++			Qt::AlignHCenter | Qt::AlignVCenter,
++			tr::ayu_LocalWaltMiniSwapAction(tr::now));
 +		p.setPen(QColor(0xAC, 0xAF, 0xB3));
 +		p.setFont(WaltPanelFont(14, false));
 +		p.drawText(
 +			QRect(16, 340, 388, 20),
++			Qt::AlignLeft | Qt::AlignVCenter,
 +			(fromPrice > 0. && toPrice > 0.)
 +				? tr::ayu_LocalWaltMiniSwapRate(
 +					tr::now,
@@ -66413,18 +66414,17 @@ index bffdc9f..9b321a2 100644
 +					toSymbol,
 +					lt_rate,
 +					FormatRate(fromPrice / toPrice))
-+				: tr::ayu_LocalWaltMiniRatesUnavailable(tr::now),
-+			Qt::AlignLeft | Qt::AlignVCenter);
++				: tr::ayu_LocalWaltMiniRatesUnavailable(tr::now));
 +		p.drawText(
 +			QRect(16, 364, 388, 20),
++			Qt::AlignLeft | Qt::AlignVCenter,
 +			(fromPrice > 0. && toPrice > 0.)
 +				? tr::ayu_LocalWaltMiniSwapMinReceived(
 +					tr::now,
 +					lt_amount,
 +					FormatSwapAmount(_toText.toDouble() * 0.99)
 +						+ u" "_q + toSymbol)
-+				: QString(),
-+			Qt::AlignLeft | Qt::AlignVCenter);
++				: QString());
 +		sectionTitle(p, 398, tr::ayu_LocalWaltMiniCoreTokens(tr::now));
 +		for (auto i = 0; i < 8; ++i) {
 +			paintGridCell(p, layout.gridCellRect[i], kWaltCoreTokens[i]);
@@ -66434,8 +66434,8 @@ index bffdc9f..9b321a2 100644
 +		p.setFont(WaltPanelFont(15, false));
 +		p.drawText(
 +			QRect(296, 706, 108, 26),
-+			tr::ayu_LocalWaltMiniSeeAll(tr::now),
-+			Qt::AlignRight | Qt::AlignVCenter);
++			Qt::AlignRight | Qt::AlignVCenter,
++			tr::ayu_LocalWaltMiniSeeAll(tr::now));
 +		for (auto i = 0; i < 8; ++i) {
 +			paintGridCell(p, layout.gridCellRect[8 + i], kWaltTradedTokens[i]);
 +		}
@@ -66446,14 +66446,14 @@ index bffdc9f..9b321a2 100644
 +		p.setFont(WaltPanelFont(30, true));
 +		p.drawText(
 +			QRect(24, 16, 372, 40),
-+			u"% "_q + tr::ayu_LocalWaltMiniEarn(tr::now),
-+			Qt::AlignLeft | Qt::AlignVCenter);
++			Qt::AlignLeft | Qt::AlignVCenter,
++			u"% "_q + tr::ayu_LocalWaltMiniEarn(tr::now));
 +		p.setPen(QColor(0xAC, 0xAF, 0xB3));
 +		p.setFont(WaltPanelFont(16, false));
 +		p.drawText(
 +			QRect(24, 56, 372, 24),
-+			tr::ayu_LocalWaltMiniEarnHint(tr::now),
-+			Qt::AlignLeft | Qt::AlignVCenter);
++			Qt::AlignLeft | Qt::AlignVCenter,
++			tr::ayu_LocalWaltMiniEarnHint(tr::now));
 +		const auto cards = std::vector<std::tuple<
 +			WaltMiniTokenIcon,
 +			QString,
@@ -66475,14 +66475,14 @@ index bffdc9f..9b321a2 100644
 +			p.setFont(WaltPanelFont(18, true));
 +			p.drawText(
 +				QRect(rect.left() + 80, rect.top() + 18, 200, 26),
-+				name,
-+				Qt::AlignLeft | Qt::AlignVCenter);
++				Qt::AlignLeft | Qt::AlignVCenter,
++				name);
 +			p.setPen(QColor(0x7C, 0xC4, 0x7E));
 +			p.setFont(WaltPanelFont(15, false));
 +			p.drawText(
 +				QRect(rect.left() + 80, rect.top() + 46, 200, 24),
-+				apy,
-+				Qt::AlignLeft | Qt::AlignVCenter);
++				Qt::AlignLeft | Qt::AlignVCenter,
++				apy);
 +			drawChevron(p, QPoint(rect.right() - 24, rect.center().y()));
 +		}
 +	}
@@ -66502,17 +66502,17 @@ index bffdc9f..9b321a2 100644
 +			p.setFont(WaltPanelFont(44, true));
 +			p.drawText(
 +				QRect(158, 24, 104, 104),
-+				u"$"_q,
-+				Qt::AlignHCenter | Qt::AlignVCenter);
++				Qt::AlignHCenter | Qt::AlignVCenter,
++				u"$"_q);
 +		}
 +		p.setPen(QColor(0xF5, 0xF5, 0xF5));
 +		p.setFont(WaltPanelFont(22, true));
 +		p.drawText(
 +			QRect(24, 152, 372, 56),
++			Qt::AlignHCenter | Qt::AlignVCenter | Qt::TextWordWrap,
 +			gram
 +				? tr::ayu_LocalWaltMiniEarnGramTitle(tr::now)
-+				: tr::ayu_LocalWaltMiniEarnUsdeTitle(tr::now),
-+			Qt::AlignHCenter | Qt::AlignVCenter | Qt::TextWordWrap);
++				: tr::ayu_LocalWaltMiniEarnUsdeTitle(tr::now));
 +		const auto bullets = gram
 +			? std::vector<QString>{
 +				tr::ayu_LocalWaltMiniEarnGram1(tr::now),
@@ -66539,8 +66539,8 @@ index bffdc9f..9b321a2 100644
 +			p.setPen(QColor(0xF5, 0xF5, 0xF5));
 +			p.drawText(
 +				QRect(52, y, 344, rect.height() + 8),
-+				bullet,
-+				Qt::AlignLeft | Qt::AlignTop | Qt::TextWordWrap);
++				Qt::AlignLeft | Qt::AlignTop | Qt::TextWordWrap,
++				bullet);
 +			y += height + 8;
 +		}
 +		if (position) {
@@ -66549,20 +66549,20 @@ index bffdc9f..9b321a2 100644
 +			p.setFont(WaltPanelFont(16, true));
 +			p.drawText(
 +				QRect(24, y + 8, 372, 22),
++				Qt::AlignLeft | Qt::AlignVCenter,
 +				tr::ayu_LocalWaltMiniEarnStaked(
 +					tr::now,
 +					lt_amount,
 +					FormatPlainAmount(position->amount, 2)
-+						+ u" "_q + token),
-+				Qt::AlignLeft | Qt::AlignVCenter);
++						+ u" "_q + token));
 +			p.setPen(QColor(0x7C, 0xC4, 0x7E));
 +			p.drawText(
 +				QRect(24, y + 32, 372, 22),
++				Qt::AlignLeft | Qt::AlignVCenter,
 +				tr::ayu_LocalWaltMiniEarnRewards(
 +					tr::now,
 +					lt_amount,
-+					FormatPlainAmount(accrued, 2) + u" "_q + token),
-+				Qt::AlignLeft | Qt::AlignVCenter);
++					FormatPlainAmount(accrued, 2) + u" "_q + token));
 +			const auto claimable = gram
 +				|| (base::unixtime::now() - position->lastClaim
 +					>= 7 * 86400);
@@ -66574,6 +66574,7 @@ index bffdc9f..9b321a2 100644
 +			p.setFont(WaltPanelFont(16, true));
 +			p.drawText(
 +				layout.earnClaimRect,
++				Qt::AlignHCenter | Qt::AlignVCenter,
 +				claimable
 +					? tr::ayu_LocalWaltMiniEarnClaim(tr::now)
 +					: tr::ayu_LocalWaltMiniEarnClaimIn(
@@ -66583,12 +66584,11 @@ index bffdc9f..9b321a2 100644
 +							(7 * 86400
 +								- (base::unixtime::now()
 +									- position->lastClaim)
-+								+ 86399) / 86400)),
-+				Qt::AlignHCenter | Qt::AlignVCenter);
++								+ 86399) / 86400)));
 +			p.drawText(
 +				layout.earnUnstakeRect,
-+				tr::ayu_LocalWaltMiniEarnUnstake(tr::now),
-+				Qt::AlignHCenter | Qt::AlignVCenter);
++				Qt::AlignHCenter | Qt::AlignVCenter,
++				tr::ayu_LocalWaltMiniEarnUnstake(tr::now));
 +			y = layout.earnClaimRect.bottom();
 +		} else {
 +			const auto amount = layout.earnAmountRect;
@@ -66605,11 +66605,11 @@ index bffdc9f..9b321a2 100644
 +			p.setFont(WaltPanelFont(14, false));
 +			p.drawText(
 +				QRect(amount.right() - 180, amount.top(), 164, 52),
++				Qt::AlignRight | Qt::AlignVCenter,
 +				tr::ayu_LocalWaltMiniEarnAvailable(
 +					tr::now,
 +					lt_amount,
-+					FormatPlainAmount(balanceFor(token), 2)),
-+				Qt::AlignRight | Qt::AlignVCenter);
++					FormatPlainAmount(balanceFor(token), 2)));
 +			const auto start = layout.earnStartRect;
 +			p.setPen(Qt::NoPen);
 +			p.setBrush(QColor(0x2D, 0x32, 0x36));
@@ -66618,8 +66618,8 @@ index bffdc9f..9b321a2 100644
 +			p.setFont(WaltPanelFont(16, true));
 +			p.drawText(
 +				start,
-+				tr::ayu_LocalWaltMiniEarnStart(tr::now),
-+				Qt::AlignHCenter | Qt::AlignVCenter);
++				Qt::AlignHCenter | Qt::AlignVCenter,
++				tr::ayu_LocalWaltMiniEarnStart(tr::now));
 +			y = start.bottom();
 +		}
 +		if (!gram) {
@@ -66627,8 +66627,8 @@ index bffdc9f..9b321a2 100644
 +			p.setFont(WaltPanelFont(15, false));
 +			p.drawText(
 +				QRect(24, y + 16, 372, 22),
-+				tr::ayu_LocalWaltMiniEarnUsdeCooldown(tr::now),
-+				Qt::AlignHCenter | Qt::AlignVCenter);
++				Qt::AlignHCenter | Qt::AlignVCenter,
++				tr::ayu_LocalWaltMiniEarnUsdeCooldown(tr::now));
 +			drawWrappedHighlight(
 +				p,
 +				QRect(24, y + 44, 372, 66),
@@ -66686,8 +66686,8 @@ index bffdc9f..9b321a2 100644
 +		p.setFont(WaltPanelFont(20, true));
 +		p.drawText(
 +			QRect(24, 16, 372, 28),
-+			tr::ayu_LocalWaltMiniPickerTitle(tr::now),
-+			Qt::AlignLeft | Qt::AlignVCenter);
++			Qt::AlignLeft | Qt::AlignVCenter,
++			tr::ayu_LocalWaltMiniPickerTitle(tr::now));
 +		p.setPen(QPen(QColor(0x25, 0x2E, 0x3B), 1));
 +		p.setBrush(QColor(0x19, 0x21, 0x2A));
 +		p.drawRoundedRect(
@@ -66709,29 +66709,29 @@ index bffdc9f..9b321a2 100644
 +			p.setFont(WaltPanelFont(16, true));
 +			p.drawText(
 +				QRect(88, row.top() + 6, 140, 22),
-+				QString::fromLatin1(token.name),
-+				Qt::AlignLeft | Qt::AlignVCenter);
++				Qt::AlignLeft | Qt::AlignVCenter,
++				QString::fromLatin1(token.name));
 +			p.setPen(QColor(0xAC, 0xAF, 0xB3));
 +			p.setFont(WaltPanelFont(14, false));
 +			p.drawText(
 +				QRect(88, row.top() + 28, 140, 20),
-+				symbol,
-+				Qt::AlignLeft | Qt::AlignVCenter);
++				Qt::AlignLeft | Qt::AlignVCenter,
++				symbol);
 +			p.setPen(QColor(0xF5, 0xF5, 0xF5));
 +			p.setFont(WaltPanelFont(16, true));
 +			p.drawText(
 +				QRect(200, row.top() + 6, 188, 22),
++				Qt::AlignRight | Qt::AlignVCenter,
 +				(price > 0.)
 +					? FormatUsdPrice(price)
-+					: tr::ayu_LocalWaltMiniRatesUnavailable(tr::now),
-+				Qt::AlignRight | Qt::AlignVCenter);
++					: tr::ayu_LocalWaltMiniRatesUnavailable(tr::now));
 +			p.setPen(QColor(0xAC, 0xAF, 0xB3));
 +			p.setFont(WaltPanelFont(14, false));
 +			p.drawText(
 +				QRect(200, row.top() + 28, 188, 20),
++				Qt::AlignRight | Qt::AlignVCenter,
 +				FormatPlainAmount(balanceFor(symbol), 2)
-+					+ u" "_q + symbol,
-+				Qt::AlignRight | Qt::AlignVCenter);
++					+ u" "_q + symbol);
 +		}
 +	}
 +
@@ -66740,8 +66740,8 @@ index bffdc9f..9b321a2 100644
 +		p.setFont(WaltPanelFont(20, true));
 +		p.drawText(
 +			QRect(24, 16, 372, 28),
-+			tr::ayu_LocalWaltMiniMegapotTitle(tr::now),
-+			Qt::AlignLeft | Qt::AlignVCenter);
++			Qt::AlignLeft | Qt::AlignVCenter,
++			tr::ayu_LocalWaltMiniMegapotTitle(tr::now));
 +		p.setPen(QPen(QColor(0x25, 0x2E, 0x3B), 1));
 +		p.setBrush(QColor(0x19, 0x21, 0x2A));
 +		p.drawRoundedRect(QRect(16, 56, 388, 104), 16, 16);
@@ -66749,22 +66749,22 @@ index bffdc9f..9b321a2 100644
 +		p.setFont(WaltPanelFont(15, false));
 +		p.drawText(
 +			QRect(32, 68, 200, 22),
-+			tr::ayu_LocalWaltMiniMegapotJackpot(tr::now),
-+			Qt::AlignLeft | Qt::AlignVCenter);
++			Qt::AlignLeft | Qt::AlignVCenter,
++			tr::ayu_LocalWaltMiniMegapotJackpot(tr::now));
 +		p.setFont(WaltPanelFont(24, true));
 +		p.drawText(
 +			QRect(32, 92, 200, 40),
-+			u"$1,000,000"_q,
-+			Qt::AlignLeft | Qt::AlignVCenter);
++			Qt::AlignLeft | Qt::AlignVCenter,
++			u"$1,000,000"_q);
 +		p.setPen(QColor(0xAC, 0xAF, 0xB3));
 +		p.setFont(WaltPanelFont(14, false));
 +		p.drawText(
 +			QRect(32, 132, 200, 20),
++			Qt::AlignLeft | Qt::AlignVCenter,
 +			tr::ayu_LocalWaltMiniMegapotDrawIn(
 +				tr::now,
 +				lt_time,
-+				MegapotCountdown(base::unixtime::now())),
-+			Qt::AlignLeft | Qt::AlignVCenter);
++				MegapotCountdown(base::unixtime::now())));
 +		p.setPen(QPen(QColor(0x25, 0x2E, 0x3B), 1));
 +		p.setBrush(QColor(0x25, 0x2E, 0x3B));
 +		p.drawRoundedRect(layout.megapotMinusRect, 12, 12);
@@ -66785,8 +66785,8 @@ index bffdc9f..9b321a2 100644
 +		p.setFont(WaltPanelFont(20, true));
 +		p.drawText(
 +			QRect(68, 168, 284, 52),
-+			QString::number(_megapotCount),
-+			Qt::AlignHCenter | Qt::AlignVCenter);
++			Qt::AlignHCenter | Qt::AlignVCenter,
++			QString::number(_megapotCount));
 +		p.setPen(Qt::NoPen);
 +		p.setBrush(QColor(0x2D, 0x32, 0x36));
 +		p.drawRoundedRect(layout.megapotBuyRect, 14, 14);
@@ -66794,6 +66794,7 @@ index bffdc9f..9b321a2 100644
 +		p.setFont(WaltPanelFont(16, true));
 +		p.drawText(
 +			layout.megapotBuyRect,
++			Qt::AlignHCenter | Qt::AlignVCenter,
 +			tr::ayu_LocalWaltMiniMegapotBuy(
 +				tr::now,
 +				lt_count,
@@ -66801,8 +66802,7 @@ index bffdc9f..9b321a2 100644
 +				lt_cost,
 +				FormatSwapAmount(
 +					_megapotCount * 1. / gramPrice())
-+					+ u" GRAM"_q),
-+			Qt::AlignHCenter | Qt::AlignVCenter);
++					+ u" GRAM"_q));
 +		auto y = 304;
 +		for (auto i = 0; i < int(_mini.tickets.size()); ++i) {
 +			const auto &ticket = _mini.tickets[i];
@@ -66812,14 +66812,14 @@ index bffdc9f..9b321a2 100644
 +			p.setFont(WaltPanelFont(16, true));
 +			p.drawText(
 +				QRect(16, y + 6, 260, 22),
-+				ticket.numbers,
-+				Qt::AlignLeft | Qt::AlignVCenter);
++				Qt::AlignLeft | Qt::AlignVCenter,
++				ticket.numbers);
 +			p.setPen(QColor(0xAC, 0xAF, 0xB3));
 +			p.setFont(WaltPanelFont(14, false));
 +			p.drawText(
 +				QRect(16, y + 30, 260, 20),
-+				ticketStatusText(ticket),
-+				Qt::AlignLeft | Qt::AlignVCenter);
++				Qt::AlignLeft | Qt::AlignVCenter,
++				ticketStatusText(ticket));
 +			if (claimable) {
 +				p.setPen(Qt::NoPen);
 +				p.setBrush(QColor(0x2D, 0x32, 0x36));
@@ -66828,8 +66828,8 @@ index bffdc9f..9b321a2 100644
 +				p.setFont(WaltPanelFont(14, true));
 +				p.drawText(
 +					layout.megapotClaimRects[i],
-+					tr::ayu_LocalWaltMiniMegapotClaim(tr::now),
-+					Qt::AlignHCenter | Qt::AlignVCenter);
++					Qt::AlignHCenter | Qt::AlignVCenter,
++					tr::ayu_LocalWaltMiniMegapotClaim(tr::now));
 +			}
 +			y += 56;
 +		}
@@ -66840,21 +66840,21 @@ index bffdc9f..9b321a2 100644
 +		p.setFont(WaltPanelFont(30, true));
 +		p.drawText(
 +			QRect(24, 16, 372, 40),
-+			tr::ayu_LocalWaltMiniAppsTitle1(tr::now),
-+			Qt::AlignLeft | Qt::AlignVCenter);
++			Qt::AlignLeft | Qt::AlignVCenter,
++			tr::ayu_LocalWaltMiniAppsTitle1(tr::now));
 +		const auto font = WaltPanelFont(30, true);
 +		const auto metrics = QFontMetricsF(font);
 +		const auto before = u"to use "_q;
 +		p.setFont(font);
 +		p.drawText(
 +			QRectF(24, 56, metrics.horizontalAdvance(before), 40),
-+			before,
-+			Qt::AlignLeft | Qt::AlignVCenter);
++			Qt::AlignLeft | Qt::AlignVCenter,
++			before);
 +		p.setPen(QColor(0x7B, 0xB0, 0xED));
 +		p.drawText(
 +			QRectF(24 + metrics.horizontalAdvance(before), 56, 200, 40),
-+			u"GRAM"_q,
-+			Qt::AlignLeft | Qt::AlignVCenter);
++			Qt::AlignLeft | Qt::AlignVCenter,
++			u"GRAM"_q);
 +		const auto card = layout.megapotRect;
 +		p.setPen(QPen(QColor(0x25, 0x2E, 0x3B), 1));
 +		p.setBrush(QColor(0x19, 0x21, 0x2A));
@@ -66878,8 +66878,8 @@ index bffdc9f..9b321a2 100644
 +		p.setFont(WaltPanelFont(17, false));
 +		p.drawText(
 +			QRect(24, 228, 372, 26),
-+			tr::ayu_LocalWaltMiniMegapotText(tr::now),
-+			Qt::AlignHCenter | Qt::AlignVCenter);
++			Qt::AlignHCenter | Qt::AlignVCenter,
++			tr::ayu_LocalWaltMiniMegapotText(tr::now));
 +		p.setPen(Qt::NoPen);
 +		p.setBrush(QColor(0x4D, 0xA9, 0xF7));
 +		p.drawEllipse(QPoint(48, 278), 16, 16);
@@ -66887,12 +66887,12 @@ index bffdc9f..9b321a2 100644
 +		p.setFont(WaltPanelFont(16, true));
 +		p.drawText(
 +			QRect(32, 262, 32, 32),
-+			u"M"_q,
-+			Qt::AlignHCenter | Qt::AlignVCenter);
++			Qt::AlignHCenter | Qt::AlignVCenter,
++			u"M"_q);
 +		p.drawText(
 +			QRect(76, 262, 200, 32),
-+			u"Megapot"_q,
-+			Qt::AlignLeft | Qt::AlignVCenter);
++			Qt::AlignLeft | Qt::AlignVCenter,
++			u"Megapot"_q);
 +		p.setPen(Qt::NoPen);
 +		p.setBrush(QColor(0x3E, 0x8B, 0xCD));
 +		p.drawRoundedRect(layout.megapotOpenRect, 16, 16);
@@ -66900,8 +66900,8 @@ index bffdc9f..9b321a2 100644
 +		p.setFont(WaltPanelFont(15, true));
 +		p.drawText(
 +			layout.megapotOpenRect,
-+			tr::ayu_LocalWaltMiniMegapotOpen(tr::now),
-+			Qt::AlignHCenter | Qt::AlignVCenter);
++			Qt::AlignHCenter | Qt::AlignVCenter,
++			tr::ayu_LocalWaltMiniMegapotOpen(tr::now));
 +	}
 +
 +	[[nodiscard]] Hover hoverAt(const QPoint &pos) const {
@@ -67078,7 +67078,7 @@ index bffdc9f..9b321a2 100644
 +		}
 +	}
 +
-+	void leaveEvent(QEvent *e) override {
++	void leaveEventHook(QEvent *e) override {
 +		_hover = {};
 +		_pressed = {};
 +		update();
