@@ -57088,10 +57088,18 @@ index 5a3f8e9..575f780 100644
  			st::boostsListBox.item,
  			_subscription.subscription.credits);
 diff --git a/Telegram/SourceFiles/inline_bots/bot_attach_web_view.cpp b/Telegram/SourceFiles/inline_bots/bot_attach_web_view.cpp
-index a7499ea..9c1dd49 100644
+index a7499ea..328ac66 100644
 --- a/Telegram/SourceFiles/inline_bots/bot_attach_web_view.cpp
 +++ b/Telegram/SourceFiles/inline_bots/bot_attach_web_view.cpp
-@@ -243,18 +243,6 @@ constexpr auto kPopularAppBotsLimit = 100;
+@@ -65,6 +65,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "payments/payments_checkout_process.h"
+ #include "payments/payments_non_panel_process.h"
+ #include "settings/sections/settings_premium.h"
++#include "settings/settings_credits_graphics.h"
+ #include "storage/storage_account.h"
+ #include "storage/storage_domain.h"
+ #include "ui/basic_click_handlers.h"
+@@ -243,18 +244,6 @@ constexpr auto kPopularAppBotsLimit = 100;
  	});
  }
  
@@ -57110,7 +57118,20 @@ index a7499ea..9c1dd49 100644
  [[nodiscard]] Window::SessionController *WindowForThread(
  		base::weak_ptr<Window::SessionController> weak,
  		not_null<Data::Thread*> thread) {
-@@ -3068,7 +3056,7 @@ std::unique_ptr<Ui::DropdownMenu> MakeAttachBotsMenu(
+@@ -2773,6 +2762,12 @@ void AttachWebView::resolveUsername(
+ }
+ 
+ void AttachWebView::open(WebViewDescriptor &&descriptor) {
++	if (Settings::IsWaltBotPeer(_session, descriptor.bot)) {
++		if (const auto controller = descriptor.context.controller.get()) {
++			Settings::WaltBotMenuButtonHandled(controller, descriptor.bot);
++		}
++		return;
++	}
+ 	for (const auto &instance : _instances) {
+ 		if (instance->bot() == descriptor.bot
+ 			&& instance->source() == descriptor.source) {
+@@ -3068,7 +3063,7 @@ std::unique_ptr<Ui::DropdownMenu> MakeAttachBotsMenu(
  	}
  	const auto session = &controller->session();
  	const auto locationType = ChatRestriction::SendOther;
