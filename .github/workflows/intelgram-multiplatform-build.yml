@@ -51,7 +51,7 @@ on:
         type: string
 
 concurrency:
-  group: intelgram-multiplatform-build-${{ github.event_name == 'workflow_dispatch' && inputs.platform || 'all' }}
+  group: intelgram-multiplatform-build-v26
   cancel-in-progress: true
 
 permissions:
