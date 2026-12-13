@@ -1807,7 +1807,7 @@ literal 0
 HcmV?d00001
 
 diff --git a/Telegram/Resources/langs/lang.strings b/Telegram/Resources/langs/lang.strings
-index 7f49208..22d92e1 100644
+index 7f49208..932852a 100644
 --- a/Telegram/Resources/langs/lang.strings
 +++ b/Telegram/Resources/langs/lang.strings
 @@ -1908,10 +1908,13 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -2129,7 +2129,7 @@ index 7f49208..22d92e1 100644
  "ayu_CategoriesHeader" = "Categories";
  "ayu_SupportHeader" = "Support";
  "ayu_SupportDescription1" = "Support Development";
-@@ -8878,8 +9094,317 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -8878,8 +9094,318 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "ayu_SupportBoxReceiveBadgeInfo" = "After payment verification, you will receive a unique badge that will be displayed on your profile and visible to other users.";
  "ayu_CrashReporting" = "Crash Reporting";
  "ayu_CrashReportingDescription" = "When this option is enabled, you'll be prompted to send a report after the app crashes. You can decide whether to send it or not.";
@@ -2251,6 +2251,7 @@ index 7f49208..22d92e1 100644
 +"ayu_LocalWaltMiniAppsTitle2" = "to use GRAM";
 +"ayu_LocalWaltMiniMegapotText" = "Play to win $1,000,000 in prizes every day";
 +"ayu_LocalWaltMiniMegapotOpen" = "Open";
++"ayu_LocalWaltMiniMegapotWinDaily" = "Win daily";
 +"ayu_LocalWaltMiniPreview" = "This is a local preview and does nothing yet.";
 +"ayu_LocalWaltMiniSent" = "Sent {amount} GRAM";
 +"ayu_LocalWaltMiniReceived" = "Received {amount} GRAM";
@@ -2448,7 +2449,7 @@ index 7f49208..22d92e1 100644
  "ayu_DisableColorfulCover" = "Disable adaptive color";
  "ayu_EnableColorfulCover" = "Enable adaptive color";
  "ayu_CustomizationHeader" = "Customization";
-@@ -8938,14 +9463,14 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -8938,14 +9464,14 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "ayu_SettingsBiggerWindow" = "Bigger Window";
  "ayu_SettingsIncreaseWebviewHeight" = "Increase Content Height";
  "ayu_SettingsIncreaseWebviewWidth" = "Increase Content Width";
@@ -2465,7 +2466,7 @@ index 7f49208..22d92e1 100644
  "ayu_ImportDataDescription" = "It will replace the current database.";
  "ayu_ImportDataConfirm" = "Yes, replace existing";
  "ayu_ImportDataCancel" = "No, close window";
-@@ -9012,7 +9537,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -9012,7 +9538,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "ayu_FiltersClearPopupAltActionText" = "Clear unknown";
  "ayu_AppIconHeader" = "App Icon";
  "ayu_IconDefault" = "Default";
@@ -2474,7 +2475,7 @@ index 7f49208..22d92e1 100644
  "ayu_IconDiscord" = "Discord";
  "ayu_IconSpotify" = "Spotify";
  "ayu_IconExtera" = "extera";
-@@ -9022,8 +9547,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -9022,8 +9548,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "ayu_IconAyuTyan" = "AyuTyan";
  "ayu_WALMode" = "Enable WAL mode";
  "ayu_PushNotificationCount" = "FCM notifications received";
@@ -2485,7 +2486,7 @@ index 7f49208..22d92e1 100644
  "ayu_TelegramCacheDatabase" = "Telegram Messages Database";
  "ayu_ConfirmationsTitle" = "Send Confirmations";
  "ayu_StickerConfirmation" = "Stickers";
-@@ -9098,9 +9623,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -9098,9 +9624,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "ayu_SuggestGhostModeStoryText" = "Do you want to enable **Ghost Mode** before viewing the story?";
  "ayu_SuggestGhostModeStoryActionTextYes" = "Yes";
  "ayu_SuggestGhostModeStoryActionTextNo" = "No";
@@ -2497,7 +2498,7 @@ index 7f49208..22d92e1 100644
  "ayu_HideNextViewsDescriptionAyu" = "Hide my views forever, until Ghost Mode is disabled.";
  "ayu_EnableGhostModeStories" = "Enable Ghost Mode";
  "ayu_GhostModeIsActive" = "Ghost Mode is Active";
-@@ -9165,29 +9690,156 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -9165,29 +9691,156 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "ayu_ContextCopyID" = "Copy ID";
  "ayu_IDCopiedToast" = "ID copied to clipboard.";
  "ayu_ContextHideMessage" = "Hide";
@@ -62534,7 +62535,7 @@ index 5691c34..a778618 100644
  
  	const auto badge = Ui::CreateChild<Ui::RpWidget>(button.get());
 diff --git a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
-index bffdc9f..aa46876 100644
+index bffdc9f..858761c 100644
 --- a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 +++ b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 @@ -12,6 +12,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -67818,7 +67819,7 @@ index bffdc9f..aa46876 100644
 +		p.drawText(
 +			QRect(40, 344, 340, 92),
 +			Qt::AlignLeft | Qt::AlignTop | Qt::TextWordWrap,
-+			tr::ayu_LocalWaltMiniMegapotPlayWin(tr::now));
++			tr::ayu_LocalWaltMiniMegapotText(tr::now));
 +		p.setPen(Qt::NoPen);
 +		p.setBrush(QColor(0x1B, 0x25, 0x31));
 +		p.drawRoundedRect(QRect(32, 466, 356, 72), 16, 16);
@@ -67839,7 +67840,7 @@ index bffdc9f..aa46876 100644
 +		p.drawText(
 +			QRect(104, 478, 180, 24),
 +			Qt::AlignLeft | Qt::AlignVCenter,
-+			tr::ayu_LocalWaltMiniMegapot(tr::now));
++			tr::ayu_LocalWaltMiniMegapotTitle(tr::now));
 +		p.setPen(QColor(0xAC, 0xAF, 0xB3));
 +		p.setFont(WaltPanelFont(14, false));
 +		p.drawText(
