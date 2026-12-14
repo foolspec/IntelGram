@@ -36,7 +36,27 @@ def require_sha256(path: pathlib.Path, expected: str, label: str) -> None:
         fail(f"{label} has SHA-256 {actual}, expected {expected}")
 
 
+def git_output(root: pathlib.Path, args: tuple[str, ...], label: str) -> str:
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(root), *args],
+            check=True,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="surrogateescape",
+        )
+    except (OSError, subprocess.CalledProcessError) as error:
+        fail(f"{label} failed: {error}")
+    if result.stdout is None:
+        fail(f"{label} produced no output")
+    return result.stdout
+
+
 def main() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
     if len(sys.argv) != 2:
         fail("usage: validate_intelgram_patch.py SOURCE_ROOT")
     root = pathlib.Path(sys.argv[1]).resolve()
@@ -444,12 +464,11 @@ def main() -> None:
         "Telegram branding source icon",
     )
 
-    lib_ui_commit = subprocess.run(
-        ["git", "-C", str(root / "Telegram/lib_ui"), "rev-parse", "HEAD"],
-        check=True,
-        capture_output=True,
-        text=True,
-    ).stdout.strip()
+    lib_ui_commit = git_output(
+        root / "Telegram/lib_ui",
+        ("rev-parse", "HEAD"),
+        "git rev-parse in Telegram/lib_ui",
+    ).strip()
     if lib_ui_commit != LIB_UI_COMMIT:
         fail(
             "Telegram/lib_ui is not at the pinned IntelGram motion commit "
@@ -465,20 +484,11 @@ def main() -> None:
         if (root / path).exists():
             fail(f"removed novelty theme is still present: {path}")
 
-    diff = subprocess.run(
-        [
-            "git",
-            "-C",
-            str(root),
-            "diff",
-            "--unified=0",
-            "--no-ext-diff",
-            BASELINE,
-        ],
-        check=True,
-        capture_output=True,
-        text=True,
-    ).stdout
+    diff = git_output(
+        root,
+        ("diff", "--unified=0", "--no-ext-diff", BASELINE),
+        "git diff against the baseline",
+    )
     added = "\n".join(
         line[1:]
         for line in diff.splitlines()
