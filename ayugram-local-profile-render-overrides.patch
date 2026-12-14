@@ -1807,7 +1807,7 @@ literal 0
 HcmV?d00001
 
 diff --git a/Telegram/Resources/langs/lang.strings b/Telegram/Resources/langs/lang.strings
-index 7f49208..932852a 100644
+index 7f49208..f1be145 100644
 --- a/Telegram/Resources/langs/lang.strings
 +++ b/Telegram/Resources/langs/lang.strings
 @@ -1908,10 +1908,13 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -2129,7 +2129,7 @@ index 7f49208..932852a 100644
  "ayu_CategoriesHeader" = "Categories";
  "ayu_SupportHeader" = "Support";
  "ayu_SupportDescription1" = "Support Development";
-@@ -8878,8 +9094,318 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -8878,8 +9094,394 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "ayu_SupportBoxReceiveBadgeInfo" = "After payment verification, you will receive a unique badge that will be displayed on your profile and visible to other users.";
  "ayu_CrashReporting" = "Crash Reporting";
  "ayu_CrashReportingDescription" = "When this option is enabled, you'll be prompted to send a report after the app crashes. You can decide whether to send it or not.";
@@ -2296,6 +2296,82 @@ index 7f49208..932852a 100644
 +"ayu_LocalWaltMiniMegapotClaimedToast" = "Claimed {amount} from Megapot.";
 +"ayu_LocalWaltMiniTodayAt" = "Today at {time}";
 +"ayu_LocalWaltMiniYesterdayAt" = "Yesterday at {time}";
++"ayu_LocalWaltMiniSettings" = "Settings";
++"ayu_LocalWaltMiniReload" = "Reload Page";
++"ayu_LocalWaltMiniReloaded" = "Reloaded.";
++"ayu_LocalWaltMiniMyStars" = "My Stars";
++"ayu_LocalWaltMiniStarsBalance" = "{count} Stars";
++"ayu_LocalWaltMiniStarsPackage" = "{count} Stars";
++"ayu_LocalWaltMiniStarsTopUp" = "Top up";
++"ayu_LocalWaltMiniStarsAdded" = "Added {count} Stars.";
++"ayu_LocalWaltMiniContractVersion" = "Contract version";
++"ayu_LocalWaltMiniContractW5Sub" = "Wallet contract W5";
++"ayu_LocalWaltMiniContractVr4Sub" = "Wallet contract VR4";
++"ayu_LocalWaltMiniLanguage" = "Language";
++"ayu_LocalWaltMiniDefaultCurrency" = "Default currency";
++"ayu_LocalWaltMiniAddHomeScreen" = "Add to Home Screen";
++"ayu_LocalWaltMiniAddHomeScreenText" = "Add Walt to your home screen for quick access to your DeFi Account. On desktop, copy the link and create a shortcut to it.";
++"ayu_LocalWaltMiniCopyLink" = "Copy link";
++"ayu_LocalWaltMiniSignOut" = "Sign out of DeFi Account";
++"ayu_LocalWaltMiniDepositExternal" = "External Wallet";
++"ayu_LocalWaltMiniDepositExternalSub" = "Copy address or scan the QR code";
++"ayu_LocalWaltMiniDepositStablecoins" = "Stablecoins";
++"ayu_LocalWaltMiniDepositStablecoinsSub" = "USDT and USDC from other networks";
++"ayu_LocalWaltMiniDepositOtherCrypto" = "Other Crypto";
++"ayu_LocalWaltMiniDepositOtherCryptoSub" = "BTC, ETH, SOL and more to GRAM";
++"ayu_LocalWaltMiniDepositApplePay" = "Buy with Apple Pay";
++"ayu_LocalWaltMiniDepositApplePaySub" = "Buy GRAM with a bank card";
++"ayu_LocalWaltMiniDepositP2p" = "P2P Market";
++"ayu_LocalWaltMiniDepositP2pSub" = "Buy from other users with P2P Express";
++"ayu_LocalWaltMiniMyAddress" = "My Address";
++"ayu_LocalWaltMiniCopyAddress" = "Copy address";
++"ayu_LocalWaltMiniDepositNoMemo" = "No memo or tag required on TON";
++"ayu_LocalWaltMiniAmountUsd" = "Amount";
++"ayu_LocalWaltMiniAmount" = "Amount";
++"ayu_LocalWaltMiniYouReceiveAmount" = "You receive: {amount}";
++"ayu_LocalWaltMiniPayApplePay" = "Pay with Apple Pay";
++"ayu_LocalWaltMiniDepositNote" = "Deposit";
++"ayu_LocalWaltMiniDeposited" = "Deposited {amount}.";
++"ayu_LocalWaltMiniAppGiftCardsSub" = "Gift cards for popular services";
++"ayu_LocalWaltMiniAppMiraSub" = "AI assistant inside Telegram";
++"ayu_LocalWaltMiniAppTravelSub" = "Flights and hotels with crypto";
++"ayu_LocalWaltMiniAppVpnSub" = "Fast and secure VPN";
++"ayu_LocalWaltMiniAppGetgemsSub" = "NFT marketplace on TON";
++"ayu_LocalWaltMiniAppTonMobileSub" = "Mobile plans and eSIM";
++"ayu_LocalWaltMiniAppAlphaTapSub" = "Tap and earn rewards";
++"ayu_LocalWaltMiniAppPredictSub" = "Prediction markets";
++"ayu_LocalWaltMiniPrice" = "Price";
++"ayu_LocalWaltMiniBalance" = "Balance";
++"ayu_LocalWaltMiniAppOpen" = "Open · {amount}";
++"ayu_LocalWaltMiniAppActivated" = "{name} is ready.";
++"ayu_LocalWaltMiniEarnDepositTitle" = "Deposit {token}";
++"ayu_LocalWaltMiniEarnMinimum" = "Minimum deposit is 1 {token}.";
++"ayu_LocalWaltMiniContinue" = "Continue";
++"ayu_LocalWaltMiniReview" = "Review";
++"ayu_LocalWaltMiniNetworkFee" = "Network fee";
++"ayu_LocalWaltMiniTotal" = "Total";
++"ayu_LocalWaltMiniConfirmDeposit" = "Confirm and Deposit";
++"ayu_LocalWaltMiniConfirm" = "Confirm";
++"ayu_LocalWaltMiniTransferTelegramUser" = "Telegram user";
++"ayu_LocalWaltMiniTransferTelegramUserSub" = "Send by username";
++"ayu_LocalWaltMiniExternalWallet" = "External Wallet";
++"ayu_LocalWaltMiniTransferExternalSub" = "Send to a TON address";
++"ayu_LocalWaltMiniUsername" = "Username";
++"ayu_LocalWaltMiniRecipientAddress" = "Recipient address";
++"ayu_LocalWaltMiniAddressPlaceholder" = "Enter address";
++"ayu_LocalWaltMiniClaimWindow" = "14 days to claim";
++"ayu_LocalWaltMiniSend" = "Send";
++"ayu_LocalWaltMiniInvalidRecipient" = "Enter a valid recipient.";
++"ayu_LocalWaltMiniTransferNote" = "Transfer to {name}";
++"ayu_LocalWaltMiniTransferSent" = "Sent {amount}.";
++"ayu_LocalWaltMiniWithdrawTonWallet" = "External TON wallet";
++"ayu_LocalWaltMiniWithdrawExchange" = "Exchange";
++"ayu_LocalWaltMiniWithdrawOtherUsdt" = "USDT on another network";
++"ayu_LocalWaltMiniWithdrawCustodial" = "Custodial Walt account";
++"ayu_LocalWaltMiniWithdrawBankCard" = "Sell to bank card";
++"ayu_LocalWaltMiniCardNumber" = "Card number";
++"ayu_LocalWaltMiniRecipient" = "Recipient";
++"ayu_LocalWaltMiniWithdrawn" = "Withdrawn {amount}.";
 +"ayu_LocalProfileChannelHeader" = "Local channel showcase";
 +"ayu_LocalProfileChannelEnabled" = "Show a public channel on my local profile";
 +"ayu_LocalProfileChannelChoose" = "Choose showcase channel";
@@ -2449,7 +2525,7 @@ index 7f49208..932852a 100644
  "ayu_DisableColorfulCover" = "Disable adaptive color";
  "ayu_EnableColorfulCover" = "Enable adaptive color";
  "ayu_CustomizationHeader" = "Customization";
-@@ -8938,14 +9464,14 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -8938,14 +9540,14 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "ayu_SettingsBiggerWindow" = "Bigger Window";
  "ayu_SettingsIncreaseWebviewHeight" = "Increase Content Height";
  "ayu_SettingsIncreaseWebviewWidth" = "Increase Content Width";
@@ -2466,7 +2542,7 @@ index 7f49208..932852a 100644
  "ayu_ImportDataDescription" = "It will replace the current database.";
  "ayu_ImportDataConfirm" = "Yes, replace existing";
  "ayu_ImportDataCancel" = "No, close window";
-@@ -9012,7 +9538,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -9012,7 +9614,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "ayu_FiltersClearPopupAltActionText" = "Clear unknown";
  "ayu_AppIconHeader" = "App Icon";
  "ayu_IconDefault" = "Default";
@@ -2475,7 +2551,7 @@ index 7f49208..932852a 100644
  "ayu_IconDiscord" = "Discord";
  "ayu_IconSpotify" = "Spotify";
  "ayu_IconExtera" = "extera";
-@@ -9022,8 +9548,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -9022,8 +9624,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "ayu_IconAyuTyan" = "AyuTyan";
  "ayu_WALMode" = "Enable WAL mode";
  "ayu_PushNotificationCount" = "FCM notifications received";
@@ -2486,7 +2562,7 @@ index 7f49208..932852a 100644
  "ayu_TelegramCacheDatabase" = "Telegram Messages Database";
  "ayu_ConfirmationsTitle" = "Send Confirmations";
  "ayu_StickerConfirmation" = "Stickers";
-@@ -9098,9 +9624,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -9098,9 +9700,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "ayu_SuggestGhostModeStoryText" = "Do you want to enable **Ghost Mode** before viewing the story?";
  "ayu_SuggestGhostModeStoryActionTextYes" = "Yes";
  "ayu_SuggestGhostModeStoryActionTextNo" = "No";
@@ -2498,7 +2574,7 @@ index 7f49208..932852a 100644
  "ayu_HideNextViewsDescriptionAyu" = "Hide my views forever, until Ghost Mode is disabled.";
  "ayu_EnableGhostModeStories" = "Enable Ghost Mode";
  "ayu_GhostModeIsActive" = "Ghost Mode is Active";
-@@ -9165,29 +9691,156 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -9165,29 +9767,156 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  "ayu_ContextCopyID" = "Copy ID";
  "ayu_IDCopiedToast" = "ID copied to clipboard.";
  "ayu_ContextHideMessage" = "Hide";
@@ -62535,7 +62611,7 @@ index 5691c34..a778618 100644
  
  	const auto badge = Ui::CreateChild<Ui::RpWidget>(button.get());
 diff --git a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
-index bffdc9f..858761c 100644
+index bffdc9f..ab4bf91 100644
 --- a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 +++ b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 @@ -12,6 +12,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -62583,7 +62659,7 @@ index bffdc9f..858761c 100644
  #include "info/channel_statistics/boosts/giveaway/boost_badge.h" // InfiniteRadialAnimationWidget.
  #include "info/channel_statistics/earn/info_channel_earn_widget.h" // Info::ChannelEarn::Make.
  #include "info/channel_statistics/earn/earn_format.h"
-@@ -59,18 +69,27 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -59,18 +69,28 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "lottie/lottie_single_player.h"
  #include "main/main_app_config.h"
  #include "main/main_session.h"
@@ -62595,6 +62671,7 @@ index bffdc9f..858761c 100644
 +#include "payments/ui/payments_panel.h"
 +#include "payments/ui/payments_panel_data.h"
 +#include "payments/ui/payments_panel_delegate.h"
++#include "qr/qr_generate.h"
  #include "settings/settings_common_session.h"
  #include "settings/sections/settings_credits.h"
  #include "statistics/widgets/chart_header_widget.h"
@@ -62611,7 +62688,7 @@ index bffdc9f..858761c 100644
  #include "ui/effects/credits_graphics.h"
  #include "ui/effects/loading_element.h"
  #include "ui/effects/premium_graphics.h"
-@@ -78,6 +97,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -78,6 +98,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "ui/effects/premium_top_bar.h"
  #include "ui/effects/toggle_arrow.h"
  #include "ui/image/image_prepare.h"
@@ -62619,7 +62696,7 @@ index bffdc9f..858761c 100644
  #include "ui/layers/generic_box.h"
  #include "ui/painter.h"
  #include "ui/rect.h"
-@@ -88,6 +108,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -88,6 +109,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "ui/vertical_list.h"
  #include "ui/widgets/buttons.h"
  #include "ui/widgets/discrete_sliders.h"
@@ -62627,7 +62704,7 @@ index bffdc9f..858761c 100644
  #include "ui/widgets/fields/number_input.h"
  #include "ui/widgets/popup_menu.h"
  #include "ui/widgets/labels.h"
-@@ -97,6 +118,11 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -97,6 +119,11 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "ui/wrap/slide_wrap.h"
  #include "ui/wrap/vertical_layout.h"
  #include "ui/ui_utility.h"
@@ -62639,7 +62716,7 @@ index bffdc9f..858761c 100644
  #include "window/window_session_controller.h"
  #include "styles/style_boxes.h"
  #include "styles/style_calls.h"
-@@ -109,14 +135,38 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -109,14 +136,38 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "styles/style_layers.h"
  #include "styles/style_media_view.h"
  #include "styles/style_menu_icons.h"
@@ -62678,7 +62755,7 @@ index bffdc9f..858761c 100644
  namespace Settings {
  namespace {
  
-@@ -282,6 +332,48 @@ void ConvertStarGift(
+@@ -282,6 +333,48 @@ void ConvertStarGift(
  	}).send();
  }
  
@@ -62727,14 +62804,22 @@ index bffdc9f..858761c 100644
  void AddViewMediaHandler(
  		not_null<Ui::RpWidget*> thumb,
  		std::shared_ptr<ChatHelpers::Show> show,
-@@ -378,49 +470,7113 @@ void AddViewMediaHandler(
- 		} else if (e->type() == QEvent::Leave) {
- 			state->over = false;
- 		}
--	}, thumb->lifetime());
-+	}, thumb->lifetime());
-+}
-+
+@@ -381,46 +474,8617 @@ void AddViewMediaHandler(
+ 	}, thumb->lifetime());
+ }
+ 
+-[[nodiscard]] PeerId SpendPurposePeerId(
+-		not_null<Data::Session*> owner,
+-		const SmallBalanceSource &source) {
+-	const auto peerIfBotOrChannel = [&](PeerId id) -> PeerId {
+-		if (!id) {
+-			return PeerId();
+-		}
+-		const auto peer = owner->peer(id);
+-		if (const auto broadcast = peer->monoforumBroadcast()) {
+-			return broadcast->id;
+-		} else if (!peer->isBot() && !peer->isChannel()) {
+-			return PeerId();
 +[[nodiscard]] PeerId SpendPurposePeerId(
 +		not_null<Data::Session*> owner,
 +		const SmallBalanceSource &source) {
@@ -64033,10 +64118,12 @@ index bffdc9f..858761c 100644
 +
 +class LocalWaltWelcomeBox final : public Ui::BoxContent {
 +public:
-+	explicit LocalWaltWelcomeBox(
++	LocalWaltWelcomeBox(
 +		QWidget *,
-+		Fn<void()> openWallet)
-+	: _openWallet(std::move(openWallet)) {
++		Fn<void()> openWallet,
++		Fn<void()> openSettings)
++	: _openWallet(std::move(openWallet))
++	, _openSettings(std::move(openSettings)) {
 +	}
 +
 +protected:
@@ -64118,7 +64205,7 @@ index bffdc9f..858761c 100644
 +			setMenuOpen(!_menuOpen);
 +		} else if (hover == Hover::MenuItem) {
 +			const auto index = [&] {
-+				for (auto i = 0; i < 3; ++i) {
++				for (auto i = 0; i < 2; ++i) {
 +					if (menuItemRect(i).contains(e->pos())) {
 +						return i;
 +					}
@@ -64127,14 +64214,14 @@ index bffdc9f..858761c 100644
 +			}();
 +			setMenuOpen(false);
 +			if (index == 0) {
-+				QDesktopServices::openUrl(
-+					QUrl(u"https://t.me/walt_news"_q));
++				closeBox();
++				_openSettings();
 +			} else if (index == 1) {
-+				QDesktopServices::openUrl(
-+					QUrl(u"https://telegram.org/tos"_q));
-+			} else if (index == 2) {
-+				QDesktopServices::openUrl(
-+					QUrl(u"https://telegram.org/privacy"_q));
++				_enter = 0.;
++				_enterAnim.start([this] {
++					_enter = _enterAnim.value(1.);
++					update();
++				}, 0., 1., 420, anim::easeOutCubic);
 +			}
 +		} else if (hover == Hover::Primary || hover == Hover::Secondary) {
 +			closeBox();
@@ -64187,7 +64274,7 @@ index bffdc9f..858761c 100644
 +		} else if (menuRect().contains(point)) {
 +			return Hover::Menu;
 +		} else if (_menuOpen) {
-+			for (auto i = 0; i < 3; ++i) {
++			for (auto i = 0; i < 2; ++i) {
 +				if (menuItemRect(i).contains(point)) {
 +					return Hover::MenuItem;
 +				}
@@ -64465,14 +64552,13 @@ index bffdc9f..858761c 100644
 +		p.translate(0, -8. * (1. - _menuProgress));
 +		p.setPen(QPen(QColor(0x2D, 0x32, 0x36), 1));
 +		p.setBrush(QColor(0x1F, 0x26, 0x2E));
-+		p.drawRoundedRect(QRect(204, 56, 200, 132), 12, 12);
++		p.drawRoundedRect(QRect(204, 56, 200, 88), 12, 12);
 +		const auto labels = std::vector<QString>{
-+			u"Join Walt News"_q,
-+			u"Terms of Use"_q,
-+			u"Privacy Policy"_q,
++			tr::ayu_LocalWaltMiniSettings(tr::now),
++			tr::ayu_LocalWaltMiniReload(tr::now),
 +		};
 +		p.setFont(WaltPanelFont(16, false));
-+		for (auto i = 0; i < 3; ++i) {
++		for (auto i = 0; i < 2; ++i) {
 +			const auto row = menuItemRect(i);
 +			if (_hover == Hover::MenuItem
 +				&& row.contains(mapFromGlobal(QCursor::pos()))) {
@@ -64490,6 +64576,7 @@ index bffdc9f..858761c 100644
 +	}
 +
 +	Fn<void()> _openWallet;
++	Fn<void()> _openSettings;
 +	QSvgRenderer _tonRenderer;
 +	QSvgRenderer _planeRenderer;
 +	Hover _hover = Hover::None;
@@ -64573,7 +64660,8 @@ index bffdc9f..858761c 100644
 +void ShowLocalWaltWelcomePanel(
 +	not_null<Window::SessionController*> controller);
 +void ShowLocalWaltMiniAppPanel(
-+	not_null<Window::SessionController*> controller);
++	not_null<Window::SessionController*> controller,
++	bool openSettings = false);
 +void OpenWaltNewsChannel(not_null<Window::SessionController*> controller);
 +void ShowLocalWalletSendBox(
 +	not_null<Window::SessionController*> controller);
@@ -64609,6 +64697,10 @@ index bffdc9f..858761c 100644
 +	QString drawNumbers;
 +	int64 drawDate = 0;
 +	QString address;
++	int contractVersion = 0;
++	QString language;
++	QString currency;
++	bool signedOut = false;
 +};
 +
 +[[nodiscard]] bool WaltMiniRateSane(const QString &symbol, double price);
@@ -64633,6 +64725,10 @@ index bffdc9f..858761c 100644
 +	result.address = object.value(u"wa"_q).toString();
 +	result.drawNumbers = object.value(u"md"_q).toString();
 +	result.drawDate = int64(object.value(u"mdd"_q).toDouble());
++	result.contractVersion = object.value(u"cv"_q).toInt();
++	result.language = object.value(u"lg"_q).toString();
++	result.currency = object.value(u"cu"_q).toString();
++	result.signedOut = object.value(u"so"_q).toBool();
 +	for (const auto &value : object.value(u"e"_q).toArray()) {
 +		const auto entry = value.toObject();
 +		result.earn.push_back({
@@ -64716,6 +64812,10 @@ index bffdc9f..858761c 100644
 +		{ u"wa"_q, state.address },
 +		{ u"md"_q, state.drawNumbers },
 +		{ u"mdd"_q, double(state.drawDate) },
++		{ u"cv"_q, state.contractVersion },
++		{ u"lg"_q, state.language },
++		{ u"cu"_q, state.currency },
++		{ u"so"_q, state.signedOut },
 +	});
 +	AyuSettings::localStars(session).setLocalWaltMiniApp(
 +		QString::fromUtf8(doc.toJson(QJsonDocument::Compact)));
@@ -64908,6 +65008,41 @@ index bffdc9f..858761c 100644
 +	{ WaltMiniTokenIcon::Usde, "USDe", "USDe", 0. },
 +};
 +
++struct WaltMiniAppService {
++	const char *name;
++	const char *glyph;
++	uint32 color;
++	double price;
++};
++
++const WaltMiniAppService kWaltAppServices[] = {
++	{ "Gift Cards", "G", 0xE8913D, 10. },
++	{ "Mira", "M", 0x7B61C9, 5. },
++	{ "TON Travel", "T", 0x3E8BCD, 25. },
++	{ "TON VPN", "V", 0x2E9E6B, 4.99 },
++	{ "Getgems", "G", 0xC94F7C, 15. },
++	{ "TonMobile", "T", 0x4A6FA5, 9.99 },
++	{ "AlphaTap", "A", 0xB8860B, 3. },
++	{ "Predict with Polymarket", "P", 0x31517D, 5. },
++};
++
++struct WaltMiniCurrency {
++	const char *code;
++	const char *symbol;
++	double rate;
++};
++
++const WaltMiniCurrency kWaltCurrencies[] = {
++	{ "USD", "$", 1. },
++	{ "EUR", "€", 0.92 },
++	{ "GBP", "£", 0.79 },
++	{ "RUB", "₽", 90. },
++	{ "UAH", "₴", 41. },
++	{ "KZT", "₸", 470. },
++	{ "UZS", "so'm", 12700. },
++	{ "TRY", "₺", 34. },
++};
++
 +[[nodiscard]] QString WaltMiniSymbolFor(WaltMiniTokenIcon icon) {
 +	for (const auto &token : kWaltSwapTokens) {
 +		if (token.icon == icon) {
@@ -65061,11 +65196,13 @@ index bffdc9f..858761c 100644
 +
 +class LocalWaltMiniAppBox final : public Ui::BoxContent {
 +public:
-+	explicit LocalWaltMiniAppBox(
++	LocalWaltMiniAppBox(
 +		QWidget *,
-+		not_null<Window::SessionController*> controller)
++		not_null<Window::SessionController*> controller,
++		bool openSettings = false)
 +	: _controller(controller)
-+	, _session(&controller->session()) {
++	, _session(&controller->session())
++	, _openSettings(openSettings) {
 +	}
 +
 +protected:
@@ -65102,6 +65239,24 @@ index bffdc9f..858761c 100644
 +			SaveLocalWaltMiniState(_session, _mini);
 +		}
 +		_address = _mini.address;
++		{
++			const auto data = Qr::Encode(
++				_address,
++				Qr::Redundancy::Quartile);
++			if (data.size > 0) {
++				const auto ratio = style::DevicePixelRatio();
++				const auto pixel = std::max(1, 232 / data.size);
++				_qrImage = Qr::Generate(
++					data,
++					pixel * ratio,
++					Qt::black,
++					Qt::white);
++				_qrImage.setDevicePixelRatio(ratio);
++			}
++		}
++		if (_openSettings) {
++			_detail = Detail::Settings;
++		}
 +		refreshGram();
 +		fetchRates();
 +		resolveMegapotDraws();
@@ -65163,8 +65318,33 @@ index bffdc9f..858761c 100644
 +
 +private:
 +	enum class Tab { DeFi, Swap, Earn, Apps };
-+	enum class Detail { None, GramEarn, UsdeEarn, TokenPicker, Megapot };
-+	enum class EditTarget { None, From, To, EarnAmount };
++	enum class Detail {
++		None,
++		GramEarn,
++		UsdeEarn,
++		TokenPicker,
++		Megapot,
++		Settings,
++		MyStars,
++		ContractVersion,
++		Language,
++		Currency,
++		HomeScreen,
++		DepositOptions,
++		DepositExternal,
++		DepositMethod,
++		AppsService,
++		EarnDeposit,
++		EarnReview,
++		TransferToken,
++		TransferDest,
++		TransferUser,
++		TransferExternal,
++		WithdrawDest,
++		WithdrawForm,
++		WithdrawReview,
++	};
++	enum class EditTarget { None, From, To, EarnAmount, FlowAmount, FlowText };
 +	enum class HoverKind {
 +		None,
 +		Close,
@@ -65196,7 +65376,11 @@ index bffdc9f..858761c 100644
 +		EarnUnstake,
 +		TermsLink,
 +		MegapotOpen,
-+		AppsEarn,
++		AppRow,
++		FlowRow,
++		FlowButton,
++		FlowInput,
++		FlowAmount,
 +		MegapotMinus,
 +		MegapotPlus,
 +		MegapotBuy,
@@ -65246,7 +65430,11 @@ index bffdc9f..858761c 100644
 +		QRect termsRect;
 +		QRect megapotRect;
 +		QRect megapotOpenRect;
-+		QRect appsEarnRect;
++		QRect appRowRect[8];
++		std::vector<QRect> flowRowRects;
++		QRect flowButtonRect;
++		QRect flowInputRect;
++		QRect flowAmountRect;
 +		QRect megapotMinusRect;
 +		QRect megapotPlusRect;
 +		QRect megapotBuyRect;
@@ -65255,7 +65443,7 @@ index bffdc9f..858761c 100644
 +		QRect tabRect[4];
 +		QRect closeRect;
 +		QRect menuRect;
-+		QRect menuItemRect[4];
++		QRect menuItemRect[2];
 +		QRect backRect;
 +	};
 +
@@ -65263,6 +65451,14 @@ index bffdc9f..858761c 100644
 +	not_null<Main::Session*> _session;
 +	Tab _tab = Tab::DeFi;
 +	Detail _detail = Detail::None;
++	std::vector<Detail> _detailStack;
++	bool _openSettings = false;
++	int _flowIndex = 0;
++	int _transferIndex = 0;
++	QString _flowText;
++	QString _flowAmountText = u"0"_q;
++	bool _earnGram = true;
++	QImage _qrImage;
 +	int _scroll = 0;
 +	Hover _hover;
 +	Hover _pressed;
@@ -65383,6 +65579,7 @@ index bffdc9f..858761c 100644
 +		const auto direction = (int(tab) >= int(_tab)) ? 1 : -1;
 +		_tab = tab;
 +		_detail = Detail::None;
++		_detailStack.clear();
 +		_editing = EditTarget::None;
 +		resetScroll();
 +		const auto from = _tabPillPos;
@@ -65396,14 +65593,31 @@ index bffdc9f..858761c 100644
 +	}
 +
 +	void openDetail(Detail detail) {
++		_detailStack.push_back(_detail);
 +		_detail = detail;
++		_editing = EditTarget::None;
 +		resetScroll();
 +		animateContent(30);
 +		update();
 +	}
 +
 +	void closeDetail() {
++		_detail = _detailStack.empty()
++			? Detail::None
++			: _detailStack.back();
++		if (!_detailStack.empty()) {
++			_detailStack.pop_back();
++		}
++		_editing = EditTarget::None;
++		resetScroll();
++		animateContent(-30);
++		update();
++	}
++
++	void closeAllDetails() {
 +		_detail = Detail::None;
++		_detailStack.clear();
++		_editing = EditTarget::None;
 +		resetScroll();
 +		animateContent(-30);
 +		update();
@@ -65722,19 +65936,17 @@ index bffdc9f..858761c 100644
 +	void paintMenu(QPainter &p) {
 +		const auto layout = computeLayout();
 +		const auto labels = std::vector<QString>{
-+			u"Copy address"_q,
-+			tr::ayu_LocalWaltMiniJoinNews(tr::now),
-+			u"Terms of Use"_q,
-+			u"Privacy Policy"_q,
++			tr::ayu_LocalWaltMiniSettings(tr::now),
++			tr::ayu_LocalWaltMiniReload(tr::now),
 +		};
 +		p.save();
 +		p.setOpacity(_menuProgress);
 +		p.translate(0, -8. * (1. - _menuProgress));
 +		p.setPen(QPen(QColor(0x2D, 0x32, 0x36), 1));
 +		p.setBrush(QColor(0x1F, 0x26, 0x2E));
-+		p.drawRoundedRect(QRect(204, 64, 200, 176), 12, 12);
++		p.drawRoundedRect(QRect(204, 64, 200, 88), 12, 12);
 +		p.setFont(WaltPanelFont(15, false));
-+		for (auto i = 0; i < 4; ++i) {
++		for (auto i = 0; i < 2; ++i) {
 +			const auto row = layout.menuItemRect[i];
 +			if ((_hover.kind == HoverKind::MenuItem
 +					&& _hover.index == i)
@@ -66183,11 +66395,65 @@ index bffdc9f..858761c 100644
 +		return 0;
 +	}
 +
++	[[nodiscard]] bool isFlowDetail() const {
++		switch (_detail) {
++		case Detail::Settings:
++		case Detail::MyStars:
++		case Detail::ContractVersion:
++		case Detail::Language:
++		case Detail::Currency:
++		case Detail::HomeScreen:
++		case Detail::DepositOptions:
++		case Detail::DepositExternal:
++		case Detail::DepositMethod:
++		case Detail::AppsService:
++		case Detail::EarnDeposit:
++		case Detail::EarnReview:
++		case Detail::TransferToken:
++		case Detail::TransferDest:
++		case Detail::TransferUser:
++		case Detail::TransferExternal:
++		case Detail::WithdrawDest:
++		case Detail::WithdrawForm:
++		case Detail::WithdrawReview:
++			return true;
++		default:
++			return false;
++		}
++	}
++
++	[[nodiscard]] int flowRowCount() const {
++		switch (_detail) {
++		case Detail::Settings: return 6;
++		case Detail::MyStars: return 3;
++		case Detail::ContractVersion: return 2;
++		case Detail::Language: return 8;
++		case Detail::Currency: return 8;
++		case Detail::DepositOptions: return 6;
++		case Detail::AppsService: return 2;
++		case Detail::EarnReview: return 3;
++		case Detail::TransferToken:
++			return int(heldTokenIndices().size());
++		case Detail::TransferDest: return 2;
++		case Detail::WithdrawDest: return 5;
++		case Detail::WithdrawReview: return 4;
++		default: return 0;
++		}
++	}
++
++	[[nodiscard]] int flowRowsTop() const {
++		switch (_detail) {
++		case Detail::MyStars: return 184;
++		case Detail::AppsService: return 264;
++		default: return 88;
++		}
++	}
++
 +	[[nodiscard]] WaltMiniLayout computeLayout() const {
 +		auto layout = WaltMiniLayout();
 +		layout.closeRect = QRect(384, 16, 24, 24);
 +		layout.menuRect = QRect(344, 16, 28, 24);
-+		for (auto i = 0; i < 4; ++i) {
++		for (auto i = 0; i < 2; ++i) {
 +			layout.menuItemRect[i] = QRect(204, 64 + i * 44, 200, 44);
 +		}
 +		layout.backRect = QRect(12, 16, 24, 24);
@@ -66214,7 +66480,55 @@ index bffdc9f..858761c 100644
 +			layout.contentHeight = y + 16;
 +			return layout;
 +		}
-+		if (_detail != Detail::None) {
++		if (isFlowDetail()) {
++			const auto rows = flowRowCount();
++			const auto top = flowRowsTop();
++			for (auto i = 0; i < rows; ++i) {
++				layout.flowRowRects.push_back(
++					QRect(16, top + i * 64, 388, 64));
++			}
++			auto bottom = top + rows * 64;
++			switch (_detail) {
++			case Detail::HomeScreen:
++				layout.flowButtonRect = QRect(16, 320, 388, 52);
++				bottom = 372;
++				break;
++			case Detail::DepositExternal:
++				layout.flowButtonRect = QRect(16, 440, 388, 52);
++				bottom = 540;
++				break;
++			case Detail::DepositMethod:
++			case Detail::EarnDeposit:
++				layout.flowAmountRect = QRect(16, 120, 388, 64);
++				layout.flowButtonRect = QRect(16, 264, 388, 52);
++				bottom = 340;
++				break;
++			case Detail::TransferUser:
++			case Detail::TransferExternal:
++			case Detail::WithdrawForm:
++				layout.flowInputRect = QRect(16, 104, 388, 56);
++				layout.flowAmountRect = QRect(16, 176, 388, 64);
++				layout.flowButtonRect = QRect(16, 312, 388, 52);
++				bottom = 388;
++				break;
++			case Detail::AppsService:
++			case Detail::EarnReview:
++			case Detail::WithdrawReview:
++				layout.flowButtonRect = QRect(
++					16,
++					bottom + 16,
++					388,
++					52);
++				bottom += 16 + 52;
++				break;
++			default:
++				break;
++			}
++			layout.contentHeight = bottom + 24;
++			return layout;
++		}
++		if (_detail == Detail::GramEarn
++			|| _detail == Detail::UsdeEarn) {
 +			const auto bullets = (_detail == Detail::GramEarn)
 +				? std::vector<QString>{
 +					tr::ayu_LocalWaltMiniEarnGram1(tr::now),
@@ -66241,15 +66555,15 @@ index bffdc9f..858761c 100644
 +			if (earnPosition(token)) {
 +				layout.earnClaimRect = QRect(16, y + 64, 188, 52);
 +				layout.earnUnstakeRect = QRect(216, y + 64, 188, 52);
-+				y += 64 + 52;
-+			} else {
-+				layout.earnAmountRect = QRect(16, y + 24, 388, 52);
 +				layout.earnStartRect = QRect(
 +					16,
-+					y + 24 + 52 + 12,
++					y + 64 + 52 + 12,
 +					388,
 +					52);
-+				y += 24 + 52 + 12 + 52;
++				y += 64 + 52 + 12 + 52;
++			} else {
++				layout.earnStartRect = QRect(16, y + 24, 388, 52);
++				y += 24 + 52;
 +			}
 +			if (_detail == Detail::UsdeEarn) {
 +				layout.termsRect = QRect(24, y + 44, 372, 66);
@@ -66351,8 +66665,14 @@ index bffdc9f..858761c 100644
 +		case Tab::Apps:
 +			layout.megapotRect = QRect(16, 112, 388, 440);
 +			layout.megapotOpenRect = QRect(296, 484, 92, 36);
-+			layout.appsEarnRect = QRect(16, 568, 388, 120);
-+			layout.contentHeight = 712;
++			for (auto i = 0; i < 8; ++i) {
++				layout.appRowRect[i] = QRect(
++					16,
++					568 + i * 64,
++					388,
++					64);
++			}
++			layout.contentHeight = 568 + 8 * 64 + 24;
 +			return layout;
 +		}
 +		return layout;
@@ -66366,6 +66686,10 @@ index bffdc9f..858761c 100644
 +		}
 +		if (_detail == Detail::Megapot) {
 +			paintMegapotDetail(p, layout);
++			return;
++		}
++		if (isFlowDetail()) {
++			paintFlow(p, layout);
 +			return;
 +		}
 +		if (_detail != Detail::None) {
@@ -66579,18 +66903,21 @@ index bffdc9f..858761c 100644
 +		}
 +		paintStateOverlay(p, layout.addressRect, HoverKind::Address, -1, 12);
 +		{
-+			const auto text = FormatUsdAmount(
++			const auto text = formatFiat(
 +				(_displayedUsd >= 0.)
 +					? _displayedUsd
 +					: gramAmount() * gramPrice());
 +			const auto dot = text.indexOf(u'.');
-+			const auto whole = (dot >= 0) ? text.mid(1, dot - 1) : text.mid(1);
++			const auto symbol = QString::fromUtf8(currency().symbol);
++			const auto whole = (dot >= 0)
++				? text.mid(symbol.size(), dot - symbol.size())
++				: text.mid(symbol.size());
 +			const auto cents = (dot >= 0) ? text.mid(dot) : QString();
 +			const auto wholeFont = WaltPanelFont(42, true);
 +			const auto centsFont = WaltPanelFont(30, true);
 +			const auto wholeMetrics = QFontMetricsF(wholeFont);
 +			const auto centsMetrics = QFontMetricsF(centsFont);
-+			const auto dollarW = wholeMetrics.horizontalAdvance(u"$"_q);
++			const auto dollarW = wholeMetrics.horizontalAdvance(symbol);
 +			const auto wholeW = wholeMetrics.horizontalAdvance(whole);
 +			const auto centsW = centsMetrics.horizontalAdvance(cents);
 +			auto x = 210 - (dollarW + wholeW + centsW) / 2.;
@@ -66598,7 +66925,7 @@ index bffdc9f..858761c 100644
 +				+ (56 - wholeMetrics.height()) / 2.;
 +			p.setPen(QColor(0x74, 0x83, 0x97));
 +			p.setFont(wholeFont);
-+			p.drawText(QPointF(x, baseline), u"$"_q);
++			p.drawText(QPointF(x, baseline), symbol);
 +			x += dollarW;
 +			p.setPen(QColor(0xF5, 0xF5, 0xF5));
 +			p.drawText(QPointF(x, baseline), whole);
@@ -66760,8 +67087,8 @@ index bffdc9f..858761c 100644
 +				QRect(200, row.top() + 10, 188, 22),
 +				Qt::AlignRight | Qt::AlignVCenter,
 +				(value > 0.)
-+					? FormatUsdPrice(value)
-+					: FormatUsdAmount(0.));
++					? formatFiatPrice(value)
++					: formatFiat(0.));
 +			paintStateOverlay(p, row, HoverKind::TokenRow, i, 12);
 +		}
 +		const auto earningCardY = layout.earningRect.top();
@@ -67436,36 +67763,29 @@ index bffdc9f..858761c 100644
 +				HoverKind::EarnUnstake,
 +				-1,
 +				26);
-+			y = layout.earnClaimRect.bottom();
-+		} else {
-+			const auto amount = layout.earnAmountRect;
-+			paintCard(p, amount);
-+			paintSwapAmount(
-+				p,
-+				QRect(amount.left() + 16, amount.top() + 4, 220, 44),
-+				_earnText,
-+				token,
-+				_editing == EditTarget::EarnAmount);
-+			p.setPen(QColor(0x74, 0x83, 0x97));
-+			p.setFont(WaltPanelFont(14, false));
++			const auto more = layout.earnStartRect;
++			p.setPen(Qt::NoPen);
++			p.setBrush(QColor(0x2D, 0x32, 0x36));
++			p.drawRoundedRect(more, 26, 26);
++			p.setPen(QColor(0xFF, 0xFF, 0xFF));
++			p.setFont(WaltPanelFont(16, true));
 +			p.drawText(
-+				QRect(amount.right() - 180, amount.top(), 164, 52),
-+				Qt::AlignRight | Qt::AlignVCenter,
-+				tr::ayu_LocalWaltMiniEarnAvailable(
-+					tr::now,
-+					lt_amount,
-+					FormatPlainAmount(balanceFor(token), 2)));
-+			paintStateOverlay(p, amount, HoverKind::EarnAmount, -1, 16);
++				more,
++				Qt::AlignHCenter | Qt::AlignVCenter,
++				tr::ayu_LocalWaltMiniDeposit(tr::now));
++			paintStateOverlay(p, more, HoverKind::EarnStart, -1, 26);
++			y = more.bottom();
++		} else {
 +			const auto start = layout.earnStartRect;
 +			p.setPen(Qt::NoPen);
-+			p.setBrush(QColor(0x5B, 0x84, 0xB8));
++			p.setBrush(QColor(0x3E, 0x8B, 0xCD));
 +			p.drawRoundedRect(start, 26, 26);
 +			p.setPen(QColor(0xFF, 0xFF, 0xFF));
 +			p.setFont(WaltPanelFont(16, true));
 +			p.drawText(
 +				start,
 +				Qt::AlignHCenter | Qt::AlignVCenter,
-+				tr::ayu_LocalWaltMiniEarnStart(tr::now));
++				tr::ayu_LocalWaltMiniDeposit(tr::now));
 +			paintStateOverlay(p, start, HoverKind::EarnStart, -1, 26);
 +			y = start.bottom();
 +		}
@@ -67528,6 +67848,1192 @@ index bffdc9f..858761c 100644
 +		return draw;
 +	}
 +
++	[[nodiscard]] const WaltMiniCurrency &currency() const {
++		for (const auto &entry : kWaltCurrencies) {
++			if (_mini.currency == QString::fromLatin1(entry.code)) {
++				return entry;
++			}
++		}
++		return kWaltCurrencies[0];
++	}
++
++	[[nodiscard]] QString formatFiat(double usd) const {
++		const auto &entry = currency();
++		const auto value = usd * entry.rate;
++		const auto text = FormatUsdAmount(value);
++		return QString::fromUtf8(entry.symbol) + text.mid(1);
++	}
++
++	[[nodiscard]] QString formatFiatPrice(double usd) const {
++		const auto &entry = currency();
++		return QString::fromUtf8(entry.symbol)
++			+ FormatRate(usd * entry.rate);
++	}
++
++	[[nodiscard]] QString languageName(int index) const {
++		const auto names = std::vector<QString>{
++			u"English"_q,
++			u"Русский"_q,
++			u"Español"_q,
++			u"Deutsch"_q,
++			u"Français"_q,
++			u"Português"_q,
++			u"Türkçe"_q,
++			u"Українська"_q,
++		};
++		return (index >= 0 && index < int(names.size()))
++			? names[index]
++			: names[0];
++	}
++
++	[[nodiscard]] QString currentLanguage() const {
++		return _mini.language.isEmpty()
++			? u"English"_q
++			: _mini.language;
++	}
++
++	[[nodiscard]] double networkFee(double amount) const {
++		return std::clamp(amount * 0.001, 0.02, 1.4);
++	}
++
++	[[nodiscard]] QString earnToken() const {
++		return _earnGram ? u"GRAM"_q : u"USDe"_q;
++	}
++
++	[[nodiscard]] QString transferSymbol() const {
++		return QString::fromLatin1(
++			kWaltSwapTokens[_transferIndex].symbol);
++	}
++
++	void saveMini() {
++		SaveLocalWaltMiniState(_session, _mini);
++	}
++
++	void popDetails(int count) {
++		for (auto i = 0; i < count && !_detailStack.empty(); ++i) {
++			_detail = _detailStack.back();
++			_detailStack.pop_back();
++		}
++		if (_detailStack.empty() && count > 1) {
++			_detail = Detail::None;
++		}
++		_editing = EditTarget::None;
++		resetScroll();
++		animateContent(-30);
++		update();
++	}
++
++	void reloadPanel() {
++		_ratesRequested = false;
++		fetchRates();
++		refreshGram();
++		resolveMegapotDraws();
++		animateContent(18);
++		_controller->showToast(
++			tr::ayu_LocalWaltMiniReloaded(tr::now));
++		update();
++	}
++
++	void signOut() {
++		_mini.signedOut = true;
++		saveMini();
++		closeBox();
++		ShowLocalWaltWelcomePanel(_controller);
++	}
++
++	void paintFlowTitle(QPainter &p, const QString &title) {
++		p.setPen(Qt::NoPen);
++		p.setBrush(QColor(0x21, 0x2B, 0x36));
++		p.drawRect(QRect(0, 0, 420, 2000));
++		p.setPen(QColor(0xF5, 0xF5, 0xF5));
++		p.setFont(WaltPanelFont(24, true));
++		p.drawText(
++			QRect(24, 20, 372, 36),
++			Qt::AlignLeft | Qt::AlignVCenter,
++			title);
++	}
++
++	void paintFlowRow(
++			QPainter &p,
++			const QRect &row,
++			int index,
++			const QString &title,
++			const QString &subtitle,
++			const QString &value,
++			const QString &glyph,
++			uint32 color,
++			bool chevron,
++			bool check,
++			bool red = false,
++			int tokenIndex = -1) {
++		if (tokenIndex >= 0) {
++			paintTokenIcon(
++				p,
++				QRect(32, row.top() + 8, 48, 48),
++				kWaltSwapTokens[tokenIndex].icon);
++		} else if (!glyph.isEmpty()) {
++			p.setPen(Qt::NoPen);
++			p.setBrush(QColor::fromRgb(color));
++			p.drawEllipse(QPoint(56, row.center().y()), 24, 24);
++			p.setPen(QColor(0xFF, 0xFF, 0xFF));
++			p.setFont(WaltPanelFont(17, true));
++			p.drawText(
++				QRect(32, row.center().y() - 14, 48, 28),
++				Qt::AlignHCenter | Qt::AlignVCenter,
++				glyph);
++		}
++		const auto textX = (tokenIndex >= 0 || !glyph.isEmpty())
++			? 96
++			: 32;
++		p.setPen(red
++			? QColor(0xE0, 0x6A, 0x63)
++			: QColor(0xF5, 0xF5, 0xF5));
++		p.setFont(WaltPanelFont(16, true));
++		p.drawText(
++			QRect(
++				textX,
++				row.top() + (subtitle.isEmpty() ? 0 : 10),
++				250,
++				subtitle.isEmpty() ? row.height() : 22),
++			Qt::AlignLeft | Qt::AlignVCenter,
++			title);
++		if (!subtitle.isEmpty()) {
++			p.setPen(QColor(0xAC, 0xAF, 0xB3));
++			p.setFont(WaltPanelFont(14, false));
++			p.drawText(
++				QRect(textX, row.top() + 34, 250, 20),
++				Qt::AlignLeft | Qt::AlignVCenter,
++				subtitle);
++		}
++		if (!value.isEmpty()) {
++			p.setPen(QColor(0xAC, 0xAF, 0xB3));
++			p.setFont(WaltPanelFont(15, false));
++			p.drawText(
++				QRect(248, row.top(), 116, row.height()),
++				Qt::AlignRight | Qt::AlignVCenter,
++				value);
++		}
++		if (check) {
++			p.setPen(QPen(
++				QColor(0x6A, 0xB7, 0xF0),
++				3,
++				Qt::SolidLine,
++				Qt::RoundCap,
++				Qt::RoundJoin));
++			const auto cy = row.center().y();
++			p.drawLine(QPointF(368, cy + 1), QPointF(376, cy + 9));
++			p.drawLine(QPointF(376, cy + 9), QPointF(390, cy - 9));
++		} else if (chevron) {
++			drawChevronRight(p, QPoint(380, row.center().y()));
++		}
++		paintStateOverlay(p, row, HoverKind::FlowRow, index, 12);
++	}
++
++	void paintFlowRowsCard(
++			QPainter &p,
++			const WaltMiniLayout &layout) {
++		if (!layout.flowRowRects.empty()) {
++			paintCard(
++				p,
++				QRect(
++					16,
++					layout.flowRowRects.front().top(),
++					388,
++					64 * int(layout.flowRowRects.size())));
++		}
++	}
++
++	void paintFlowButton(
++			QPainter &p,
++			const WaltMiniLayout &layout,
++			const QString &label,
++			bool enabled = true) {
++		const auto rect = layout.flowButtonRect;
++		if (rect.isEmpty()) {
++			return;
++		}
++		p.setPen(Qt::NoPen);
++		p.setBrush(enabled
++			? QColor(0x3E, 0x8B, 0xCD)
++			: QColor(0x2D, 0x32, 0x36));
++		p.drawRoundedRect(rect, 26, 26);
++		p.setPen(enabled
++			? QColor(0xFF, 0xFF, 0xFF)
++			: QColor(0x74, 0x83, 0x97));
++		p.setFont(WaltPanelFont(16, true));
++		p.drawText(rect, Qt::AlignCenter, label);
++		paintStateOverlay(p, rect, HoverKind::FlowButton, -1, 26);
++	}
++
++	void paintFlowInput(
++			QPainter &p,
++			const WaltMiniLayout &layout,
++			const QString &label,
++			const QString &placeholder) {
++		p.setPen(QColor(0xAC, 0xAF, 0xB3));
++		p.setFont(WaltPanelFont(14, false));
++		p.drawText(
++			QRect(24, layout.flowInputRect.top() - 26, 372, 20),
++			Qt::AlignLeft | Qt::AlignVCenter,
++			label);
++		paintCard(p, layout.flowInputRect);
++		const auto editing = (_editing == EditTarget::FlowText);
++		const auto empty = _flowText.isEmpty();
++		p.setPen(empty
++			? QColor(0x74, 0x83, 0x97)
++			: QColor(0xF5, 0xF5, 0xF5));
++		p.setFont(WaltPanelFont(16, false));
++		const auto shown = empty ? placeholder : _flowText;
++		p.drawText(
++			layout.flowInputRect.adjusted(16, 0, -16, 0),
++			Qt::AlignLeft | Qt::AlignVCenter,
++			shown);
++		if (editing && _caretOn) {
++			const auto metrics = QFontMetricsF(
++				WaltPanelFont(16, false));
++			const auto w = empty
++				? 0.
++				: metrics.horizontalAdvance(_flowText);
++			p.setPen(QPen(QColor(0x7B, 0xB0, 0xED), 2));
++			p.drawLine(
++				QPointF(
++					layout.flowInputRect.left() + 16 + w + 2,
++					layout.flowInputRect.center().y() - 11),
++				QPointF(
++					layout.flowInputRect.left() + 16 + w + 2,
++					layout.flowInputRect.center().y() + 11));
++		}
++		paintStateOverlay(
++			p,
++			layout.flowInputRect,
++			HoverKind::FlowInput,
++			-1,
++			16);
++	}
++
++	void paintFlowAmount(
++			QPainter &p,
++			const WaltMiniLayout &layout,
++			const QString &label,
++			const QString &text,
++			const QString &symbol,
++			const QString &hint) {
++		p.setPen(QColor(0xAC, 0xAF, 0xB3));
++		p.setFont(WaltPanelFont(14, false));
++		p.drawText(
++			QRect(24, layout.flowAmountRect.top() - 26, 372, 20),
++			Qt::AlignLeft | Qt::AlignVCenter,
++			label);
++		paintCard(p, layout.flowAmountRect);
++		paintSwapAmount(
++			p,
++			QRect(
++				layout.flowAmountRect.left() + 16,
++				layout.flowAmountRect.top() + 10,
++				220,
++				44),
++			text,
++			symbol,
++			_editing == EditTarget::FlowAmount
++				|| _editing == EditTarget::EarnAmount);
++		p.setPen(QColor(0xF5, 0xF5, 0xF5));
++		p.setFont(WaltPanelFont(18, true));
++		p.drawText(
++			QRect(
++				layout.flowAmountRect.right() - 116,
++				layout.flowAmountRect.top(),
++				100,
++				layout.flowAmountRect.height()),
++			Qt::AlignRight | Qt::AlignVCenter,
++			symbol);
++		if (!hint.isEmpty()) {
++			p.setPen(QColor(0x74, 0x83, 0x97));
++			p.setFont(WaltPanelFont(14, false));
++			p.drawText(
++				QRect(
++					24,
++					layout.flowAmountRect.bottom() + 10,
++					372,
++					20),
++				Qt::AlignLeft | Qt::AlignVCenter,
++				hint);
++		}
++		paintStateOverlay(
++			p,
++			layout.flowAmountRect,
++			HoverKind::FlowAmount,
++			-1,
++			16);
++	}
++
++	[[nodiscard]] QString appServiceSubtitle(int index) const {
++		switch (index) {
++		case 0:
++			return tr::ayu_LocalWaltMiniAppGiftCardsSub(tr::now);
++		case 1:
++			return tr::ayu_LocalWaltMiniAppMiraSub(tr::now);
++		case 2:
++			return tr::ayu_LocalWaltMiniAppTravelSub(tr::now);
++		case 3:
++			return tr::ayu_LocalWaltMiniAppVpnSub(tr::now);
++		case 4:
++			return tr::ayu_LocalWaltMiniAppGetgemsSub(tr::now);
++		case 5:
++			return tr::ayu_LocalWaltMiniAppTonMobileSub(tr::now);
++		case 6:
++			return tr::ayu_LocalWaltMiniAppAlphaTapSub(tr::now);
++		default:
++			return tr::ayu_LocalWaltMiniAppPredictSub(tr::now);
++		}
++	}
++
++	void paintFlow(QPainter &p, const WaltMiniLayout &layout) {
++		const auto rows = layout.flowRowRects;
++		switch (_detail) {
++		case Detail::Settings: {
++			paintFlowTitle(
++				p,
++				tr::ayu_LocalWaltMiniSettings(tr::now));
++			paintFlowRowsCard(p, layout);
++			const auto stars = AyuSettings::localStars(_session)
++				.localStarsBalance();
++			paintFlowRow(p, rows[0], 0,
++				tr::ayu_LocalWaltMiniMyStars(tr::now),
++				QString(),
++				FormatPlainAmount(double(stars), 0),
++				u"★"_q, 0xE8913D, true, false);
++			paintFlowRow(p, rows[1], 1,
++				tr::ayu_LocalWaltMiniContractVersion(tr::now),
++				QString(),
++				(_mini.contractVersion == 1)
++					? u"VR4"_q
++					: u"W5"_q,
++				u"C"_q, 0x3E8BCD, true, false);
++			paintFlowRow(p, rows[2], 2,
++				tr::ayu_LocalWaltMiniLanguage(tr::now),
++				QString(),
++				currentLanguage(),
++				u"L"_q, 0x2E9E6B, true, false);
++			paintFlowRow(p, rows[3], 3,
++				tr::ayu_LocalWaltMiniDefaultCurrency(tr::now),
++				QString(),
++				QString::fromLatin1(currency().code),
++				QString::fromUtf8(currency().symbol),
++				0xB8860B, true, false);
++			paintFlowRow(p, rows[4], 4,
++				tr::ayu_LocalWaltMiniAddHomeScreen(tr::now),
++				QString(), QString(),
++				u"H"_q, 0x7B61C9, true, false);
++			paintFlowRow(p, rows[5], 5,
++				tr::ayu_LocalWaltMiniSignOut(tr::now),
++				QString(), QString(),
++				u"↩"_q, 0x8A3B36, false, false, true);
++			return;
++		}
++		case Detail::MyStars: {
++			paintFlowTitle(
++				p,
++				tr::ayu_LocalWaltMiniMyStars(tr::now));
++			const auto stars = AyuSettings::localStars(_session)
++				.localStarsBalance();
++			p.setPen(Qt::NoPen);
++			p.setBrush(QColor(0xE8913D));
++			p.drawEllipse(QPoint(210, 112), 28, 28);
++			p.setPen(QColor(0xFF, 0xFF, 0xFF));
++			p.setFont(WaltPanelFont(28, true));
++			p.drawText(
++				QRect(182, 84, 56, 56),
++				Qt::AlignCenter,
++				u"★"_q);
++			p.setPen(QColor(0xF5, 0xF5, 0xF5));
++			p.setFont(WaltPanelFont(24, true));
++			p.drawText(
++				QRect(24, 140, 372, 32),
++				Qt::AlignHCenter | Qt::AlignVCenter,
++				tr::ayu_LocalWaltMiniStarsBalance(
++					tr::now,
++					lt_count,
++					FormatPlainAmount(double(stars), 0)));
++			paintFlowRowsCard(p, layout);
++			const auto packages = std::vector<
++				std::pair<int, double>>{
++				{ 100, 1.69 },
++				{ 250, 4.03 },
++				{ 500, 7.99 },
++			};
++			for (auto i = 0; i < 3; ++i) {
++				paintFlowRow(p, rows[i], i,
++					tr::ayu_LocalWaltMiniStarsPackage(
++						tr::now,
++						lt_count,
++						QString::number(packages[i].first)),
++					tr::ayu_LocalWaltMiniStarsTopUp(tr::now),
++					formatFiat(packages[i].second),
++					u"★"_q, 0xE8913D, true, false);
++			}
++			return;
++		}
++		case Detail::ContractVersion: {
++			paintFlowTitle(
++				p,
++				tr::ayu_LocalWaltMiniContractVersion(tr::now));
++			paintFlowRowsCard(p, layout);
++			paintFlowRow(p, rows[0], 0, u"W5"_q,
++				tr::ayu_LocalWaltMiniContractW5Sub(tr::now),
++				QString(), QString(), 0, false,
++				_mini.contractVersion == 0);
++			paintFlowRow(p, rows[1], 1, u"VR4"_q,
++				tr::ayu_LocalWaltMiniContractVr4Sub(tr::now),
++				QString(), QString(), 0, false,
++				_mini.contractVersion == 1);
++			return;
++		}
++		case Detail::Language: {
++			paintFlowTitle(
++				p,
++				tr::ayu_LocalWaltMiniLanguage(tr::now));
++			paintFlowRowsCard(p, layout);
++			for (auto i = 0; i < 8; ++i) {
++				paintFlowRow(p, rows[i], i,
++					languageName(i),
++					QString(), QString(), QString(), 0,
++					false,
++					currentLanguage() == languageName(i));
++			}
++			return;
++		}
++		case Detail::Currency: {
++			paintFlowTitle(
++				p,
++				tr::ayu_LocalWaltMiniDefaultCurrency(tr::now));
++			paintFlowRowsCard(p, layout);
++			for (auto i = 0; i < 8; ++i) {
++				const auto &entry = kWaltCurrencies[i];
++				paintFlowRow(p, rows[i], i,
++					QString::fromLatin1(entry.code),
++					QString(),
++					QString::fromUtf8(entry.symbol),
++					QString::fromUtf8(entry.symbol),
++					0xB8860B, false,
++					QString::fromLatin1(entry.code)
++						== QString::fromLatin1(currency().code));
++			}
++			return;
++		}
++		case Detail::HomeScreen: {
++			paintFlowTitle(
++				p,
++				tr::ayu_LocalWaltMiniAddHomeScreen(tr::now));
++			p.setPen(Qt::NoPen);
++			p.setBrush(QColor(0x7B61C9));
++			p.drawRoundedRect(QRect(174, 104, 72, 72), 18, 18);
++			p.setPen(QColor(0xFF, 0xFF, 0xFF));
++			p.setFont(WaltPanelFont(34, true));
++			p.drawText(
++				QRect(174, 104, 72, 72),
++				Qt::AlignCenter,
++				u"H"_q);
++			p.setPen(QColor(0xAC, 0xAF, 0xB3));
++			p.setFont(WaltPanelFont(16, false));
++			p.drawText(
++				QRect(40, 200, 340, 88),
++				Qt::AlignHCenter | Qt::AlignTop
++					| Qt::TextWordWrap,
++				tr::ayu_LocalWaltMiniAddHomeScreenText(tr::now));
++			paintFlowButton(
++				p,
++				layout,
++				tr::ayu_LocalWaltMiniCopyLink(tr::now));
++			return;
++		}
++		case Detail::DepositOptions: {
++			paintFlowTitle(
++				p,
++				tr::ayu_LocalWaltMiniDeposit(tr::now));
++			paintFlowRowsCard(p, layout);
++			paintFlowRow(p, rows[0], 0,
++				tr::ayu_LocalWaltMiniDepositExternal(tr::now),
++				tr::ayu_LocalWaltMiniDepositExternalSub(tr::now),
++				QString(), u"⬇"_q, 0x3E8BCD, true, false);
++			paintFlowRow(p, rows[1], 1,
++				tr::ayu_LocalWaltMiniDepositStablecoins(tr::now),
++				tr::ayu_LocalWaltMiniDepositStablecoinsSub(
++					tr::now),
++				QString(), u"$"_q, 0x2E9E6B, true, false);
++			paintFlowRow(p, rows[2], 2,
++				tr::ayu_LocalWaltMiniDepositOtherCrypto(tr::now),
++				tr::ayu_LocalWaltMiniDepositOtherCryptoSub(
++					tr::now),
++				QString(), u"₿"_q, 0xE8913D, true, false);
++			paintFlowRow(p, rows[3], 3,
++				tr::ayu_LocalWaltMiniDepositApplePay(tr::now),
++				tr::ayu_LocalWaltMiniDepositApplePaySub(tr::now),
++				QString(), u"Pay"_q, 0x111111, true, false);
++			paintFlowRow(p, rows[4], 4,
++				tr::ayu_LocalWaltMiniDepositP2p(tr::now),
++				tr::ayu_LocalWaltMiniDepositP2pSub(tr::now),
++				QString(), u"P"_q, 0x7B61C9, true, false);
++			paintFlowRow(p, rows[5], 5,
++				tr::ayu_LocalWaltMiniMyAddress(tr::now),
++				ShortTonAddress(_address),
++				QString(), u"⧉"_q, 0x4A6FA5, false, false);
++			return;
++		}
++		case Detail::DepositExternal: {
++			paintFlowTitle(
++				p,
++				tr::ayu_LocalWaltMiniDepositExternal(tr::now));
++			p.setPen(Qt::NoPen);
++			p.setBrush(QColor(0xFF, 0xFF, 0xFF));
++			p.drawRoundedRect(QRect(84, 84, 252, 252), 20, 20);
++			if (!_qrImage.isNull()) {
++				const auto size = _qrImage.width()
++					/ _qrImage.devicePixelRatio();
++				p.drawImage(
++					QRect(
++						210 - size / 2,
++						210 - size / 2,
++						size,
++						size),
++					_qrImage);
++			}
++			paintCard(p, QRect(16, 352, 388, 72));
++			p.setPen(QColor(0xF5, 0xF5, 0xF5));
++			p.setFont(WaltPanelFont(14, false));
++			p.drawText(
++				QRect(32, 360, 356, 56),
++				Qt::AlignHCenter | Qt::AlignVCenter
++					| Qt::TextWrapAnywhere,
++				_address);
++			paintFlowButton(
++				p,
++				layout,
++				tr::ayu_LocalWaltMiniCopyAddress(tr::now));
++			p.setPen(QColor(0x74, 0x83, 0x97));
++			p.setFont(WaltPanelFont(14, false));
++			p.drawText(
++				QRect(24, 504, 372, 20),
++				Qt::AlignHCenter | Qt::AlignVCenter,
++				tr::ayu_LocalWaltMiniDepositNoMemo(tr::now));
++			return;
++		}
++		case Detail::DepositMethod: {
++			const auto titles = std::vector<QString>{
++				tr::ayu_LocalWaltMiniDepositStablecoins(tr::now),
++				tr::ayu_LocalWaltMiniDepositOtherCrypto(tr::now),
++				tr::ayu_LocalWaltMiniDepositApplePay(tr::now),
++				tr::ayu_LocalWaltMiniDepositP2p(tr::now),
++			};
++			paintFlowTitle(
++				p,
++				titles[std::clamp(_flowIndex, 0, 3)]);
++			const auto amount = _flowAmountText.toDouble()
++				/ currency().rate;
++			const auto receives = (_flowIndex == 0)
++				? FormatPlainAmount(amount, 2) + u" USDT"_q
++				: FormatPlainAmount(
++					(gramPrice() > 0.)
++						? amount / gramPrice()
++						: 0.,
++					2) + u" GRAM"_q;
++			paintFlowAmount(
++				p,
++				layout,
++				tr::ayu_LocalWaltMiniAmountUsd(tr::now),
++				_flowAmountText,
++				QString::fromUtf8(currency().symbol),
++				tr::ayu_LocalWaltMiniYouReceiveAmount(
++					tr::now,
++					lt_amount,
++					receives));
++			paintFlowButton(
++				p,
++				layout,
++				(_flowIndex == 2)
++					? tr::ayu_LocalWaltMiniPayApplePay(tr::now)
++					: tr::ayu_LocalWaltMiniDeposit(tr::now),
++				amount > 0.);
++			return;
++		}
++		case Detail::AppsService: {
++			const auto &service = kWaltAppServices[
++				std::clamp(_flowIndex, 0, 7)];
++			paintFlowTitle(
++				p,
++				QString::fromLatin1(service.name));
++			p.setPen(Qt::NoPen);
++			p.setBrush(QColor::fromRgb(service.color));
++			p.drawRoundedRect(QRect(174, 88, 72, 72), 18, 18);
++			p.setPen(QColor(0xFF, 0xFF, 0xFF));
++			p.setFont(WaltPanelFont(34, true));
++			p.drawText(
++				QRect(174, 88, 72, 72),
++				Qt::AlignCenter,
++				QString::fromLatin1(service.glyph));
++			p.setPen(QColor(0xAC, 0xAF, 0xB3));
++			p.setFont(WaltPanelFont(16, false));
++			p.drawText(
++				QRect(40, 176, 340, 64),
++				Qt::AlignHCenter | Qt::AlignTop
++					| Qt::TextWordWrap,
++				appServiceSubtitle(_flowIndex));
++			paintFlowRowsCard(p, layout);
++			paintFlowRow(p, rows[0], 0,
++				tr::ayu_LocalWaltMiniPrice(tr::now),
++				QString(),
++				formatFiat(service.price),
++				QString(), 0, false, false);
++			paintFlowRow(p, rows[1], 1,
++				tr::ayu_LocalWaltMiniBalance(tr::now),
++				QString(),
++				FormatPlainAmount(gramAmount(), 2)
++					+ u" GRAM"_q,
++				QString(), 0, false, false);
++			paintFlowButton(
++				p,
++				layout,
++				tr::ayu_LocalWaltMiniAppOpen(
++					tr::now,
++					lt_amount,
++					formatFiat(service.price)));
++			return;
++		}
++		case Detail::EarnDeposit: {
++			paintFlowTitle(
++				p,
++				tr::ayu_LocalWaltMiniEarnDepositTitle(
++					tr::now,
++					lt_token,
++					earnToken()));
++			paintFlowAmount(
++				p,
++				layout,
++				tr::ayu_LocalWaltMiniAmount(tr::now),
++				_earnText,
++				earnToken(),
++				tr::ayu_LocalWaltMiniEarnAvailable(
++					tr::now,
++					lt_amount,
++					FormatPlainAmount(
++						balanceFor(earnToken()),
++						2))
++					+ u" · "_q
++					+ tr::ayu_LocalWaltMiniEarnMinimum(
++						tr::now,
++						lt_token,
++						earnToken()));
++			paintFlowButton(
++				p,
++				layout,
++				tr::ayu_LocalWaltMiniContinue(tr::now),
++				_earnText.toDouble() >= 1.);
++			return;
++		}
++		case Detail::EarnReview: {
++			paintFlowTitle(
++				p,
++				tr::ayu_LocalWaltMiniReview(tr::now));
++			paintFlowRowsCard(p, layout);
++			const auto amount = _earnText.toDouble();
++			const auto fee = networkFee(amount);
++			paintFlowRow(p, rows[0], 0,
++				tr::ayu_LocalWaltMiniAmount(tr::now),
++				QString(),
++				FormatPlainAmount(amount, 2)
++					+ u" "_q + earnToken(),
++				QString(), 0, false, false);
++			paintFlowRow(p, rows[1], 1,
++				tr::ayu_LocalWaltMiniNetworkFee(tr::now),
++				QString(),
++				FormatPlainAmount(fee, 4)
++					+ u" "_q + earnToken(),
++				QString(), 0, false, false);
++			paintFlowRow(p, rows[2], 2,
++				tr::ayu_LocalWaltMiniTotal(tr::now),
++				QString(),
++				FormatPlainAmount(amount + fee, 2)
++					+ u" "_q + earnToken(),
++				QString(), 0, false, false);
++			paintFlowButton(
++				p,
++				layout,
++				tr::ayu_LocalWaltMiniConfirmDeposit(tr::now));
++			return;
++		}
++		case Detail::TransferToken: {
++			paintFlowTitle(
++				p,
++				tr::ayu_LocalWaltMiniTransfer(tr::now));
++			paintFlowRowsCard(p, layout);
++			const auto held = heldTokenIndices();
++			for (auto i = 0; i < int(rows.size()); ++i) {
++				const auto &token = kWaltSwapTokens[held[i]];
++				const auto symbol = QString::fromLatin1(
++					token.symbol);
++				paintFlowRow(p, rows[i], i,
++					QString::fromLatin1(token.name),
++					symbol,
++					FormatPlainAmount(
++						balanceFor(symbol),
++						2),
++					QString(), 0, true, false, false, held[i]);
++			}
++			return;
++		}
++		case Detail::TransferDest: {
++			paintFlowTitle(
++				p,
++				tr::ayu_LocalWaltMiniTransfer(tr::now));
++			paintFlowRowsCard(p, layout);
++			paintFlowRow(p, rows[0], 0,
++				tr::ayu_LocalWaltMiniTransferTelegramUser(
++					tr::now),
++				tr::ayu_LocalWaltMiniTransferTelegramUserSub(
++					tr::now),
++				QString(), u"@"_q, 0x3E8BCD, true, false);
++			paintFlowRow(p, rows[1], 1,
++				tr::ayu_LocalWaltMiniExternalWallet(tr::now),
++				tr::ayu_LocalWaltMiniTransferExternalSub(
++					tr::now),
++				QString(), u"⬆"_q, 0x4A6FA5, true, false);
++			return;
++		}
++		case Detail::TransferUser:
++		case Detail::TransferExternal:
++		case Detail::WithdrawForm: {
++			const auto withdraw
++				= (_detail == Detail::WithdrawForm);
++			const auto user = (_detail == Detail::TransferUser);
++			paintFlowTitle(
++				p,
++				withdraw
++					? tr::ayu_LocalWaltMiniWithdraw(tr::now)
++					: tr::ayu_LocalWaltMiniTransfer(tr::now));
++			paintFlowInput(
++				p,
++				layout,
++				user
++					? tr::ayu_LocalWaltMiniUsername(tr::now)
++					: (withdraw && _flowIndex == 4)
++						? tr::ayu_LocalWaltMiniCardNumber(
++							tr::now)
++						: tr::ayu_LocalWaltMiniRecipientAddress(
++							tr::now),
++				user
++					? u"@username"_q
++					: tr::ayu_LocalWaltMiniAddressPlaceholder(
++						tr::now));
++			const auto symbol = withdraw
++				? u"GRAM"_q
++				: transferSymbol();
++			paintFlowAmount(
++				p,
++				layout,
++				tr::ayu_LocalWaltMiniAmount(tr::now),
++				_flowAmountText,
++				symbol,
++				tr::ayu_LocalWaltMiniEarnAvailable(
++					tr::now,
++					lt_amount,
++					FormatPlainAmount(
++						balanceFor(symbol),
++						2) + u" "_q + symbol)
++					+ (user
++						? u" · "_q
++							+ tr::ayu_LocalWaltMiniClaimWindow(
++								tr::now)
++						: QString()));
++			paintFlowButton(
++				p,
++				layout,
++				withdraw
++					? tr::ayu_LocalWaltMiniContinue(tr::now)
++					: tr::ayu_LocalWaltMiniSend(tr::now),
++				_flowAmountText.toDouble() > 0.
++					&& !_flowText.trimmed().isEmpty());
++			return;
++		}
++		case Detail::WithdrawDest: {
++			paintFlowTitle(
++				p,
++				tr::ayu_LocalWaltMiniWithdraw(tr::now));
++			paintFlowRowsCard(p, layout);
++			const auto titles = std::vector<QString>{
++				tr::ayu_LocalWaltMiniWithdrawTonWallet(tr::now),
++				tr::ayu_LocalWaltMiniWithdrawExchange(tr::now),
++				tr::ayu_LocalWaltMiniWithdrawOtherUsdt(tr::now),
++				tr::ayu_LocalWaltMiniWithdrawCustodial(tr::now),
++				tr::ayu_LocalWaltMiniWithdrawBankCard(tr::now),
++			};
++			const auto glyphs = std::vector<QString>{
++				u"⬆"_q, u"E"_q, u"$"_q, u"W"_q, u"▭"_q,
++			};
++			for (auto i = 0; i < 5; ++i) {
++				paintFlowRow(p, rows[i], i,
++					titles[i], QString(), QString(),
++					glyphs[i], 0x4A6FA5, true, false);
++			}
++			return;
++		}
++		case Detail::WithdrawReview: {
++			paintFlowTitle(
++				p,
++				tr::ayu_LocalWaltMiniReview(tr::now));
++			paintFlowRowsCard(p, layout);
++			const auto amount = _flowAmountText.toDouble();
++			const auto fee = networkFee(amount);
++			paintFlowRow(p, rows[0], 0,
++				tr::ayu_LocalWaltMiniRecipient(tr::now),
++				QString(),
++				ShortTonAddress(_flowText.trimmed()),
++				QString(), 0, false, false);
++			paintFlowRow(p, rows[1], 1,
++				tr::ayu_LocalWaltMiniAmount(tr::now),
++				QString(),
++				FormatPlainAmount(amount, 2) + u" GRAM"_q,
++				QString(), 0, false, false);
++			paintFlowRow(p, rows[2], 2,
++				tr::ayu_LocalWaltMiniNetworkFee(tr::now),
++				QString(),
++				FormatPlainAmount(fee, 4) + u" GRAM"_q,
++				QString(), 0, false, false);
++			paintFlowRow(p, rows[3], 3,
++				tr::ayu_LocalWaltMiniTotal(tr::now),
++				QString(),
++				FormatPlainAmount(amount + fee, 2)
++					+ u" GRAM"_q,
++				QString(), 0, false, false);
++			paintFlowButton(
++				p,
++				layout,
++				tr::ayu_LocalWaltMiniConfirm(tr::now));
++			return;
++		}
++		default:
++			return;
++		}
++	}
++
++	void activateFlowRow(int index) {
++		switch (_detail) {
++		case Detail::Settings:
++			if (index == 0) {
++				openDetail(Detail::MyStars);
++			} else if (index == 1) {
++				openDetail(Detail::ContractVersion);
++			} else if (index == 2) {
++				openDetail(Detail::Language);
++			} else if (index == 3) {
++				openDetail(Detail::Currency);
++			} else if (index == 4) {
++				openDetail(Detail::HomeScreen);
++			} else if (index == 5) {
++				signOut();
++			}
++			return;
++		case Detail::MyStars: {
++			const auto packages = std::vector<int>{
++				100, 250, 500,
++			};
++			if (index < 0 || index >= 3) {
++				return;
++			}
++			auto &settings = AyuSettings::localStars(_session);
++			settings.setLocalStarsBalance(
++				settings.localStarsBalance() + packages[index]);
++			_controller->showToast(
++				tr::ayu_LocalWaltMiniStarsAdded(
++					tr::now,
++					lt_count,
++					QString::number(packages[index])));
++			update();
++			return;
++		}
++		case Detail::ContractVersion:
++			_mini.contractVersion = index;
++			saveMini();
++			update();
++			return;
++		case Detail::Language:
++			_mini.language = languageName(index);
++			saveMini();
++			update();
++			return;
++		case Detail::Currency:
++			if (index >= 0 && index < 8) {
++				_mini.currency = QString::fromLatin1(
++					kWaltCurrencies[index].code);
++				saveMini();
++				animateBalance();
++				update();
++			}
++			return;
++		case Detail::DepositOptions:
++			if (index == 0) {
++				openDetail(Detail::DepositExternal);
++			} else if (index >= 1 && index <= 4) {
++				_flowIndex = index - 1;
++				_flowAmountText = u"0"_q;
++				openDetail(Detail::DepositMethod);
++			} else if (index == 5) {
++				QGuiApplication::clipboard()->setText(_address);
++				_controller->showToast(
++					tr::ayu_LocalWalletCopied(tr::now));
++			}
++			return;
++		case Detail::TransferToken: {
++			const auto held = heldTokenIndices();
++			if (index >= 0 && index < int(held.size())) {
++				_transferIndex = held[index];
++				_flowText.clear();
++				_flowAmountText = u"0"_q;
++				openDetail(Detail::TransferDest);
++			}
++			return;
++		}
++		case Detail::TransferDest:
++			openDetail((index == 0)
++				? Detail::TransferUser
++				: Detail::TransferExternal);
++			return;
++		case Detail::WithdrawDest:
++			_flowIndex = index;
++			_flowText.clear();
++			_flowAmountText = u"0"_q;
++			openDetail(Detail::WithdrawForm);
++			return;
++		default:
++			return;
++		}
++	}
++
++	void finishFlowToDeFi(const QString &toast) {
++		_controller->showToast(toast);
++		_tab = Tab::DeFi;
++		const auto from = _tabPillPos;
++		_tabPillAnim.start([=] {
++			_tabPillPos = _tabPillAnim.value(0.);
++			update();
++		}, from, 0., crl::time(240), anim::easeOutCubic);
++		closeAllDetails();
++		refreshGram();
++	}
++
++	void activateFlowButton() {
++		switch (_detail) {
++		case Detail::HomeScreen:
++			QGuiApplication::clipboard()->setText(
++				u"https://t.me/walt"_q);
++			_controller->showToast(
++				tr::ayu_LocalWalletCopied(tr::now));
++			return;
++		case Detail::DepositExternal:
++			QGuiApplication::clipboard()->setText(_address);
++			_controller->showToast(
++				tr::ayu_LocalWalletCopied(tr::now));
++			return;
++		case Detail::DepositMethod: {
++			const auto amount = _flowAmountText.toDouble()
++				/ currency().rate;
++			if (amount <= 0.) {
++				_controller->showToast(tr::ayu_LocalWaltMiniSwapInvalid(tr::now));
++				return;
++			}
++			if (_flowIndex == 0) {
++				setBalanceFor(
++					u"USDT"_q,
++					balanceFor(u"USDT"_q) + amount);
++				AppendLocalWalletActivity(_session, {
++					.date = base::unixtime::now(),
++					.amount = 1,
++					.note = tr::ayu_LocalWaltMiniDepositNote(
++						tr::now),
++					.amountText = u"+"_q
++						+ FormatPlainAmount(amount, 2)
++						+ u" USDT"_q,
++				});
++				finishFlowToDeFi(
++					tr::ayu_LocalWaltMiniDeposited(
++						tr::now,
++						lt_amount,
++						FormatPlainAmount(amount, 2)
++							+ u" USDT"_q));
++			} else {
++				if (gramPrice() <= 0.) {
++					_controller->showToast(tr::ayu_LocalWaltMiniRatesUnavailable(tr::now));
++					return;
++				}
++				const auto grams = amount / gramPrice();
++				setBalanceFor(
++					u"GRAM"_q,
++					gramAmount() + grams);
++				AppendLocalWalletActivity(_session, {
++					.date = base::unixtime::now(),
++					.amount = int64(
++						grams * double(Ui::kNanosInOne)),
++					.note = tr::ayu_LocalWaltMiniDepositNote(
++						tr::now),
++					.amountText = u"+"_q
++						+ FormatPlainAmount(grams, 2)
++						+ u" GRAM"_q,
++				});
++				finishFlowToDeFi(
++					tr::ayu_LocalWaltMiniDeposited(
++						tr::now,
++						lt_amount,
++						FormatPlainAmount(grams, 2)
++							+ u" GRAM"_q));
++			}
++			return;
++		}
++		case Detail::AppsService: {
++			const auto &service = kWaltAppServices[
++				std::clamp(_flowIndex, 0, 7)];
++			if (gramPrice() <= 0.) {
++				_controller->showToast(tr::ayu_LocalWaltMiniRatesUnavailable(tr::now));
++				return;
++			}
++			const auto cost = service.price / gramPrice();
++			if (cost > gramAmount()) {
++				_controller->showToast(tr::ayu_LocalWaltMiniSwapInsufficient(tr::now));
++				return;
++			}
++			setBalanceFor(u"GRAM"_q, gramAmount() - cost);
++			AppendLocalWalletActivity(_session, {
++				.date = base::unixtime::now(),
++				.amount = -int64(
++					cost * double(Ui::kNanosInOne)),
++				.note = QString::fromLatin1(service.name),
++				.amountText = u"-"_q
++					+ FormatPlainAmount(cost, 2)
++					+ u" GRAM"_q,
++			});
++			_controller->showToast(
++				tr::ayu_LocalWaltMiniAppActivated(
++					tr::now,
++					lt_name,
++					QString::fromLatin1(service.name)));
++			refreshGram();
++			update();
++			return;
++		}
++		case Detail::EarnDeposit: {
++			const auto amount = _earnText.toDouble();
++			if (amount < 1.) {
++				_controller->showToast(
++					tr::ayu_LocalWaltMiniEarnMinimum(
++						tr::now,
++						lt_token,
++						earnToken()));
++				return;
++			}
++			if (amount + networkFee(amount)
++				> balanceFor(earnToken())) {
++				_controller->showToast(tr::ayu_LocalWaltMiniSwapInsufficient(tr::now));
++				return;
++			}
++			openDetail(Detail::EarnReview);
++			return;
++		}
++		case Detail::EarnReview:
++			startEarn();
++			return;
++		case Detail::TransferUser:
++		case Detail::TransferExternal: {
++			const auto symbol = transferSymbol();
++			const auto amount = _flowAmountText.toDouble();
++			const auto target = _flowText.trimmed();
++			const auto user
++				= (_detail == Detail::TransferUser);
++			if (target.isEmpty()
++				|| (!user && target.size() < 40)) {
++				_controller->showToast(
++					tr::ayu_LocalWaltMiniInvalidRecipient(
++						tr::now));
++				return;
++			}
++			if (amount <= 0.
++				|| amount > balanceFor(symbol)) {
++				_controller->showToast(tr::ayu_LocalWaltMiniSwapInsufficient(tr::now));
++				return;
++			}
++			setBalanceFor(symbol, balanceFor(symbol) - amount);
++			AppendLocalWalletActivity(_session, {
++				.date = base::unixtime::now(),
++				.amount = (symbol == u"GRAM"_q)
++					? -int64(
++						amount * double(Ui::kNanosInOne))
++					: -1,
++				.note = user
++					? tr::ayu_LocalWaltMiniTransferNote(
++						tr::now,
++						lt_name,
++						target.startsWith(u'@')
++							? target
++							: u"@"_q + target)
++					: ShortTonAddress(target),
++				.amountText = u"-"_q
++					+ FormatPlainAmount(amount, 2)
++					+ u" "_q + symbol,
++			});
++			finishFlowToDeFi(
++				tr::ayu_LocalWaltMiniTransferSent(
++					tr::now,
++					lt_amount,
++					FormatPlainAmount(amount, 2)
++						+ u" "_q + symbol));
++			return;
++		}
++		case Detail::WithdrawForm: {
++			const auto amount = _flowAmountText.toDouble();
++			const auto target = _flowText.trimmed();
++			if (target.isEmpty()
++				|| (_flowIndex != 4 && target.size() < 40)
++				|| (_flowIndex == 4 && target.size() < 12)) {
++				_controller->showToast(
++					tr::ayu_LocalWaltMiniInvalidRecipient(
++						tr::now));
++				return;
++			}
++			if (amount <= 0.
++				|| amount + networkFee(amount)
++					> gramAmount()) {
++				_controller->showToast(tr::ayu_LocalWaltMiniSwapInsufficient(tr::now));
++				return;
++			}
++			openDetail(Detail::WithdrawReview);
++			return;
++		}
++		case Detail::WithdrawReview: {
++			const auto amount = _flowAmountText.toDouble();
++			const auto total = amount + networkFee(amount);
++			if (total > gramAmount()) {
++				_controller->showToast(tr::ayu_LocalWaltMiniSwapInsufficient(tr::now));
++				return;
++			}
++			setBalanceFor(u"GRAM"_q, gramAmount() - total);
++			AppendLocalWalletActivity(_session, {
++				.date = base::unixtime::now(),
++				.amount = -int64(
++					total * double(Ui::kNanosInOne)),
++				.note = ShortTonAddress(_flowText.trimmed()),
++				.amountText = u"-"_q
++					+ FormatPlainAmount(total, 2)
++					+ u" GRAM"_q,
++			});
++			finishFlowToDeFi(
++				tr::ayu_LocalWaltMiniWithdrawn(
++					tr::now,
++					lt_amount,
++					FormatPlainAmount(amount, 2)
++						+ u" GRAM"_q));
++			return;
++		}
++		default:
++			return;
++		}
++	}
++
 +	void paintTokenPicker(QPainter &p, const WaltMiniLayout &layout) {
 +		p.setPen(Qt::NoPen);
 +		p.setBrush(QColor(0x21, 0x2B, 0x36));
@@ -67566,7 +69072,7 @@ index bffdc9f..858761c 100644
 +				QRect(200, row.top() + 6, 140, 22),
 +				Qt::AlignRight | Qt::AlignVCenter,
 +				(price > 0.)
-+					? FormatUsdPrice(price)
++					? formatFiatPrice(price)
 +					: tr::ayu_LocalWaltMiniRatesUnavailable(tr::now));
 +			p.setPen(QColor(0xAC, 0xAF, 0xB3));
 +			p.setFont(WaltPanelFont(14, false));
@@ -67862,27 +69368,34 @@ index bffdc9f..858761c 100644
 +			HoverKind::MegapotOpen,
 +			-1,
 +			18);
-+		paintCard(p, layout.appsEarnRect);
-+		p.setBrush(QColor(0x9B, 0xD6, 0x82));
-+		p.drawEllipse(QPoint(76, 628), 36, 36);
-+		p.setPen(QColor(0xFF, 0xFF, 0xFF));
-+		p.setFont(WaltPanelFont(36, true));
-+		p.drawText(
-+			QRect(40, 592, 72, 72),
-+			Qt::AlignHCenter | Qt::AlignVCenter,
-+			u"%"_q);
-+		p.setFont(WaltPanelFont(20, true));
-+		p.drawText(
-+			QRect(132, 596, 256, 28),
-+			Qt::AlignLeft | Qt::AlignVCenter,
-+			u"Earn up to 12.99% APY"_q);
-+		p.setPen(QColor(0xAC, 0xAF, 0xB3));
-+		p.setFont(WaltPanelFont(15, false));
-+		p.drawText(
-+			QRect(132, 628, 256, 24),
-+			Qt::AlignLeft | Qt::AlignVCenter,
-+			tr::ayu_LocalWaltMiniEarnHint(tr::now));
-+		paintStateOverlay(p, layout.appsEarnRect, HoverKind::AppsEarn);
++		paintCard(p, QRect(16, 568, 388, 8 * 64));
++		for (auto i = 0; i < 8; ++i) {
++			const auto &service = kWaltAppServices[i];
++			const auto row = layout.appRowRect[i];
++			p.setPen(Qt::NoPen);
++			p.setBrush(QColor::fromRgb(service.color));
++			p.drawEllipse(QPoint(56, row.center().y()), 24, 24);
++			p.setPen(QColor(0xFF, 0xFF, 0xFF));
++			p.setFont(WaltPanelFont(17, true));
++			p.drawText(
++				QRect(32, row.center().y() - 14, 48, 28),
++				Qt::AlignHCenter | Qt::AlignVCenter,
++				QString::fromLatin1(service.glyph));
++			p.setPen(QColor(0xF5, 0xF5, 0xF5));
++			p.setFont(WaltPanelFont(16, true));
++			p.drawText(
++				QRect(96, row.top() + 10, 260, 22),
++				Qt::AlignLeft | Qt::AlignVCenter,
++				QString::fromLatin1(service.name));
++			p.setPen(QColor(0xAC, 0xAF, 0xB3));
++			p.setFont(WaltPanelFont(14, false));
++			p.drawText(
++				QRect(96, row.top() + 34, 260, 20),
++				Qt::AlignLeft | Qt::AlignVCenter,
++				appServiceSubtitle(i));
++			drawChevronRight(p, QPoint(380, row.center().y()));
++			paintStateOverlay(p, row, HoverKind::AppRow, i, 12);
++		}
 +	}
 +
 +	[[nodiscard]] Hover hoverAt(const QPoint &pos) const {
@@ -67894,7 +69407,7 @@ index bffdc9f..858761c 100644
 +			return { HoverKind::Menu };
 +		}
 +		if (_menuOpen) {
-+			for (auto i = 0; i < 4; ++i) {
++			for (auto i = 0; i < 2; ++i) {
 +				if (layout.menuItemRect[i].contains(pos)) {
 +					return { HoverKind::MenuItem, i };
 +				}
@@ -67930,6 +69443,23 @@ index bffdc9f..858761c 100644
 +						if (layout.megapotClaimRects[i].contains(
 +								content)) {
 +							return { HoverKind::MegapotClaim, i };
++						}
++					}
++				} else if (isFlowDetail()) {
++					if (layout.flowButtonRect.contains(content)) {
++						return { HoverKind::FlowButton };
++					}
++					if (layout.flowInputRect.contains(content)) {
++						return { HoverKind::FlowInput };
++					}
++					if (layout.flowAmountRect.contains(content)) {
++						return { HoverKind::FlowAmount };
++					}
++					for (auto i = 0;
++						i < int(layout.flowRowRects.size());
++						++i) {
++						if (layout.flowRowRects[i].contains(content)) {
++							return { HoverKind::FlowRow, i };
 +						}
 +					}
 +				} else {
@@ -68034,8 +69564,10 @@ index bffdc9f..858761c 100644
 +				if (layout.megapotOpenRect.contains(content)) {
 +					return { HoverKind::MegapotOpen };
 +				}
-+				if (layout.appsEarnRect.contains(content)) {
-+					return { HoverKind::AppsEarn };
++				for (auto i = 0; i < 8; ++i) {
++					if (layout.appRowRect[i].contains(content)) {
++						return { HoverKind::AppRow, i };
++					}
 +				}
 +			}
 +		}
@@ -68095,9 +69627,30 @@ index bffdc9f..858761c 100644
 +			return;
 +		}
 +		const auto key = e->key();
++		if (_editing == EditTarget::FlowText) {
++			if (key == Qt::Key_Backspace) {
++				if (!_flowText.isEmpty()) {
++					_flowText.chop(1);
++				}
++			} else if (key == Qt::Key_Escape
++				|| key == Qt::Key_Return
++				|| key == Qt::Key_Enter) {
++				_editing = EditTarget::None;
++			} else if (!e->text().isEmpty()
++				&& e->text().at(0).isPrint()
++				&& _flowText.size() < 64) {
++				_flowText += e->text();
++			}
++			update();
++			return;
++		}
 +		auto &text = (_editing == EditTarget::From)
 +			? _fromText
-+			: (_editing == EditTarget::To) ? _toText : _earnText;
++			: (_editing == EditTarget::To)
++				? _toText
++				: (_editing == EditTarget::FlowAmount)
++					? _flowAmountText
++					: _earnText;
 +		if (key >= Qt::Key_0 && key <= Qt::Key_9) {
 +			if (text == u"0"_q) {
 +				text.clear();
@@ -68226,21 +69779,26 @@ index bffdc9f..858761c 100644
 +	}
 +
 +	void startEarn() {
-+		const auto gram = (_detail == Detail::GramEarn);
++		const auto gram = _earnGram;
 +		const auto token = gram ? u"GRAM"_q : u"USDe"_q;
 +		const auto amount = _earnText.toDouble();
-+		if (amount <= 0) {
++		if (amount < 1.) {
 +			_controller->showToast(
-+				tr::ayu_LocalWaltMiniSwapInvalid(tr::now));
++				tr::ayu_LocalWaltMiniEarnMinimum(
++					tr::now,
++					lt_token,
++					token));
 +			return;
 +		}
-+		if (amount > balanceFor(token)) {
++		if (amount + networkFee(amount) > balanceFor(token)) {
 +			_controller->showToast(
 +				tr::ayu_LocalWaltMiniSwapInsufficient(tr::now));
 +			return;
 +		}
 +		const auto now = base::unixtime::now();
-+		setBalanceFor(token, balanceFor(token) - amount);
++		setBalanceFor(
++			token,
++			balanceFor(token) - amount - networkFee(amount));
 +		for (auto &position : _mini.earn) {
 +			if (position.token == token) {
 +				position.amount += accruedFor(position) + amount;
@@ -68261,7 +69819,7 @@ index bffdc9f..858761c 100644
 +				});
 +				_controller->showToast(
 +					tr::ayu_LocalWaltMiniEarnStarted(tr::now));
-+				update();
++				popDetails(2);
 +				return;
 +			}
 +		}
@@ -68285,11 +69843,11 @@ index bffdc9f..858761c 100644
 +				+ u" "_q + token,
 +		});
 +		_controller->showToast(tr::ayu_LocalWaltMiniEarnStarted(tr::now));
-+		update();
++		popDetails(2);
 +	}
 +
 +	void claimEarn() {
-+		const auto gram = (_detail == Detail::GramEarn);
++		const auto gram = _earnGram;
 +		const auto token = gram ? u"GRAM"_q : u"USDe"_q;
 +		const auto now = base::unixtime::now();
 +		for (auto &position : _mini.earn) {
@@ -68340,7 +69898,7 @@ index bffdc9f..858761c 100644
 +	}
 +
 +	void unstakeEarn() {
-+		const auto gram = (_detail == Detail::GramEarn);
++		const auto gram = _earnGram;
 +		const auto token = gram ? u"GRAM"_q : u"USDe"_q;
 +		const auto now = base::unixtime::now();
 +		for (auto i = 0; i < int(_mini.earn.size()); ++i) {
@@ -68515,15 +70073,11 @@ index bffdc9f..858761c 100644
 +		case HoverKind::MenuItem:
 +			setMenuOpen(false);
 +			if (hover.index == 0) {
-+				QGuiApplication::clipboard()->setText(_address);
-+				_controller->showToast(
-+					tr::ayu_LocalWalletCopied(tr::now));
-+			} else if (hover.index == 1) {
-+				OpenWaltNewsChannel(_controller);
-+			} else if (hover.index == 2) {
-+				File::OpenUrl(u"https://telegram.org/tos"_q);
++				if (_detail != Detail::Settings) {
++					openDetail(Detail::Settings);
++				}
 +			} else {
-+				File::OpenUrl(u"https://telegram.org/privacy"_q);
++				reloadPanel();
 +			}
 +			update();
 +			return;
@@ -68544,21 +70098,42 @@ index bffdc9f..858761c 100644
 +			}
 +			return;
 +		case HoverKind::Transfer:
++			openDetail(Detail::TransferToken);
++			return;
 +		case HoverKind::Withdraw:
-+			closeBox();
-+			ShowLocalWalletSendBox(_controller);
++			openDetail(Detail::WithdrawDest);
 +			return;
 +		case HoverKind::Deposit:
-+			closeBox();
-+			ShowLocalWalletReceiveBox(_controller);
++			openDetail(Detail::DepositOptions);
 +			return;
 +		case HoverKind::SetupRow:
 +			if (hover.index == 0) {
 +				OpenWaltNewsChannel(_controller);
 +			} else {
-+				closeBox();
-+				ShowLocalWalletReceiveBox(_controller);
++				openDetail(Detail::DepositOptions);
 +			}
++			return;
++		case HoverKind::AppRow:
++			_flowIndex = hover.index;
++			openDetail(Detail::AppsService);
++			return;
++		case HoverKind::FlowRow:
++			activateFlowRow(hover.index);
++			return;
++		case HoverKind::FlowButton:
++			activateFlowButton();
++			return;
++		case HoverKind::FlowInput:
++			_editing = EditTarget::FlowText;
++			setFocus();
++			update();
++			return;
++		case HoverKind::FlowAmount:
++			_editing = (_detail == Detail::EarnDeposit)
++				? EditTarget::EarnAmount
++				: EditTarget::FlowAmount;
++			setFocus();
++			update();
 +			return;
 +		case HoverKind::FaqRow: {
 +			const auto opening = (_faqOpen != hover.index);
@@ -68584,9 +70159,6 @@ index bffdc9f..858761c 100644
 +		case HoverKind::MegapotOpen:
 +			resolveMegapotDraws();
 +			openDetail(Detail::Megapot);
-+			return;
-+		case HoverKind::AppsEarn:
-+			switchTab(Tab::Earn);
 +			return;
 +		case HoverKind::PromoClose:
 +			_promoDismissAnim.start([=] {
@@ -68669,10 +70241,8 @@ index bffdc9f..858761c 100644
 +			return;
 +		}
 +		case HoverKind::EarnCard: {
-+			const auto token = (hover.index == 0)
-+				? u"GRAM"_q
-+				: u"USDe"_q;
-+			_earnText = QString::number(balanceFor(token), 'f', 2);
++			_earnGram = (hover.index == 0);
++			_earnText = u"0"_q;
 +			_editing = EditTarget::None;
 +			openDetail((hover.index == 0)
 +				? Detail::GramEarn
@@ -68680,7 +70250,8 @@ index bffdc9f..858761c 100644
 +			return;
 +		}
 +		case HoverKind::EarnStart:
-+			startEarn();
++			_earnText = u"0"_q;
++			openDetail(Detail::EarnDeposit);
 +			return;
 +		case HoverKind::EarnAmount:
 +			_editing = EditTarget::EarnAmount;
@@ -69767,74 +71338,15 @@ index bffdc9f..858761c 100644
 +
 +void ShowLocalWaltWelcomePanel(
 +		not_null<Window::SessionController*> controller) {
-+	controller->show(Box<LocalWaltWelcomeBox>([=] {
-+		ShowLocalWaltMiniAppPanel(controller);
-+	}));
-+}
-+
-+void ShowLocalWaltMiniAppPanel(
-+		not_null<Window::SessionController*> controller) {
-+	controller->show(Box<LocalWaltMiniAppBox>(controller));
-+}
-+
-+} // namespace
-+
-+void InsertLocalGiftMessage(
-+		not_null<Main::Session*> session,
-+		not_null<PeerData*> peer,
-+		uint64 giftId,
-+		int64 date,
-+		const Data::StarGift &info) {
-+	const auto records = Ayu::ParseLocalGifts(
-+		AyuSettings::localStars(session).localGifts());
-+	const auto recipientId = peer->isSelf() ? 0 : peer->id.value;
-+	for (const auto &record : records) {
-+		if (record.giftId == giftId
-+			&& record.date == date
-+			&& record.recipientId == recipientId) {
-+			InsertLocalGiftServiceMessage(
-+				session->data().history(peer),
-+				record,
-+				info);
-+			return;
-+		}
-+	}
- }
- 
--[[nodiscard]] PeerId SpendPurposePeerId(
--		not_null<Data::Session*> owner,
--		const SmallBalanceSource &source) {
--	const auto peerIfBotOrChannel = [&](PeerId id) -> PeerId {
--		if (!id) {
--			return PeerId();
-+void EnsureLocalGiftMessages(not_null<History*> history) {
-+	const auto peer = history->peer;
-+	const auto session = &history->session();
-+	CleanLocalGiftMessagesRuntime(history);
-+	auto &runtime = LocalGiftMessagesRuntime()[history];
-+	const auto recipientId = peer->isSelf() ? 0 : peer->id.value;
-+	const auto records = Ayu::ParseLocalGifts(
-+		AyuSettings::localStars(session).localGifts());
-+	for (const auto &record : records) {
-+		if (record.recipientId != recipientId) {
-+			continue;
- 		}
--		const auto peer = owner->peer(id);
--		if (const auto broadcast = peer->monoforumBroadcast()) {
--			return broadcast->id;
--		} else if (!peer->isBot() && !peer->isChannel()) {
--			return PeerId();
-+		const auto exists = std::any_of(
-+			runtime.begin(),
-+			runtime.end(),
-+			[&](const RuntimeLocalGiftMessage &entry) {
-+				return entry.uid == record.uid;
-+			});
-+		if (exists) {
-+			continue;
++	const auto clearSignedOut = [=] {
++		const auto session = &controller->session();
++		auto state = ParseLocalWaltMiniState(session);
++		if (state.signedOut) {
++			state.signedOut = false;
++			SaveLocalWaltMiniState(session, state);
  		}
 -		return id;
--	};
+ 	};
 -	return v::match(source, [](SmallBalanceBot value) {
 -		return value.botId ? peerFromUser(value.botId) : PeerId();
 -	}, [](SmallBalanceReaction value) {
@@ -69856,6 +71368,74 @@ index bffdc9f..858761c 100644
 -	}, [](SmallBalanceForSearch) {
 -		return PeerId();
 -	});
++	controller->show(Box<LocalWaltWelcomeBox>([=] {
++		clearSignedOut();
++		ShowLocalWaltMiniAppPanel(controller);
++	}, [=] {
++		clearSignedOut();
++		ShowLocalWaltMiniAppPanel(controller, true);
++	}));
++}
++
++void ShowLocalWaltMiniAppPanel(
++		not_null<Window::SessionController*> controller,
++		bool openSettings) {
++	if (!openSettings
++		&& ParseLocalWaltMiniState(
++			&controller->session()).signedOut) {
++		ShowLocalWaltWelcomePanel(controller);
++		return;
++	}
++	controller->show(Box<LocalWaltMiniAppBox>(
++		controller,
++		openSettings));
+ }
+ 
+ } // namespace
+ 
++void InsertLocalGiftMessage(
++		not_null<Main::Session*> session,
++		not_null<PeerData*> peer,
++		uint64 giftId,
++		int64 date,
++		const Data::StarGift &info) {
++	const auto records = Ayu::ParseLocalGifts(
++		AyuSettings::localStars(session).localGifts());
++	const auto recipientId = peer->isSelf() ? 0 : peer->id.value;
++	for (const auto &record : records) {
++		if (record.giftId == giftId
++			&& record.date == date
++			&& record.recipientId == recipientId) {
++			InsertLocalGiftServiceMessage(
++				session->data().history(peer),
++				record,
++				info);
++			return;
++		}
++	}
++}
++
++void EnsureLocalGiftMessages(not_null<History*> history) {
++	const auto peer = history->peer;
++	const auto session = &history->session();
++	CleanLocalGiftMessagesRuntime(history);
++	auto &runtime = LocalGiftMessagesRuntime()[history];
++	const auto recipientId = peer->isSelf() ? 0 : peer->id.value;
++	const auto records = Ayu::ParseLocalGifts(
++		AyuSettings::localStars(session).localGifts());
++	for (const auto &record : records) {
++		if (record.recipientId != recipientId) {
++			continue;
++		}
++		const auto exists = std::any_of(
++			runtime.begin(),
++			runtime.end(),
++			[&](const RuntimeLocalGiftMessage &entry) {
++				return entry.uid == record.uid;
++			});
++		if (exists) {
++			continue;
++		}
 +		const auto document = session->data().document(
 +			DocumentId(record.stickerId));
 +		if (!document->sticker()) {
@@ -69871,14 +71451,12 @@ index bffdc9f..858761c 100644
 +			.resellTitle = record.title,
 +		});
 +	}
- }
- 
--} // namespace
--
++}
++
  void AddMiniStars(
  		not_null<Ui::VerticalLayout*> content,
  		not_null<Ui::RpWidget*> widget,
-@@ -503,6 +7659,29 @@ void FillCreditOptions(
+@@ -503,6 +9167,29 @@ void FillCreditOptions(
  		std::vector<Data::CreditTopupOption> preloadedTopupOptions,
  		bool dark,
  		PeerId spendPurposePeerId) {
@@ -69908,7 +71486,7 @@ index bffdc9f..858761c 100644
  	const auto options = container->add(
  		object_ptr<Ui::SlideWrap<Ui::VerticalLayout>>(
  			container,
-@@ -686,7 +7865,56 @@ void FillCreditOptions(
+@@ -686,7 +9373,56 @@ void FillCreditOptions(
  					width - price->width() - st.padding.left(),
  					buttonHeight);
  			}, button->lifetime());
@@ -69965,7 +71543,7 @@ index bffdc9f..858761c 100644
  				const auto invoice = Payments::InvoiceCredits{
  					.session = &show->session(),
  					.randomId = UniqueIdFromOption(option),
-@@ -741,7 +7969,9 @@ void FillCreditOptions(
+@@ -741,7 +9477,9 @@ void FillCreditOptions(
  	using ApiOptions = Api::CreditsTopupOptions;
  	const auto apiCredits = content->lifetime().make_state<ApiOptions>(peer);
  
@@ -69976,7 +71554,7 @@ index bffdc9f..858761c 100644
  		if (preloadedTopupOptions.empty()) {
  			fillLoading();
  			std::move(showFinishes) | rpl::on_next([=] {
-@@ -761,12 +7991,14 @@ void FillCreditOptions(
+@@ -761,12 +9499,14 @@ void FillCreditOptions(
  		}
  	}
  
@@ -69997,7 +71575,7 @@ index bffdc9f..858761c 100644
  }
  
  [[nodiscard]] object_ptr<Ui::FlatLabel> CreateCreditsTermsLabel(
-@@ -1044,6 +8276,22 @@ void ProcessReceivedSubscriptions(
+@@ -1044,6 +9784,22 @@ void ProcessReceivedSubscriptions(
  	// (owner->isChannel() && !owner->asChannel()->canTransferGifts());
  }
  
@@ -70020,7 +71598,7 @@ index bffdc9f..858761c 100644
  void FillUniqueGiftMenu(
  		std::shared_ptr<ChatHelpers::Show> show,
  		not_null<Ui::PopupMenu*> menu,
-@@ -1092,7 +8340,10 @@ void FillUniqueGiftMenu(
+@@ -1092,7 +9848,10 @@ void FillUniqueGiftMenu(
  				auto already = ids(list);
  				if (list.size() >= limit) {
  					Info::PeerGifts::SelectGiftToUnpin(show, list, [=](
@@ -70032,7 +71610,7 @@ index bffdc9f..858761c 100644
  						auto copy = already;
  						const auto i = ranges::find(copy, id);
  						const auto replaced = (i != end(copy))
-@@ -1127,7 +8378,70 @@ void FillUniqueGiftMenu(
+@@ -1127,7 +9886,70 @@ void FillUniqueGiftMenu(
  			}, st.pin ? st.pin : &st::menuIconPin);
  		}
  	}
@@ -70104,7 +71682,7 @@ index bffdc9f..858761c 100644
  		const auto local = u"nft/"_q + unique->slug;
  		const auto url = show->session().createInternalLinkFull(local);
  		menu->addAction(tr::lng_context_copy_link(tr::now), [=] {
-@@ -1160,6 +8474,28 @@ void FillUniqueGiftMenu(
+@@ -1160,6 +9982,28 @@ void FillUniqueGiftMenu(
  		}
  	}
  
@@ -70133,7 +71711,7 @@ index bffdc9f..858761c 100644
  	if (!unique) {
  		return;
  	}
-@@ -1206,9 +8542,9 @@ void FillUniqueGiftMenu(
+@@ -1206,9 +10050,9 @@ void FillUniqueGiftMenu(
  			}
  		}, st.transfer ? st.transfer : &st::menuIconReplace);
  	}
@@ -70145,7 +71723,7 @@ index bffdc9f..858761c 100644
  	if (wear) {
  		const auto name = UniqueGiftName(*unique);
  		const auto now = host->emojiStatusId().collectible;
-@@ -1224,7 +8560,7 @@ void FillUniqueGiftMenu(
+@@ -1224,7 +10068,7 @@ void FillUniqueGiftMenu(
  			}, st.wear ? st.wear : &st::menuIconNftWear);
  		}
  	}
@@ -70154,7 +71732,7 @@ index bffdc9f..858761c 100644
  		const auto can = CanResellGift(&show->session(), e);
  		const auto inResale = (unique->starsForResale > 0);
  		const auto editPrice = (inResale
-@@ -2091,6 +9427,21 @@ void GenericCreditsEntryBody(
+@@ -2091,6 +10935,21 @@ void GenericCreditsEntryBody(
  		&& !e.giftRefunded
  		&& !e.converted;
  	const auto toggleVisibility = [=, weak = base::make_weak(box)](bool save) {
@@ -70176,7 +71754,7 @@ index bffdc9f..858761c 100644
  		const auto showSection = !e.fromGiftsList;
  		const auto savedId = EntryToSavedStarGiftId(&show->session(), e);
  		const auto done = [=](bool ok) {
-@@ -2113,7 +9464,7 @@ void GenericCreditsEntryBody(
+@@ -2113,7 +10972,7 @@ void GenericCreditsEntryBody(
  
  	const auto canUpgrade = e.stargiftId
  		&& e.canUpgradeGift
@@ -70185,7 +71763,7 @@ index bffdc9f..858761c 100644
  		&& !e.uniqueGift;
  	const auto canUpgradeFree = canUpgrade && (e.starsUpgradedBySender > 0);
  	const auto canGiftUpgrade = !e.uniqueGift
-@@ -2129,7 +9480,7 @@ void GenericCreditsEntryBody(
+@@ -2129,7 +10988,7 @@ void GenericCreditsEntryBody(
  		}
  		*upgradeGuard = true;
  		const auto savedId = EntryToSavedStarGiftId(&window->session(), e);
@@ -70194,7 +71772,7 @@ index bffdc9f..858761c 100644
  			? window->session().data().peer(PeerId(e.bareGiftOwnerId)).get()
  			: starGiftSender;
  		using namespace Ui;
-@@ -2140,6 +9491,7 @@ void GenericCreditsEntryBody(
+@@ -2140,6 +10999,7 @@ void GenericCreditsEntryBody(
  				.unique = e.uniqueGift,
  				.stars = e.credits.ton() ? 0 : int(e.credits.whole()),
  				.document = starGiftSticker,
@@ -70202,7 +71780,7 @@ index bffdc9f..858761c 100644
  				.limitedLeft = e.limitedLeft,
  				.limitedCount = e.limitedCount,
  			},
-@@ -2158,6 +9510,10 @@ void GenericCreditsEntryBody(
+@@ -2158,6 +11018,10 @@ void GenericCreditsEntryBody(
  				|| (e.starsUpgradedBySender
  					&& !e.giftUpgradeSeparate
  					&& !e.anonymous)),
@@ -70213,7 +71791,7 @@ index bffdc9f..858761c 100644
  		});
  	};
  
-@@ -2189,7 +9545,7 @@ void GenericCreditsEntryBody(
+@@ -2189,7 +11053,7 @@ void GenericCreditsEntryBody(
  					e);
  				if (stars) {
  					const auto done = [=](bool ok) {
@@ -70222,7 +71800,7 @@ index bffdc9f..858761c 100644
  							using GiftAction = Data::GiftUpdate::Action;
  							show->session().data().notifyGiftUpdate({
  								.id = savedId,
-@@ -2204,7 +9560,11 @@ void GenericCreditsEntryBody(
+@@ -2204,7 +11068,11 @@ void GenericCreditsEntryBody(
  							}
  						}
  					};
@@ -70235,7 +71813,7 @@ index bffdc9f..858761c 100644
  				}
  			});
  		};
-@@ -2451,7 +9811,8 @@ void GenericCreditsEntryBody(
+@@ -2451,7 +11319,8 @@ void GenericCreditsEntryBody(
  					e.uniqueGift,
  					e.giftResaleForceTon,
  					to,
@@ -70245,7 +71823,7 @@ index bffdc9f..858761c 100644
  			} else if (canUpgrade || canGiftUpgrade) {
  				upgrade();
  			} else if (canToggle && !e.savedToProfile) {
-@@ -2788,7 +10149,11 @@ void GlobalStarGiftBox(
+@@ -2788,7 +11657,11 @@ void GlobalStarGiftBox(
  		CreditsEntryBoxStyleOverrides st) {
  	const auto selfId = show->session().userPeerId();
  	const auto ownerId = data.unique ? data.unique->ownerId.value : 0;
@@ -70258,7 +71836,7 @@ index bffdc9f..858761c 100644
  	Settings::GenericCreditsEntryBox(
  		box,
  		show,
-@@ -2839,13 +10204,18 @@ Data::CreditsHistoryEntry SavedStarGiftEntry(
+@@ -2839,13 +11712,18 @@ Data::CreditsHistoryEntry SavedStarGiftEntry(
  		.bareEntryOwnerId = chatGiftPeer ? chatGiftPeer->id.value : 0,
  		.giftChannelSavedId = data.manageId.chatSavedId(),
  		.stargiftId = data.info.id,
@@ -70278,7 +71856,7 @@ index bffdc9f..858761c 100644
  		.starsToUpgrade = int(data.info.starsToUpgrade),
  		.starsUpgradedBySender = int(data.starsUpgradedBySender),
  		.starsForDetailsRemove = int(data.starsForDetailsRemove),
-@@ -2856,6 +10226,7 @@ Data::CreditsHistoryEntry SavedStarGiftEntry(
+@@ -2856,6 +11734,7 @@ Data::CreditsHistoryEntry SavedStarGiftEntry(
  		.giftUpgradeSeparate = data.upgradeSeparate,
  		.giftPinned = data.pinned,
  		.savedToProfile = !data.hidden,
@@ -70286,7 +71864,7 @@ index bffdc9f..858761c 100644
  		.fromGiftsList = true,
  		.canUpgradeGift = data.upgradable,
  		.hasGiftComment = !data.message.empty(),
-@@ -2933,7 +10304,7 @@ void ShowStarGiftViewBox(
+@@ -2933,7 +11812,7 @@ void ShowStarGiftViewBox(
  			controller->session().data().peer(ownerId),
  			*upgradeNext); }
  		: Fn<void()>();
@@ -70295,7 +71873,7 @@ index bffdc9f..858761c 100644
  		.id = data.slug,
  		.description = data.message,
  		.date = base::unixtime::parse(item->date()),
-@@ -2982,6 +10353,27 @@ void ShowStarGiftViewBox(
+@@ -2982,6 +11861,27 @@ void ShowStarGiftViewBox(
  		.in = incoming,
  		.gift = true,
  	};
@@ -70323,7 +71901,7 @@ index bffdc9f..858761c 100644
  	controller->show(Box(
  		Settings::ReceiptCreditsBox,
  		controller,
-@@ -3134,8 +10526,9 @@ void SmallBalanceBox(
+@@ -3134,8 +12034,9 @@ void SmallBalanceBox(
  		std::shared_ptr<Main::SessionShow> show,
  		uint64 wholeCredits,
  		SmallBalanceSource source,
@@ -70335,7 +71913,7 @@ index bffdc9f..858761c 100644
  
  	auto credits = CreditsAmount(wholeCredits);
  
-@@ -3146,6 +10539,19 @@ void SmallBalanceBox(
+@@ -3146,6 +12047,19 @@ void SmallBalanceBox(
  		paid();
  	};
  
@@ -70355,7 +71933,7 @@ index bffdc9f..858761c 100644
  	auto dark = false;
  	const auto owner = &show->session().data();
  	const auto name = v::match(source, [&](SmallBalanceBot value) {
-@@ -3177,7 +10583,7 @@ void SmallBalanceBox(
+@@ -3177,7 +12091,7 @@ void SmallBalanceBox(
  		return QString();
  	});
  
@@ -70364,7 +71942,7 @@ index bffdc9f..858761c 100644
  	) | rpl::map([=](CreditsAmount balance) {
  		return (balance < credits) ? (credits - balance) : CreditsAmount();
  	});
-@@ -3256,7 +10662,7 @@ void SmallBalanceBox(
+@@ -3256,7 +12170,7 @@ void SmallBalanceBox(
  		show,
  		box->verticalLayout(),
  		show->session().user(),
@@ -70373,7 +71951,7 @@ index bffdc9f..858761c 100644
  		[=] { show->session().credits().load(true); },
  		box->showFinishes(),
  		tr::lng_credits_summary_options_subtitle(),
-@@ -3282,7 +10688,7 @@ void SmallBalanceBox(
+@@ -3282,7 +12196,7 @@ void SmallBalanceBox(
  		const auto balance = AddBalanceWidget(
  			content,
  			&show->session(),
@@ -70382,7 +71960,7 @@ index bffdc9f..858761c 100644
  			true,
  			nullptr,
  			dark);
-@@ -3314,7 +10720,8 @@ void AddWithdrawalWidget(
+@@ -3314,7 +12228,8 @@ void AddWithdrawalWidget(
  		rpl::producer<CreditsAmount> availableBalanceValue,
  		rpl::producer<QDateTime> dateValue,
  		bool withdrawalEnabled,
@@ -70392,7 +71970,7 @@ index bffdc9f..858761c 100644
  	Ui::AddSkip(container);
  
  	const auto labels = container->add(
-@@ -3607,38 +11014,101 @@ void AddWithdrawalWidget(
+@@ -3607,38 +12522,101 @@ void AddWithdrawalWidget(
  		}, state->dateUpdateLifetime);
  	}, lockedLabel->lifetime());
  
@@ -70523,7 +72101,7 @@ index bffdc9f..858761c 100644
  	Ui::ToggleChildrenVisibility(button, true);
  
  	Ui::AddSkip(container);
-@@ -3710,7 +11180,8 @@ void MaybeRequestBalanceIncrease(
+@@ -3710,7 +12688,8 @@ void MaybeRequestBalanceIncrease(
  				show,
  				credits,
  				source,
@@ -70533,7 +72111,7 @@ index bffdc9f..858761c 100644
  			box->boxClosing() | rpl::on_next([=] {
  				crl::on_main([=] {
  					if (!state->success) {
-@@ -3730,6 +11201,237 @@ void MaybeRequestBalanceIncrease(
+@@ -3730,6 +12709,237 @@ void MaybeRequestBalanceIncrease(
  	}, state->lifetime);
  }
  
