@@ -1807,7 +1807,7 @@ literal 0
 HcmV?d00001
 
 diff --git a/Telegram/Resources/langs/lang.strings b/Telegram/Resources/langs/lang.strings
-index 7f49208..f1be145 100644
+index 7f49208..929abd1 100644
 --- a/Telegram/Resources/langs/lang.strings
 +++ b/Telegram/Resources/langs/lang.strings
 @@ -1908,10 +1908,13 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -2300,10 +2300,10 @@ index 7f49208..f1be145 100644
 +"ayu_LocalWaltMiniReload" = "Reload Page";
 +"ayu_LocalWaltMiniReloaded" = "Reloaded.";
 +"ayu_LocalWaltMiniMyStars" = "My Stars";
-+"ayu_LocalWaltMiniStarsBalance" = "{count} Stars";
-+"ayu_LocalWaltMiniStarsPackage" = "{count} Stars";
++"ayu_LocalWaltMiniStarsBalance" = "{amount} Stars";
++"ayu_LocalWaltMiniStarsPackage" = "{amount} Stars";
 +"ayu_LocalWaltMiniStarsTopUp" = "Top up";
-+"ayu_LocalWaltMiniStarsAdded" = "Added {count} Stars.";
++"ayu_LocalWaltMiniStarsAdded" = "Added {amount} Stars.";
 +"ayu_LocalWaltMiniContractVersion" = "Contract version";
 +"ayu_LocalWaltMiniContractW5Sub" = "Wallet contract W5";
 +"ayu_LocalWaltMiniContractVr4Sub" = "Wallet contract VR4";
@@ -62611,7 +62611,7 @@ index 5691c34..a778618 100644
  
  	const auto badge = Ui::CreateChild<Ui::RpWidget>(button.get());
 diff --git a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
-index bffdc9f..ab4bf91 100644
+index bffdc9f..2ed56ca 100644
 --- a/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 +++ b/Telegram/SourceFiles/settings/settings_credits_graphics.cpp
 @@ -12,6 +12,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -68252,7 +68252,7 @@ index bffdc9f..ab4bf91 100644
 +				Qt::AlignHCenter | Qt::AlignVCenter,
 +				tr::ayu_LocalWaltMiniStarsBalance(
 +					tr::now,
-+					lt_count,
++					lt_amount,
 +					FormatPlainAmount(double(stars), 0)));
 +			paintFlowRowsCard(p, layout);
 +			const auto packages = std::vector<
@@ -68265,7 +68265,7 @@ index bffdc9f..ab4bf91 100644
 +				paintFlowRow(p, rows[i], i,
 +					tr::ayu_LocalWaltMiniStarsPackage(
 +						tr::now,
-+						lt_count,
++						lt_amount,
 +						QString::number(packages[i].first)),
 +					tr::ayu_LocalWaltMiniStarsTopUp(tr::now),
 +					formatFiat(packages[i].second),
@@ -68744,7 +68744,7 @@ index bffdc9f..ab4bf91 100644
 +			_controller->showToast(
 +				tr::ayu_LocalWaltMiniStarsAdded(
 +					tr::now,
-+					lt_count,
++					lt_amount,
 +					QString::number(packages[index])));
 +			update();
 +			return;
