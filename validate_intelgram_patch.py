@@ -442,6 +442,28 @@ def main() -> None:
             "!_history->peer->allowsForwarding()",
         ),
     }
+    requirements.update({
+        "Telegram/SourceFiles/inline_bots/bot_attach_web_view.cpp": (
+            "Settings::IsWaltBotPeer(_session, descriptor.bot)",
+            "Settings::WaltBotMenuButtonHandled(controller, descriptor.bot)",
+        ),
+        "Telegram/SourceFiles/apiwrap.cpp": (
+            "Settings::WaltBotCommandHandled(history, textWithTags.text)",
+            "Settings::WaltOutboundHandled(action.history)",
+            "Settings::WaltOutboundHandled(item->history())",
+        ),
+        "Telegram/SourceFiles/api/api_sending.cpp": (
+            "Settings::WaltOutboundHandled(action.history)",
+            "Settings::WaltOutboundHandled(message.action.history)",
+        ),
+        "Telegram/SourceFiles/history/view/history_view_list_widget.cpp": (
+            "Settings::WaltHistoryItemHidden(item)",
+        ),
+        "Telegram/SourceFiles/settings/settings_credits_graphics.cpp": (
+            "bool WaltOutboundHandled(not_null<History*> history)",
+            "bool WaltHistoryItemHidden(not_null<const HistoryItem*> item)",
+        ),
+    })
     for path, needles in requirements.items():
         require(root, path, needles)
 
