@@ -53927,14 +53927,14 @@ index bc377f5..4117dde 100644
  	};
  	title->submits() | rpl::on_next(submit, title->lifetime());
 diff --git a/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.cpp b/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.cpp
-index a038859..d9c7804 100644
+index a038859..5fffc6f 100644
 --- a/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.cpp
 +++ b/Telegram/SourceFiles/info/peer_gifts/info_peer_gifts_common.cpp
 @@ -9,6 +9,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  
  #include "api/api_global_privacy.h"
  #include "api/api_premium.h"
-+#include "api/api_wrap.h"
++#include "apiwrap.h"
  #include "base/unixtime.h"
  #include "boxes/send_credits_box.h" // SetButtonMarkedLabel
  #include "boxes/sticker_set_box.h"
