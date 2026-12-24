@@ -23411,7 +23411,7 @@ index 0000000..7cc7b17
 +
 +[[nodiscard]] QString StoryPostAsStatus(not_null<PeerData*> peer);
 diff --git a/Telegram/SourceFiles/boxes/transfer_gift_box.cpp b/Telegram/SourceFiles/boxes/transfer_gift_box.cpp
-index 8750096..f3357a6 100644
+index 8750096..a6600a3 100644
 --- a/Telegram/SourceFiles/boxes/transfer_gift_box.cpp
 +++ b/Telegram/SourceFiles/boxes/transfer_gift_box.cpp
 @@ -11,6 +11,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -23423,7 +23423,15 @@ index 8750096..f3357a6 100644
  #include "base/unixtime.h"
  #include "boxes/filters/edit_filter_chats_list.h" // CreatePe...tionSubtitle.
  #include "boxes/peers/replace_boost_box.h"
-@@ -35,6 +37,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+@@ -23,6 +25,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "boxes/star_gift_resale_box.h"
+ #include "chat_helpers/compose/compose_show.h"
+ #include "data/data_cloud_themes.h"
++#include "data/data_document.h"
+ #include "data/data_session.h"
+ #include "data/data_star_gift.h"
+ #include "data/data_thread.h"
+@@ -35,6 +38,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
  #include "main/main_session.h"
  #include "payments/payments_checkout_process.h"
  #include "settings/settings_common.h"
@@ -23431,7 +23439,7 @@ index 8750096..f3357a6 100644
  #include "ui/boxes/confirm_box.h"
  #include "ui/controls/sub_tabs.h"
  #include "ui/controls/ton_common.h"
-@@ -537,50 +540,106 @@ struct ResaleGiftPurchase {
+@@ -537,50 +541,106 @@ struct ResaleGiftPurchase {
  	TextWithEntities message;
  	bool hideName = false;
  	CreditsType currency = CreditsType::Stars;
@@ -23571,7 +23579,7 @@ index 8750096..f3357a6 100644
  			purchase.recipient->owner().notifyGiftUpdate({
  				.slug = purchase.slug,
  				.action = Data::GiftUpdate::Action::ResaleChange,
-@@ -588,67 +647,8 @@ void BuyResaleGift(
+@@ -588,67 +648,8 @@ void BuyResaleGift(
  			Ui::ShowResaleGiftBoughtToast(
  				show,
  				purchase.recipient,
@@ -23641,7 +23649,7 @@ index 8750096..f3357a6 100644
  }
  
  base::weak_qptr<Ui::GenericBox> ShowBuyResaleGiftConfirm(
-@@ -1159,7 +1159,8 @@ void ShowBuyResaleGiftBox(
+@@ -1159,7 +1160,8 @@ void ShowBuyResaleGiftBox(
  		std::shared_ptr<Data::UniqueGift> gift,
  		bool forceTon,
  		not_null<PeerData*> to,
@@ -23651,7 +23659,7 @@ index 8750096..f3357a6 100644
  	const auto attempt = std::make_shared<ResaleGiftAttemptState>();
  	show->show(Box([=](not_null<Ui::GenericBox*> box) {
  		struct State {
-@@ -1287,6 +1288,7 @@ void ShowBuyResaleGiftBox(
+@@ -1287,6 +1289,7 @@ void ShowBuyResaleGiftBox(
  					.currency = initiallyTon
  						? CreditsType::Ton
  						: CreditsType::Stars,
